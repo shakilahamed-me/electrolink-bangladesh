@@ -556,6 +556,8 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::get('/', [AdminController::class, 'profileDetails'])->name('details');
         Route::post('/update', [AdminController::class, 'updateProfile'])->name('update');
         Route::post('/update/avater', [AdminController::class, 'updateAvater'])->name('update.avater');
+        Route::get('/change-password', [AdminController::class, 'changePasswordForm'])->name('password.form');
+        Route::post('/change-password', [AdminController::class, 'changePassword'])->name('password.update');
     });
 
 

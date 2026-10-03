@@ -91,7 +91,7 @@
                         <i class="mr-50" data-feather='user'></i> Profile
                     </a>
 
-                    <a class="dropdown-item btn_modal" href="javascript:void(0);">
+                    <a class="dropdown-item btn_modal" href="{{ route('admin.profile.password.form') }}">
                         <i class="mr-50" data-feather='lock'></i> Change Password
                     </a>
 

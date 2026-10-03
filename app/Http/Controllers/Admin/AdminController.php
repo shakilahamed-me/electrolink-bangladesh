@@ -289,6 +289,31 @@ class AdminController extends BaseController
     }
 
 
+    public function changePasswordForm(): View
+    {
+        return view('admins.admin.change_password');
+    }
+
+    public function changePassword(Request $request): JsonResponse
+    {
+        $request->validate([
+            'current_password' => 'required',
+            'password' => 'required|min:8|confirmed',
+        ]);
+
+        $admin = auth('admin')->user();
+
+        if (!\Illuminate\Support\Facades\Hash::check($request->current_password, $admin->password)) {
+            return response()->json(['status' => false, 'warningMessage' => 'Current password is incorrect.'], 200);
+        }
+
+        // Admin model's setPasswordAttribute hashes the value
+        $admin->password = $request->password;
+        $admin->save();
+
+        return response()->json(['status' => true, 'message' => 'Password changed successfully.'], 200);
+    }
+
     public function updateAvater(Request $request)
     {
         $data = $request->all();
