@@ -2,7 +2,7 @@
     <div class="modal-content">
         <div class="modal-header">
             <h5 class="modal-title">Change Password</h5>
-            <button type="button" class="close close-modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <button type="button" class="close cp-close" aria-label="Close"><span aria-hidden="true">&times;</span></button>
         </div>
         <form id="change_password_form" autocomplete="off">
             @csrf
@@ -22,7 +22,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                <button type="button" class="btn btn-secondary cp-close">Cancel</button>
                 <button type="submit" class="btn btn-primary" id="cp_submit">Update Password</button>
             </div>
         </form>
@@ -30,6 +30,13 @@
 </div>
 
 <script>
+    function cpCloseModal() {
+        $('#common_modal').removeClass('show').hide().attr('aria-hidden', 'true');
+        $('body').removeClass('modal-open').css('padding-right', '');
+        $('.modal-backdrop').remove();
+        $('#common_modal').html('');
+    }
+    $(document).off('click.cp').on('click.cp', '.cp-close', cpCloseModal);
     $('#change_password_form').on('submit', function(e) {
         e.preventDefault();
         var $msg = $('#cp_message');
@@ -42,7 +49,7 @@
             success: function(res) {
                 if (res.status) {
                     $msg.html('<div class="alert alert-success p-1">' + res.message + '</div>');
-                    setTimeout(function() { $('#common_modal').modal('hide'); }, 1200);
+                    setTimeout(cpCloseModal, 1200);
                 } else {
                     $msg.html('<div class="alert alert-danger p-1">' + (res.warningMessage || 'Failed.') + '</div>');
                     $btn.prop('disabled', false);
