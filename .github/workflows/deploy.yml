@@ -27,6 +27,8 @@ jobs:
           **/vendor/**
           **/storage/**
           **/public/uploads/**
+          **/app/Http/Controllers/Seller/**
+          **/app/Http/Controllers/Merchant/**
           .env.example
           .env
           .editorconfig
