@@ -288,6 +288,10 @@
         <h2>Welcome to {{ env('APP_NAME', 'Admin') }}!</h2>
         <p>Please sign-in to your account and start the adventure</p>
 
+        @if (session('status'))
+            <div class="alert" style="background:#d1f5df;color:#14633a;">{{ session('status') }}</div>
+        @endif
+
         @if ($errors->any())
             <div class="alert">
                 <ul>
@@ -311,7 +315,7 @@
             <div class="form-group">
                 <div class="options-row" style="margin-bottom: 0.5rem;">
                     <label for="login-password">Password</label>
-                    <a href="#" class="forgot-password">Forgot Password?</a>
+                    <a href="{{ route('admin.password.forgot') }}" class="forgot-password">Forgot Password?</a>
                 </div>
                 <div class="input-wrapper">
                     <span class="icon" data-feather="lock"></span>

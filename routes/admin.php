@@ -64,6 +64,11 @@ Route::get('login', [LoginController::class, 'loginPage'])->name('admin.login')-
 Route::post('login', [LoginController::class, 'loginAction'])->name('admin.loginAction')->middleware('AuthCheck');
 Route::get('logout', [LoginController::class, 'logout'])->name('admin.logout');
 
+Route::get('forgot-password', [\App\Http\Controllers\Admin\PasswordResetController::class, 'forgotForm'])->name('admin.password.forgot');
+Route::post('forgot-password', [\App\Http\Controllers\Admin\PasswordResetController::class, 'sendLink'])->name('admin.password.forgot.send')->middleware('throttle:5,1');
+Route::get('reset-password/{token}', [\App\Http\Controllers\Admin\PasswordResetController::class, 'resetForm'])->name('admin.password.reset.form');
+Route::post('reset-password', [\App\Http\Controllers\Admin\PasswordResetController::class, 'reset'])->name('admin.password.reset.update')->middleware('throttle:10,1');
+
 Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
 
     Route::post('image-upload', [DashboardController::class, 'imgUpload'])->name('imageUpload');
