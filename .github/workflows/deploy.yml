@@ -42,6 +42,8 @@ jobs:
         user $FTP_USERNAME "$FTP_PASSWORD"
         mirror -R --ignore-time --parallel=10 -v ./ ./
         rm -f public/check_login_tmp.php
+        rm -f bootstrap/cache/routes-v7.php
+        rm -f bootstrap/cache/routes.php
         rm -f error_log
         rm -f public/error_log
         rm -f .ftpquota
