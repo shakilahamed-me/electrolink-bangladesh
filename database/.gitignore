@@ -1,0 +1,8 @@
+*.sqlite*
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.svg
+*.zip

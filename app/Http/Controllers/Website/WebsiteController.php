@@ -1,0 +1,1073 @@
+<?php
+
+namespace App\Http\Controllers\Website;
+
+use Exception;
+use Carbon\Carbon;
+use App\Models\Blog;
+use App\Models\Brand;
+use App\Models\Product;
+use App\Models\Service;
+use App\Models\Category;
+use App\Models\StockInfo;
+use Illuminate\View\View;
+use App\Models\FooterMenu;
+use App\Models\ProductOld;
+// use App\Repositories\ProductRepository;
+use App\Models\VisitorLog;
+use App\Traits\SystemTrait;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use App\Models\ProductVariation;
+use App\Repositories\BannerRepository;
+use App\Services\ProductService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
+use App\Repositories\BlogRepository;
+use App\Repositories\BrandRepository;
+use Illuminate\Http\RedirectResponse;
+use App\Repositories\SliderRepository;
+use App\Repositories\CategoryRepository;
+use App\Repositories\FaqRepository;
+use App\Repositories\FeatureRepository;
+use App\Repositories\FeedbackRepository;
+use App\Repositories\GalleryRepository;
+use App\Repositories\ServicesRepository;;
+
+use App\Repositories\NewsEventRepository;
+use App\Repositories\PartnerRepository;
+use Illuminate\Routing\Controller as BaseController;
+
+class WebsiteController extends BaseController
+{
+    /**
+     * Homepage data for website
+     *
+     * @return void
+     */
+    use SystemTrait;
+
+    protected $productService,
+        $categoryRepository,
+        // $productRepository,
+        $brandRepository,
+        $sliderRepository,
+        $blogRepository,
+        $bannerRepository,
+        $newseventRepository,
+        $feedbackRepository,
+        $faqRepository,
+        $homeFaqRepository,
+        $galleryRepository,
+        $featureRepository,
+        $partnerRepository,
+        $serviceRepository;
+
+    public function __construct(
+        CategoryRepository $categoryRepository,
+        // ProductRepository $productRepository,
+        BrandRepository $brandRepository,
+        SliderRepository $sliderRepository,
+        ProductService $productService,
+        BlogRepository $blogRepository,
+        NewsEventRepository $newseventRepository,
+        ServicesRepository $serviceRepository,
+        FeedbackRepository $feedbackRepository,
+        BannerRepository $bannerRepository,
+        GalleryRepository $galleryRepository,
+        FeatureRepository $featureRepository,
+        FaqRepository $faqRepository,
+        \App\Repositories\HomeFaqRepository $homeFaqRepository,
+        PartnerRepository $partnerRepository,
+    ) {
+        $this->categoryRepository = $categoryRepository;
+        // $this->productRepository = $productRepository;
+        $this->brandRepository = $brandRepository;
+        $this->sliderRepository = $sliderRepository;
+        $this->productService = $productService;
+        $this->blogRepository = $blogRepository;
+        $this->newseventRepository = $newseventRepository;
+        $this->serviceRepository = $serviceRepository;
+        $this->feedbackRepository = $feedbackRepository;
+        $this->bannerRepository = $bannerRepository;
+        $this->galleryRepository = $galleryRepository;
+        $this->featureRepository = $featureRepository;
+        $this->faqRepository = $faqRepository;
+        $this->homeFaqRepository = $homeFaqRepository;
+        $this->partnerRepository = $partnerRepository;
+    }
+    public function index(): View
+    {
+        $sliderList = $this->sliderRepository->activeList();
+        // $faqList = $this->faqRepository->activeList();
+        $faqList = $this->homeFaqRepository->activeList(); // Use HomeFaqRepository
+        $categoryList = $this->categoryRepository->mainCategories();
+        $bannerList = $this->bannerRepository->activeList();
+        $focuslist = $this->serviceRepository->activeList();
+        $gallerylist = $this->galleryRepository->activeList()->take(6);
+
+        $feedbackList = $this->feedbackRepository->activeList();
+        $projectsList = $this->blogRepository->blogList()->where('type', 'Projects')->take(6);
+        $activitesList = $this->blogRepository->blogList()->where('is_activity', 1)->take(6);
+
+        $featureList = $this->featureRepository->activeList()->where('type', 'Feature')->take(4);
+        $matterList = $this->featureRepository->activeList()->where('type', 'Matters')->take(4);
+        // dd($featureList, $matterList);
+
+        $brandList = $this->brandRepository->activeList();
+        $partnerList = $this->partnerRepository->activeList();
+        // $latestProducts = $this->productService->latestProduct()->take(6);
+        // $latestSolutions = \App\Models\Category::where('module', 'Solution')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->take(6)->get();
+        $servicesList = $this->serviceRepository->activeList()->take(6);
+
+        return view('website.pages.home', compact('sliderList', 'projectsList', 'featureList', 'matterList', 'gallerylist', 'activitesList', 'servicesList', 'feedbackList', 'bannerList', 'categoryList', 'brandList', 'faqList', 'partnerList'));
+    }
+
+
+
+    public function products()
+    {
+        $productList = $this->productService->latestProduct();
+        $categoryList = $this->categoryRepository->mainCategories();
+        // Fetch FAQs for Product Module (Type Only)
+        $faqs = \App\Models\Faq::where('module', 'Product')
+                    ->whereNull('category_id') // Ensure it's not linked to a specific category
+                    ->where('status', 'Active')
+                    ->orderBy('sorting')
+                    ->get();
+        $banner = $this->bannerRepository->activeList()
+            ->where('target_url', 'products')
+            ->first();
+        
+        $brands = \App\Models\Brand::where('status', 'Active')->orderBy('sorting')->get();
+
+        return view('website.pages.products', compact('categoryList', 'productList', 'banner', 'faqs', 'brands'));
+    }
+
+    public function brands()
+    {
+        $brands = \App\Models\Brand::where('status', 'Active')->orderBy('sorting')->get();
+        return view('website.pages.brands', compact('brands'));
+    }
+
+    public function brandDetails($slug)
+    {
+        $brand = \App\Models\Brand::where('slug', $slug)->firstOrFail();
+        $products = \App\Models\Product::where('brand_id', $brand->id)
+                                    ->where('status', 'Active')
+                                    ->latest()
+                                    ->get();
+        // Here we just limit to load 9 initially using blade later
+        $faqs = \App\Models\Faq::where('brand_id', $brand->id)->orderBy('sorting')->get();
+
+        return view('website.pages.brand_details', compact('brand', 'products', 'faqs'));
+    }
+
+    public function productDetails(): View
+    {
+        try {
+
+            $productInfo = $this->productService->getProductDetails(request()->slug);
+            $productInfo->relatedProducts = $this->productService->relatedProductsByProdyct($productInfo);
+            $productInfo->mostVisitedProducts = $this->productService->mostViewProducts();
+            $productInfo->productImages = $this->productService->getProductImages($productInfo->id);
+            return view('website.pages.product_details', compact('productInfo'));
+        } catch (Exception $err) {
+            $this->storeSystemError('Website', 'WebsiteController', 'productDetails', $err->getMessage());
+            abort(404);
+        }
+    }
+
+    public function getChildCategories(): JsonResponse
+    {
+
+        try {
+            $categoryInfo = $this->categoryRepository->findBySlugWithChilds(request()->slug);
+            return response()->json($categoryInfo);
+        } catch (Exception $err) {
+            $this->storeSystemError('Website', 'WebsiteController', 'getChildCategories', $err->getMessage());
+            abort(404);
+        }
+    }
+
+    public function getCategorySection(): View
+    {
+        $categoryList = $this->categoryRepository->mainActiveList();
+        return view('website.sections.category', compact('categoryList'));
+    }
+
+    public function getSliderSection(): View
+    {
+        $sliderList = $this->sliderRepository->activeList();
+        return view('website.sections.slider', compact('sliderList'));
+    }
+
+    public function getRandomProduct(): View
+    {
+        $randomProducts = $this->productService->randomProducts();
+        return view('website.sections.random_product', compact('randomProducts'));
+    }
+
+    private function processDescriptions($productList, $type)
+    {
+        $count = 0;
+
+        foreach ($productList as $key => $productInfo) {
+            $fieldValue = $productInfo->{$type};
+
+            if ($this->storeDescription($productInfo->id, 'products', $fieldValue, $type)) {
+                echo "<h1 style='color:green;'>" . $productInfo->id . '=>' . $type . '=>' . $productInfo->title . "</h1>";
+            } else {
+                echo "<h1 style='color:red;'>" . $productInfo->id . '=>' . $type . '=>' . $productInfo->title . "</h1>";
+            }
+
+            $count++;
+        }
+
+        echo "Processed $count products for $type.<br>";
+    }
+
+    function loadChildCategory(): JsonResponse
+    {
+
+        $dataList = $this->categoryRepository->getChildCategories(request()->dataId);
+        return response()->json($dataList);
+    }
+
+
+    // for product details api
+    public function show($id)
+    {
+        $product = Product::find($id);
+
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        return response()->json($product);
+    }
+
+    public function storeVisitLog()
+    {
+        if (VisitorLog::create($this->getVisitorInfo(request())))
+            return response()->json(['flag' => true, 'message' => 'Visitor Info Stored.'], 200);
+        else
+            return response()->json(['flag' => false, 'warningMessage' => 'Failed To Store Visitor Log.'], 200);
+    }
+
+    public function sitemap()
+    {
+        $pages = [
+            route('sitemap.page', ['page' => 'static']),
+            route('sitemap.page', ['page' => 'category']),
+            route('sitemap.page', ['page' => 'product']),
+            route('sitemap.page', ['page' => 'brand']),
+            route('sitemap.page', ['page' => 'industry']),
+            route('sitemap.page', ['page' => 'solution']),
+            route('sitemap.page', ['page' => 'resource']),
+            route('sitemap.page', ['page' => 'service']),
+        ];
+        return response()->view('sitemaps.sitemap', compact('pages'))->header('Content-Type', 'text/xml');
+    }
+
+    public function sitemapPage()
+    {
+        $pages = [];
+
+        if (isset(request()->page)) {
+            if (request()->page == 'static') {
+                // Static pages
+                $staticPages = [
+                    ['url' => url('/'), 'changefreq' => 'daily', 'priority' => 1.0],
+                    ['url' => route('aboutUs'), 'changefreq' => 'monthly', 'priority' => 0.8],
+                    ['url' => route('contactUs'), 'changefreq' => 'monthly', 'priority' => 0.7],
+                    ['url' => route('products'), 'changefreq' => 'weekly', 'priority' => 0.9],
+                    ['url' => route('industries'), 'changefreq' => 'weekly', 'priority' => 0.9],
+                    ['url' => route('solutions'), 'changefreq' => 'weekly', 'priority' => 0.9],
+                    ['url' => route('resources'), 'changefreq' => 'weekly', 'priority' => 0.8],
+                    ['url' => route('ourBusiness'), 'changefreq' => 'monthly', 'priority' => 0.7],
+                    ['url' => route('activities'), 'changefreq' => 'weekly', 'priority' => 0.7],
+                ];
+
+                $pages = collect($staticPages)->map(function ($item) {
+                    $obj = new \stdClass();
+                    $obj->page = $item['url'];
+                    $obj->lastmod = now()->tz('UTC')->toAtomString();
+                    $obj->changefreq = $item['changefreq'];
+                    $obj->priority = $item['priority'];
+                    return $obj;
+                });
+            }
+
+            if (request()->page == 'category') {
+                $categories = $this->categoryRepository->all();
+                $pages = $categories->map(function ($data) {
+                    $data->page = url($data->slug);
+                    $data->lastmod = (!is_null($data->updated_at)) ? $data->updated_at->tz('UTC')->toAtomString() : $data->created_at->tz('UTC')->toAtomString();
+                    $data->changefreq = 'weekly';
+                    $data->priority = 0.8;
+
+                    return $data;
+                });
+            }
+
+            if (request()->page == 'product') {
+                $products = Product::whereNull('deleted_at')
+                    ->where('status', 'Active')
+                    ->whereNotNull('slug')->orderBy('sorting', 'asc')->get();
+
+                $pages = $products->map(function ($data) {
+                    $data->page = url($data->slug);
+                    $data->lastmod = (!is_null($data->updated_at)) ? $data->updated_at->tz('UTC')->toAtomString() : $data->created_at->tz('UTC')->toAtomString();
+                    $data->changefreq = 'daily';
+                    $data->priority = 0.9;
+
+                    return $data;
+                });
+            }
+
+            if (request()->page == 'brand') {
+                $brandList = $this->brandRepository->activeList();
+
+                $pages = $brandList->map(function ($data) {
+                    $data->page = route('brand.details', ['slug' => $data->slug]);
+                    $data->lastmod = (!is_null($data->updated_at)) ? $data->updated_at->tz('UTC')->toAtomString() : $data->created_at->tz('UTC')->toAtomString();
+                    $data->changefreq = 'weekly';
+                    $data->priority = 0.7;
+
+                    return $data;
+                });
+            }
+
+            if (request()->page == 'industry') {
+                $industries = \App\Models\Industry::whereNull('deleted_at')
+                    ->where('status', 'Active')
+                    ->whereNotNull('slug')->orderBy('sorting', 'asc')->get();
+
+                $pages = $industries->map(function ($data) {
+                    $data->page = url($data->slug);
+                    $data->lastmod = (!is_null($data->updated_at)) ? $data->updated_at->tz('UTC')->toAtomString() : $data->created_at->tz('UTC')->toAtomString();
+                    $data->changefreq = 'weekly';
+                    $data->priority = 0.8;
+
+                    return $data;
+                });
+            }
+
+            if (request()->page == 'solution') {
+                $solutions = \App\Models\Solution::whereNull('deleted_at')
+                    ->where('status', 'Active')
+                    ->whereNotNull('slug')->orderBy('sorting', 'asc')->get();
+
+                $pages = $solutions->map(function ($data) {
+                    $data->page = url($data->slug);
+                    $data->lastmod = (!is_null($data->updated_at)) ? $data->updated_at->tz('UTC')->toAtomString() : $data->created_at->tz('UTC')->toAtomString();
+                    $data->changefreq = 'weekly';
+                    $data->priority = 0.8;
+
+                    return $data;
+                });
+            }
+
+            if (request()->page == 'resource') {
+                $blogs = Blog::whereNull('deleted_at')
+                    ->where('status', 'Active')
+                    ->where('type', 'Blog')
+                    ->whereNotNull('slug')->orderBy('sorting', 'asc')->get();
+
+                $pages = $blogs->map(function ($data) {
+                    $data->page = url($data->slug);
+                    $data->lastmod = (!is_null($data->updated_at)) ? $data->updated_at->tz('UTC')->toAtomString() : $data->created_at->tz('UTC')->toAtomString();
+                    $data->changefreq = 'weekly';
+                    $data->priority = 0.7;
+
+                    return $data;
+                });
+            }
+
+            if (request()->page == 'service') {
+                $services = Service::whereNull('deleted_at')
+                    ->where('status', 'Active')
+                    ->whereNotNull('slug')->orderBy('sorting', 'asc')->get();
+
+                $pages = $services->map(function ($data) {
+                    $data->page = route('services.details', ['slug' => $data->slug]);
+                    $data->lastmod = (!is_null($data->updated_at)) ? $data->updated_at->tz('UTC')->toAtomString() : $data->created_at->tz('UTC')->toAtomString();
+                    $data->changefreq = 'monthly';
+                    $data->priority = 0.6;
+
+                    return $data;
+                });
+            }
+        }
+        return response()->view('sitemaps.pages', compact('pages'))->header('Content-Type', 'text/xml');
+    }
+
+    public function searchProduct()
+    {
+        try {
+
+            $products = $this->productService->searchProduct(request()->search);
+            $mainCategories = $this->categoryRepository->mainCategories();
+            $subCategories = $this->categoryRepository->subCategories();
+            return view('website.pages.product_search', compact('products', 'mainCategories', 'subCategories'));
+        } catch (Exception $err) {
+
+            $this->storeSystemError('Website', 'WebsiteController', 'getChildCategories', $err->getMessage());
+
+            abort(404);
+        }
+    }
+
+    public function productFilterByCategory(Request $request)
+    {
+        $childCategoryIds = $request->input('normal_category_id', []);
+
+        $products = Product::with('productImage')   // relation load
+            ->select(
+                'products.*',
+                DB::raw('COALESCE(purchase_details.sell_rate, 0.00) as sell_rate')
+            )
+            ->leftJoin('purchase_details', 'purchase_details.stock_id', '=', 'products.id')
+            ->when(!empty($childCategoryIds), function ($q) use ($childCategoryIds) {
+                $q->whereIn('products.normal_category_id', $childCategoryIds);
+            })
+            ->orderBy('sell_rate', 'asc')
+            ->get();
+
+        return response()->json(['data' => $products]);
+    }
+
+
+    // privacy policy page
+
+
+    public function download()
+    {
+        $subCategories = $this->categoryRepository->subCategories(); // returns list
+
+        foreach ($subCategories as $cat) {
+            $cat->products = $this->productService->productsByCategory($cat)
+                ->filter(function ($p) {
+                    return $p->catalog || $p->manual;
+                });
+        }
+
+        return view('website.pages.download', compact('subCategories'));
+    }
+
+
+
+    public function ourBusiness()
+    {
+        $banner = $this->bannerRepository->activeList()
+            ->where('target_url', 'our-business')
+            ->first();
+            
+        // Get Our Business content from database
+        $aboutUsRepo = app(\App\Repositories\AboutUsRepository::class);
+        $dataInfo = $aboutUsRepo->findByType('Our Business');
+        
+        $pillar1 = $aboutUsRepo->findByType('Pillar 1');
+        $pillar2 = $aboutUsRepo->findByType('Pillar 2');
+        $pillar3 = $aboutUsRepo->findByType('Pillar 3');
+        $pillar4 = $aboutUsRepo->findByType('Pillar 4');
+        
+        return view('website.pages.our_business', compact('banner', 'dataInfo', 'pillar1', 'pillar2', 'pillar3', 'pillar4'));
+    }
+
+    public function industries(Request $request)
+    {
+        $banner = $this->bannerRepository->activeList()
+            ->where('target_url', 'industries')
+            ->first();
+        // Use 'activities' or create new view logic
+        $activitesList = $this->blogRepository->blogList()->where('type', 'Blog');
+        
+        // For now, reuse blog view but ideally should be industries view
+        // The user said: "industries instead of activities ... keep same design"
+        // So we can reuse the design of 'activities' which was loading 'website.pages.blog'
+        // But data source should be Industries categories perhaps? 
+        // User: "when click then show all products list main category then show sub category..."
+        // This implies the Industries page should list Main Categories of Industry module?
+        
+        $categoryList = Category::where('module', 'Industry')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->get();
+        // Fetch FAQs for Industry Module (Type Only)
+        $faqs = \App\Models\Faq::where('module', 'Industry')
+                    ->whereNull('category_id') // Ensure it's not linked to a specific category
+                    ->where('status', 'Active')
+                    ->orderBy('sorting')
+                    ->get();
+
+        return view('website.pages.industries', compact('categoryList', 'banner', 'faqs'));
+    }
+
+    public function solutions(Request $request)
+    {
+        $banner = $this->bannerRepository->activeList()
+            ->where('target_url', 'solutions') 
+            ->first();
+
+        // Similar logic for Solutions
+        $categoryList = Category::where('module', 'Solution')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->get();
+        // Fetch FAQs for Solution Module (Type Only)
+        $faqs = \App\Models\Faq::where('module', 'Solution')
+                    ->whereNull('category_id') // Ensure it's not linked to a specific category
+                    ->where('status', 'Active')
+                    ->orderBy('sorting')
+                    ->get();
+
+        return view('website.pages.solutions', compact('categoryList', 'banner', 'faqs'));
+    }
+
+    public function handleDynamicSlug($slug): View|RedirectResponse
+    {
+        // dd($slug);
+        try {
+            // Priority 1: Check Categories (Main, Sub, Child)
+            // Need to check for all modules: Product, Industry, Solution
+            $categoryInfo = Category::with(['childs', 'subcategories', 'parent', 'products', 'faqs' => function ($q) {
+                $q->where('status', 'Active');
+            }])
+                ->where('slug', $slug)
+                ->where('status', 'Active')
+                ->whereNull('deleted_at')
+                ->first();
+
+            if ($categoryInfo) {
+                // Common data for sidebars/menus
+                $mainCategories = $this->categoryRepository->mainCategories($categoryInfo->module);
+                $subCategories = $this->categoryRepository->subCategories($categoryInfo->module);
+                $latestProducts = $this->productService->latestProduct();
+
+                $module = $categoryInfo->module;
+                $level = $categoryInfo->type; // Main, Sub, Child
+
+                if ($level == 'Child') {
+                    if ($module == 'Product') {
+                        $items = $this->productService->productsByCategory($categoryInfo);
+                        foreach ($items as $p) {
+                            $p->productImage = $this->productService->getProductImages($p->id);
+                        }
+                        $subCategory = $categoryInfo->parent;
+                        $childCategoryList = $this->categoryRepository->getChildCategoriesByParentId($subCategory->id ?? null);
+
+                        return view('website.pages.category_wise_products', compact('categoryInfo', 'items', 'latestProducts', 'mainCategories', 'subCategories', 'subCategory', 'childCategoryList', 'module'));
+                    }
+
+                } elseif ($level == 'Sub') {
+                    // For Industries and Solutions, show items directly under Sub Category
+                    if ($module == 'Industry') {
+                        $items = \App\Models\Industry::where('sub_category_id', $categoryInfo->id)->where('status', 'Active')->paginate(9);
+                        return view('website.pages.industry_wise_items', compact('categoryInfo', 'items', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
+                    } elseif ($module == 'Solution') {
+                        $items = \App\Models\Solution::where('sub_category_id', $categoryInfo->id)->where('status', 'Active')->paginate(9);
+                        return view('website.pages.solution_wise_items', compact('categoryInfo', 'items', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
+                    } elseif ($module == 'Resource') {
+                        $items = \App\Models\Blog::where('sub_category_id', $categoryInfo->id)->where('status', 'Active')->paginate(9);
+                        return view('website.pages.resource_wise_items', compact('categoryInfo', 'items', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
+                    } else {
+                        // For Products, check if child categories exist
+                        $categoriesToDisplay = $this->categoryRepository->getChildCategories($categoryInfo->id);
+                        
+                        // If no child categories, show products directly
+                        if ($categoriesToDisplay->isEmpty()) {
+                            $items = $this->productService->productsByCategory($categoryInfo);
+                            foreach ($items as $p) {
+                                $p->productImage = $this->productService->getProductImages($p->id);
+                            }
+                            return view('website.pages.category_wise_products', compact('categoryInfo', 'items', 'latestProducts', 'mainCategories', 'subCategories', 'module'));
+                        }
+                        
+                        // Otherwise show child categories
+                        return view('website.pages.sub_category_view', compact('categoryInfo', 'categoriesToDisplay', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
+                    }
+                } elseif ($level == 'Main') {
+                    if ($module == 'Industry') {
+                        $items = \App\Models\Industry::where('category_id', $categoryInfo->id)->where('status', 'Active')->paginate(9);
+                        return view('website.pages.industry_wise_items', compact('categoryInfo', 'items', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
+                    } elseif ($module == 'Solution') {
+                        $items = \App\Models\Solution::where('category_id', $categoryInfo->id)->where('status', 'Active')->paginate(9);
+                        return view('website.pages.solution_wise_items', compact('categoryInfo', 'items', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
+                    } elseif ($module == 'Resource') {
+                        $items = \App\Models\Blog::where('category_id', $categoryInfo->id)->where('type', 'Blog')->where('status', 'Active')->paginate(9);
+                        return view('website.pages.resource_wise_items', compact('categoryInfo', 'items', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
+                    } else {
+                        $categoriesToDisplay = $this->categoryRepository->getChildCategories($categoryInfo->id);
+                        return view('website.pages.main_category_view', compact('categoryInfo', 'categoriesToDisplay', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
+                    }
+                }
+            }
+
+            // Priority 2: Check Items (Products, Industries, Solutions)
+            
+            // Check Product
+            $product = Product::where('slug', $slug)->where('status', 'Active')->first();
+            if ($product) {
+                 return $this->productDetailsView($product); 
+            }
+
+            // Check Industry
+            $industry = \App\Models\Industry::where('slug', $slug)->where('status', 'Active')->first();
+            if ($industry) {
+                $industriesList = \App\Models\Industry::where('status', 'Active')->get();
+                return view('website.pages.industry_details', compact('industry', 'industriesList'));
+            }
+
+            // Check Solution
+            $solution = \App\Models\Solution::where('slug', $slug)->where('status', 'Active')->first();
+            if ($solution) {
+                 $solutionsList = \App\Models\Solution::where('status', 'Active')->get();
+                 return view('website.pages.solution_details', compact('solution', 'solutionsList'));
+            }
+            
+            // Priority 3: Check Blogs/Content (Legacy dynamicUrl logic)
+            $blogInfo = Blog::where('slug', $slug)->where('type', 'Content')->first();
+            if ($blogInfo) {
+                return view('website.pages.content_page', compact('blogInfo'));
+            }
+
+            // Possible match for content
+            $possibleMatch = Blog::where('slug', 'LIKE', '%' . str_replace('-', ' ', $slug) . '%')
+                ->where('type', 'Content')
+                ->first();
+
+            if ($possibleMatch) {
+                return redirect($possibleMatch->slug);
+            }
+             
+             // Check Activities/Projects (Legacy)
+             $blogItem = Blog::where('slug', $slug)->whereIn('type', ['Blog', 'Projects'])->first();
+             if ($blogItem) {
+                 if ($blogItem->type == 'Projects') return view('website.pages.project_details', ['projectInfo' => $blogItem]);
+                 
+                 // Check if this blog belongs to a Resource module category
+                 $isResource = false;
+                 if ($blogItem->category_id) {
+                     $blogCategory = Category::find($blogItem->category_id);
+                     if ($blogCategory && $blogCategory->module == 'Resource') {
+                         $isResource = true;
+                     }
+                 }
+                 if (!$isResource && $blogItem->sub_category_id) {
+                     $blogSubCategory = Category::find($blogItem->sub_category_id);
+                     if ($blogSubCategory && $blogSubCategory->module == 'Resource') {
+                         $isResource = true;
+                     }
+                 }
+
+                 if ($isResource) {
+                     $resourceList = $this->blogRepository->blogList()->where('type', 'Blog');
+                     return view('website.pages.resource_details', ['blogInfo' => $blogItem, 'resourceList' => $resourceList]);
+                 }
+
+                 $activitesList = Blog::where('status', 'Active')
+                     ->where('type', 'Blog')
+                     ->where('id', '!=', $blogItem->id)
+                     ->latest()
+                     ->take(5)
+                     ->get();
+
+                 return view('website.pages.blog_details', ['blogInfo' => $blogItem, 'activitesList' => $activitesList]);
+             }
+
+             // Start: Services/Focus Area (Legacy)
+             $serviceItem = Service::where('slug', $slug)->first();
+             if ($serviceItem) {
+                 return view('website.pages.our_focus_details', ['focus' => $serviceItem]);
+             }
+
+
+            abort(404);
+
+        } catch (\Exception $e) {
+            abort(404);
+        }
+    }
+    
+    private function productDetailsView($productInfo) {
+        $productInfo->relatedProducts = $this->productService->relatedProductsByProdyct($productInfo);
+        $productInfo->mostVisitedProducts = $this->productService->mostViewProducts();
+        $productInfo->productImages = $this->productService->getProductImages($productInfo->id);
+            
+        return view('website.pages.product_details', compact('productInfo'));
+    }
+
+    public function resources(Request $request)
+    {
+        $banner = $this->bannerRepository->activeList()
+            ->where('target_url', 'resources')
+            ->first();
+
+        $categoryList = Category::where('module', 'Resource')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->get();
+        // Fetch FAQs for Resource Module (Type Only)
+        $faqs = \App\Models\Faq::where('module', 'Resource')
+                    ->whereNull('category_id') // Ensure it's not linked to a specific category
+                    ->where('status', 'Active')
+                    ->orderBy('sorting')
+                    ->get();
+
+        return view('website.pages.resources', compact('categoryList', 'banner', 'faqs'));
+    }
+
+    public function resourceDetails($slug)
+    {
+        $blogInfo = $this->blogRepository->findBySlug($slug);
+        $resourceList = $this->blogRepository->blogList()->where('type', 'Blog');
+        return view('website.pages.resource_details', compact('blogInfo', 'resourceList'));
+    }
+
+    public function activities(Request $request)
+    {
+        $banner = $this->bannerRepository->activeList()
+            ->where('target_url', 'activities')
+            ->first();
+        $activitesList = $this->blogRepository->blogList()->where('is_activity', 1);
+        return view('website.pages.blog', compact('activitesList', 'banner'));
+    }
+
+
+    public function activitesDetails($slug)
+    {
+        $blogInfo = $this->blogRepository->findBySlug($slug);
+        $activitesList = $this->blogRepository->blogList()->where('is_activity', 1);
+        return view('website.pages.blog_details', compact('blogInfo', 'activitesList'));
+    }
+
+
+    public function news(Request $request)
+    {
+        $year = $request->get('created');
+        $category = $request->get('field_category_target_id');
+
+        $query = $this->newseventRepository->activeList()
+            ->where('type', 'News');
+
+        if ($year) {
+            $query = $query->filter(function ($item) use ($year) {
+                return Carbon::parse($item->date)->format('Y') == $year;
+            });
+        }
+
+        if ($category && $category !== 'All') {
+            $query = $query->where('category', $category);
+        }
+
+        $newsroomItems = $query->sortByDesc('date');
+
+        $allYears = $this->newseventRepository->activeList()
+            ->where('type', 'News')
+            ->pluck('date')
+            ->filter()
+            ->map(function ($date) {
+                return Carbon::parse($date)->format('Y');
+            })
+            ->unique()
+            ->sortDesc()
+            ->values();
+
+        return view('website.pages.news', compact('newsroomItems', 'allYears'));
+    }
+
+    public function newsDetails()
+    {
+        $news = $this->newseventRepository->findBySlug(request()->slug);
+        return view('website.pages.news_details', compact('news'));
+    }
+
+
+    public function services(Request $request)
+    {
+        $banner = $this->bannerRepository->activeList()
+            ->where('target_url', 'services') // match target_url
+            ->first(); // only one banner
+        $servicesList = $this->serviceRepository->activeList();
+        return view('website.pages.services', compact('servicesList', 'banner'));
+    }
+
+    public function serviceDetails($slug)
+    {
+        $service = $this->serviceRepository->findBySlug(request()->slug);
+        $servicesList = $this->serviceRepository->activeList();
+        return view('website.pages.service_details_new', compact('service', 'servicesList'));
+    }
+
+    public function projectsDetails($slug)
+    {
+        $projectInfo = $this->blogRepository->findBySlug($slug);
+        $projectsList = $this->blogRepository->blogList()->where('type', 'Projects');
+        return view('website.pages.project_details', compact('projectInfo', 'projectsList'));
+    }
+
+    public function projects()
+    {
+        $banner = $this->bannerRepository->activeList()
+            ->where('target_url', 'projects') // match target_url
+            ->first(); // only one banner
+        $projectList = $this->blogRepository->blogList()->where('type', 'Projects');
+        return view('website.pages.project', compact('projectList', 'banner'));
+    }
+
+    public function events()
+    {
+        $eventItems = $this->newseventRepository->activeList()
+            ->where('type', 'Event')
+            ->sortByDesc('date')
+            ->take(4);
+
+        return view('website.pages.events', compact('eventItems'));
+    }
+
+    public function gallery()
+    {
+        $banner = $this->bannerRepository->activeList()
+            ->where('target_url', 'gallery') // match target_url
+            ->first(); // only one banner
+        $gallerylist = $this->galleryRepository->activeList();
+
+        return view('website.pages.gallery', compact('gallerylist', 'banner'));
+    }
+
+    public function eventsDetails($slug)
+    {
+        $event = $this->newseventRepository->findBySlug($slug);
+
+        return view('website.pages.events_details', compact('event'));
+    }
+
+    public function support()
+    {
+        $services = $this->serviceRepository->activeList();
+        return view('website.pages.support', compact('services'));
+    }
+
+    public function supportService($typeSlug)
+    {
+        $typeMap = [
+            'calibration-repair' => 'Calibration & Repair',
+            'product-warranty' => 'Product Warranty',
+        ];
+
+        $decodedType = $typeMap[$typeSlug] ?? null;
+
+        if (!$decodedType) {
+            abort(404);
+        }
+
+        $services = Service::where('status', 'Active')
+            ->where('type', $decodedType)
+            ->orderBy('sorting', 'asc')
+            ->get();
+
+        $serviceTypes = Service::where('status', 'Active')
+            ->select('type')
+            ->distinct()
+            ->orderBy('type', 'asc')
+            ->get();
+
+        $servicesTypes = $this->serviceRepository->activeList();
+
+        return view('website.pages.support_service', [
+            'services' => $services,
+            'decodedType' => $decodedType,
+            'serviceTypes' => $serviceTypes,
+            'servicesTypes' => $servicesTypes,
+        ]);
+    }
+
+    public function supportServiceDetails($slug)
+    {
+        $service = $this->serviceRepository->findBySlug($slug);
+        $services = $this->serviceRepository->activeList();
+        return view('website.pages.service_details', compact('service', 'services'));
+    }
+
+
+    public function faq(Request $request)
+    {
+        $categories = $this->categoryRepository->categoriesWithFaqs();
+        $childCategories = $this->categoryRepository->childCategories();
+        $faqList = $this->faqRepository->faqActiveList();
+
+        $categoryId = $request->category ?? null; // main category id
+        $subCategoryId = $request->sub ?? null;   // sub category id
+        $keyword = $request->fw ?? null;
+
+        // Filter by main or sub category
+        if ($categoryId || $subCategoryId) {
+            $faqList = $faqList->filter(function ($faq) use ($categoryId, $subCategoryId) {
+                if ($subCategoryId) {
+                    return $faq->sub_category_id == $subCategoryId;
+                } elseif ($categoryId) {
+                    return $faq->category_id == $categoryId;
+                }
+                return true;
+            });
+        }
+
+        if ($keyword) {
+            $faqList = $faqList->filter(function ($faq) use ($keyword) {
+                return str_contains(strtolower($faq->question), strtolower($keyword));
+            });
+        }
+
+        return view('website.pages.faq', compact(
+            'faqList',
+            'categories',
+            'childCategories',
+            'categoryId',
+            'subCategoryId'
+        ));
+    }
+
+    // compare product list
+
+    public function comparePage()
+    {
+        return view('website.pages.compare');
+    }
+
+    public function getCompareProducts(Request $request)
+    {
+        $productIds = $request->ids ?? [];
+
+        if (empty($productIds)) {
+            return response()->json(['html' => '<p>No products selected for comparison.</p>']);
+        }
+
+        // load product + attributes
+        $products = Product::with('productAttributes')
+            ->whereIn('id', $productIds)
+            ->get();
+
+        // attribute map
+        $products->map(function ($p) {
+            $p->attr_map = $p->productAttributes->mapWithKeys(function ($attr) {
+                return [$attr->attribute_name => $attr->attribute_value];
+            });
+            return $p;
+        });
+
+        $html = view('website.layouts.partials.compare-list', compact('products'))->render();
+
+        return response()->json(['html' => $html]);
+    }
+
+
+    public function globalSearch(Request $request)
+    {
+        $q = trim($request->q);
+
+        if (strlen($q) < 2) {
+            return redirect()->back();
+        }
+        $results = collect();
+
+        // Blogs / Projects / Content
+        $blogs = \App\Models\Blog::where('status', 'Active')
+            ->where(function ($query) use ($q) {
+                $query->where('title', 'like', "%$q%")
+                    ->orWhere('segment', 'like', "%$q%")
+                    ->orWhere('meta_title', 'like', "%$q%")
+                    ->orWhere('meta_keywords', 'like', "%$q%")
+                    ->orWhere('meta_description', 'like', "%$q%");
+            })
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'type' => $item->type,
+                    'title' => $item->title,
+                    'url' => route(
+                        $item->type == 'Projects' ? 'projects.details' : 'activitesDetails',
+                        $item->slug
+                    ),
+                    'image' => $item->image
+                ];
+            });
+
+        // Services
+        $services = \App\Models\Service::where('status', 'Active')
+            ->where(function ($query) use ($q) {
+                $query->where('title', 'like', "%$q%")
+                    ->orWhere('tag_line', 'like', "%$q%")
+                    ->orWhere('meta_title', 'like', "%$q%")
+                    ->orWhere('meta_description', 'like', "%$q%");
+            })
+            ->get()
+            ->map(fn($s) => [
+                'type' => 'Service',
+                'title' => $s->title,
+                'url' => route('ourFocusDetails', $s->slug),
+                'image' => $s->image
+            ]);
+
+        // Features
+        $features = \App\Models\Feature::where('status', 'Active')
+            ->where('title', 'like', "%$q%")
+            ->orWhere('description', 'like', "%$q%")
+            ->get()
+            ->map(fn($f) => [
+                'type' => 'Feature',
+                'title' => $f->title,
+                'url' => route('home'),
+                'image' => $f->image
+            ]);
+
+        // Galleries
+        $galleries = \App\Models\Gallery::where('status', 'Active')
+            ->where('name', 'like', "%$q%")
+            ->get()
+            ->map(fn($g) => [
+                'type' => 'Gallery',
+                'title' => $g->name,
+                'url' => route('gallery'),
+                'image' => $g->image
+            ]);
+
+        // Descriptions (GLOBAL CONTENT MATCH 🔥)
+        $descriptions = \App\Models\Description::where('status', 'Active')
+            ->where('details_segment', 'like', "%$q%")
+            ->limit(10)
+            ->get()
+            ->map(function ($d) use ($q) {
+
+                $plainText = strip_tags($d->details_segment);
+
+                // Default fallback
+                $url = route('home');
+
+                if ($d->reference_table === 'blogs') {
+                    $blog = \App\Models\Blog::find($d->data_id);
+                    if ($blog) {
+                        $url = route(
+                            $blog->type === 'Projects' ? 'projects.details' : 'activitesDetails',
+                            $blog->slug
+                        );
+                    }
+                }
+
+                if ($d->reference_table === 'services') {
+                    $service = \App\Models\Service::find($d->data_id);
+                    if ($service) {
+                        $url = route('ourFocusDetails', $service->slug);
+                    }
+                }
+
+                return [
+                    'type'  => 'Content',
+                    'title' => Str::limit($plainText, 80),
+                    'url'   => $url,
+                    'image' => null
+                ];
+            });
+
+        $results = $results
+            ->merge($blogs)
+            ->merge($services)
+            ->merge($features)
+            ->merge($galleries)
+            ->merge($descriptions);
+
+        return view('website.pages.search', compact('q', 'results'));
+    }
+}

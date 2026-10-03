@@ -1,0 +1,3 @@
+TRUNCATE TABLE brands;
+TRUNCATE TABLE categories;
+TRUNCATE TABLE products;

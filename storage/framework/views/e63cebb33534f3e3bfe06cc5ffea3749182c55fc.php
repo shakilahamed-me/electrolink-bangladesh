@@ -1,0 +1,1 @@
+<?php /**PATH /home/uniqtahg/public_html/resources/views/website/pages/ajax/recent_products.blade.php ENDPATH**/ ?>

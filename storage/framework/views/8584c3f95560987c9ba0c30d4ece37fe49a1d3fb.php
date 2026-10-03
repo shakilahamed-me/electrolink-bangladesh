@@ -1,0 +1,1 @@
+<?php /**PATH /home/uniqtahg/public_html/resources/views/admins/aboutUs/view.blade.php ENDPATH**/ ?>

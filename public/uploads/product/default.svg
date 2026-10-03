@@ -1,0 +1,11 @@
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="#4A90E2"/>
+  <text x="400" y="380" font-family="Arial, sans-serif" font-size="48" fill="#FFFFFF" text-anchor="middle" font-weight="bold">
+    PRODUCT
+  </text>
+  <text x="400" y="440" font-family="Arial, sans-serif" font-size="36" fill="#FFFFFF" text-anchor="middle">
+    Default Image
+  </text>
+  <rect x="300" y="250" width="200" height="200" fill="none" stroke="#FFFFFF" stroke-width="4" rx="10"/>
+  <path d="M 350 300 L 450 300 L 450 400 L 350 400 Z M 370 320 L 430 320 L 430 360 L 370 360 Z" fill="#FFFFFF" opacity="0.3"/>
+</svg>

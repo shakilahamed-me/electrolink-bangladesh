@@ -1,0 +1,67 @@
+<?php $__env->startSection('title', 'Contact Us List'); ?>
+
+<?php $__env->startSection('content'); ?>
+<div class="content-body">
+    <div class="card">
+        <div class="page-header">
+            <div class="col-8 px-0">
+                <h2 class="content-header-title float-left mb-0">Contact Us List</h2>
+            </div>
+            <div class="col-4 d-flex flex-row-reverse px-0">
+                
+            </div>
+        </div>
+
+        <div class="row" id="basic-table">
+            <div class="col-12">
+                <div class="card-body">
+                    <form action="<?php echo e(route('admin.contactUs.index')); ?>" method="get" class="row">
+                        <div class="col-md-3 col-sm-6 form-group">
+                            <label><strong>Name:</strong></label>
+                            <input type="text" class="form-control custom-input" name="name" placeholder="Name" value="<?php echo e(request()->name); ?>">
+                        </div>
+
+                        <div class="col-md-3 col-sm-6 form-group d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary btn-round btn-sm d-flex align-items-center justify-content-center" style="min-width: 100px; gap: 8px;">
+                                <i data-feather="search" style="width: 14px; height: 14px;"></i>
+                                <span>Search</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <?php if (isset($component)) { $__componentOriginal4ab1d336656b8b331f7d4493645faf81a229e972 = $component; } ?>
+<?php $component = App\View\Components\BaseTable::resolve(['tableHeaders' => $tableHeaders,'dataFields' => $dataFields,'datas' => $datas] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? (array) $attributes->getIterator() : [])); ?>
+<?php $component->withName('base-table'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag && $constructor = (new ReflectionClass(App\View\Components\BaseTable::class))->getConstructor()): ?>
+<?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?> <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal4ab1d336656b8b331f7d4493645faf81a229e972)): ?>
+<?php $component = $__componentOriginal4ab1d336656b8b331f7d4493645faf81a229e972; ?>
+<?php unset($__componentOriginal4ab1d336656b8b331f7d4493645faf81a229e972); ?>
+<?php endif; ?>
+                <?php if (isset($component)) { $__componentOriginal41fa1a726c2cdc888fd1699c1c531da853ade966 = $component; } ?>
+<?php $component = App\View\Components\Pagination::resolve(['datas' => $datas] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? (array) $attributes->getIterator() : [])); ?>
+<?php $component->withName('pagination'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag && $constructor = (new ReflectionClass(App\View\Components\Pagination::class))->getConstructor()): ?>
+<?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?> <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal41fa1a726c2cdc888fd1699c1c531da853ade966)): ?>
+<?php $component = $__componentOriginal41fa1a726c2cdc888fd1699c1c531da853ade966; ?>
+<?php unset($__componentOriginal41fa1a726c2cdc888fd1699c1c531da853ade966); ?>
+<?php endif; ?>
+            </div>
+        </div>
+    </div>
+</div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('admins.layouts.master', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH /home/uniqtahg/public_html/resources/views/admins/contactUs/index.blade.php ENDPATH**/ ?>

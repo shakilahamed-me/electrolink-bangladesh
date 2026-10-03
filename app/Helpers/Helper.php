@@ -1,0 +1,238 @@
+<?php
+function addDays($numOfDays)
+{
+    return date('Y-m-d', strtotime(date('Y-m-d') . ' + ' . $numOfDays . ' days'));
+}
+function subDays($numOfDays)
+{
+    return date('Y-m-d', strtotime(date('Y-m-d') . ' - ' . $numOfDays . ' days'));
+}
+function currentDate()
+{
+    return date('Y-m-d');
+}
+function currentTimeStamp()
+{
+    return date('Y-m-d H:i:s');
+}
+function dateFormat($date)
+{
+    return date('d F, Y', strtotime($date));
+}
+function time24HoursFormat($time)
+{
+    return date('H:i:s', strtotime($time));
+}
+function time12HoursFormat($time)
+{
+    return date('h:i:s A', strtotime($time));
+}
+function dateTime($date)
+{
+    return date('d F,Y h:i A', strtotime($date));
+}
+
+function getActiveMenuClass($routeName)
+{
+    if (empty($routeName)) {
+        return '';
+    }
+    return (url()->full() == route($routeName)) ? 'active' : '';
+}
+
+function getYesNoBadge($status)
+{
+    return ($status == 'Active') ? 'badge-success text-dark' : 'badge-danger text-dark';
+}
+function getYesNoColor($status)
+{
+    return ($status == 'Active') ? 'text-success' : 'text-danger';
+}
+
+function getStatusBadge($status)
+{
+    if ($status == 'Active')
+        return 'badge-success ';
+    if ($status == 'Inactive')
+        return 'badge-warning';
+    if ($status == 'Deleted')
+        return 'badge-danger ';
+}
+function getStatusChangeBtn($status)
+{
+    if ($status == 'Active')
+        return 'btn-secondary ';
+    if ($status == 'Inactive')
+        return 'btn-success';
+}
+function getStatusChangeIcon($status)
+{
+    return ($status == 'Active') ? "x" : "check";
+}
+
+function getVerifedChangeBtn($is_verified)
+{
+    if ($is_verified == 'Verified')
+        return 'btn-secondary ';
+    if ($is_verified == 'Pending')
+        return 'btn-success';
+}
+
+function getverifiedChangeIcon($is_verified)
+{
+    return ($is_verified == 'Verified') ? "check" : "check-circle";
+}
+
+
+function priceFormat($amount)
+{
+    return number_format($amount, 2);
+}
+
+function getDaysNumber()
+{
+    return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
+}
+function getRandomColor()
+{
+    return '#' . substr(str_shuffle("0123456789ABCDEF"), 0, 6);
+}
+
+function regeneratePagination($datas, $total, $perPage, $currentPage)
+{
+    $paginator = new \Illuminate\Pagination\LengthAwarePaginator(
+        $datas,
+        $total,
+        $perPage,
+        $currentPage,
+        ['path' => \Illuminate\Pagination\Paginator::resolveCurrentPath()]
+    );
+
+    // $from = ($currentPage - 1) * $perPage + 1;
+    // $to = min($from + $perPage - 1, $total);
+
+    // $paginator->appends(['from' => $from, 'to' => $to]);
+
+    return $paginator;
+}
+
+function getDataFrom($datas)
+{
+    return ($datas->currentPage() - 1) * $datas->perPage() + 1;
+}
+
+function getDataTo($datas)
+{
+    return min(getDataFrom($datas) + $datas->perPage() - 1, $datas->total());
+}
+
+function rowClass($key)
+{
+    return (($key % 2) ? "even-row" : "odd-row");
+}
+
+function isActiveUrl($routeName)
+{
+    return request()->route()->getName() === $routeName;
+}
+
+function userPhoto()
+{
+    return env('APP_URL') . '/public/frontend/images/profile.jpg';
+}
+function imageNotFound()
+{
+    return asset('/images/no-image.png');
+}
+function discountAvailable($stockInfo)
+{
+    if ($stockInfo->hasDiscount) {
+        $currentTimestamp = strtotime(now()); // Assuming you are using strtotime
+
+        $discountStartTimestamp = strtotime($stockInfo->discount_start_at);
+        $discountEndTimestamp = strtotime($stockInfo->discount_end_at);
+
+        return ($currentTimestamp >= $discountStartTimestamp && $currentTimestamp <= $discountEndTimestamp);
+    }
+
+    return false;
+}
+
+function productCurrentPrice($stockInfo)
+{
+   return (($stockInfo->sell_rate ) - ((discountAvailable($stockInfo)) ? ( $stockInfo->discount) : 0));
+}
+
+/**
+ * Get image with fallback to default if not found
+ */
+function getImageWithFallback($imagePath, $type = 'product')
+{
+    if (empty($imagePath)) {
+        return getDefaultImage($type);
+    }
+
+    // If it's a full URL, try to extract the relative path for file_exists check
+    $relativeCapture = $imagePath;
+    if (filter_var($imagePath, FILTER_VALIDATE_URL)) {
+        $parsedUrl = parse_url($imagePath);
+        $path = $parsedUrl['path'] ?? '';
+        
+        // Remove /public/storage/ or /storage/ from the beginning
+        if (strpos($path, '/public/storage/') === 0) {
+            $relativeCapture = 'storage/' . substr($path, 16);
+        } elseif (strpos($path, '/storage/') === 0) {
+            $relativeCapture = 'storage/' . substr($path, 9);
+        } else {
+            // If it's some other URL, just return it
+            return $imagePath;
+        }
+    }
+    
+    // Check if file exists in the public directory (where storage/ is a symlink)
+    $fullPath = public_path($relativeCapture);
+    if (!file_exists($fullPath)) {
+        return getDefaultImage($type);
+    }
+    
+    return asset($relativeCapture);
+}
+
+/**
+ * Get default image based on type
+ */
+function getDefaultImage($type = 'product')
+{
+    $defaults = [
+        'product' => 'uploads/product/default.svg',
+        'industry' => 'uploads/industry/default.svg',
+        'solution' => 'uploads/solution/default.svg',
+    ];
+    
+    return asset($defaults[$type] ?? $defaults['product']);
+}
+
+/**
+ * Get product image with fallback
+ */
+function productImage($imagePath)
+{
+    return getImageWithFallback($imagePath, 'product');
+}
+
+/**
+ * Get industry image with fallback
+ */
+function industryImage($imagePath)
+{
+    return getImageWithFallback($imagePath, 'industry');
+}
+
+/**
+ * Get solution image with fallback
+ */
+function solutionImage($imagePath)
+{
+    return getImageWithFallback($imagePath, 'solution');
+}
+

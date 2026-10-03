@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tools</title>
+    <style type="text/css">
+        body {
+  background: #222222;
+  font-family: "Helvetica Neue", "Helvetica", Arial, "Lucida   Grande", sans-serif;
+}
+
+h3 {
+  font-size: 1.5em;
+  font-weight: 100;
+  letter-spacing: 1em;
+  text-shadow: 0px 0px 20px #1abb9c;
+  color: #1abb9c;
+  display: inline-block;
+}
+
+.container {
+  font-size: 16px;
+  top: 50%;
+  left: 35%;
+  position: absolute;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.bar {
+  height: 0.3em;
+  width: 30em;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: inset 0px 0px 8px #323232;
+  overflow: hidden;
+  padding: 5px;
+}
+
+.progress {
+  height: inherit;
+  border-radius: inherit;
+  width: 0;
+  background: #1abb9c;
+  animation: load 3s linear infinite;
+  animation-delay: 2s;
+}
+
+@keyframes load {
+  0% {
+    width: 0%;
+  }
+  50% {
+    width: 100%;
+  }
+  100% {
+    width: 0%;
+    float: right;
+  }
+}
+    </style>
+</head>
+<body>
+<div class="container">
+  <h3>COMING SOON</h3>
+  <div class="bar">
+    <div class="progress"></div>
+  </div>
+</div>
+</body>
+</html>

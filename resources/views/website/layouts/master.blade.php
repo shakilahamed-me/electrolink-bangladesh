@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--====== Required meta tags ======-->
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!--====== Title ======-->
+    <meta name="title" content="@yield('title')">
+    <meta name="description" content="@yield('description')">
+    <meta name="keywords" content="@yield('keyword')">
+    <meta name="author" content="{{ env('APP_NAME') }}">
+    <meta name="copyright" content="Copyright © {{ date('Y') . ' ' . env('APP_NAME') }}">
+    <meta name="application-name" content="{{ env('APP_NAME') }}">
+
+    <!-- Open Graph - Facebook -->
+    <meta property="og:title" content="@yield('title')">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="@yield('image')">
+    <meta property="og:url" content="@yield('url')">
+    <meta property="og:description" content="@yield('description')">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title')">
+    <meta name="twitter:description" content="@yield('description')">
+    <meta name="twitter:image" content="@yield('image')">
+
+    <!-- Canonical (only one, dynamic) -->
+    <link rel="canonical" href="@yield('canonical')">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title')</title>
+
+    <meta name="robots" content="index, follow">
+    <meta name="format-detection" content="telephone=no">
+    <!--====== Favicon Icon ======-->
+    <link rel="shortcut icon" href="{{ asset($siteInfo->favicon) }}" type="image/png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset($siteInfo->favicon) }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset($siteInfo->favicon) }}">
+    <link rel="apple-touch-icon" href="{{ asset($siteInfo->logo) }}">
+    
+   <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ8EB4HJPJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JQ8EB4HJPJ');
+</script>
+    <!--====== Google Fonts ======-->
+    @include('website.layouts.partials.style')
+    @stack('style')
+    
+    
+</head>
+
+<body>
+
+    <!--====== Search From ======-->
+    <div class="modal fade search-modal" id="search-modal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form onsubmit="return false;">
+                    <div class="form-group">
+                        <input type="text" class="form_control" id="globalSearch" placeholder="Search anything..."
+                            onkeydown="handleGlobalSearch(event)">
+                        <label><i class="fa fa-search"></i></label>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!--====== Search From ======-->
+    <!--====== Start Overlay ======-->
+    <div class="offcanvas__overlay"></div>
+    <!--======  Start Header Area  ======-->
+    @include('website.layouts.partials.header')
+
+    <!--======  End Header Area  ======-->
+
+    @yield('content')
+    <!--====== Start Footer ======-->
+    @include('website.layouts.partials.footer')
+
+    <!--====== End Footer ======-->
+    <!--====== Back To Top  ======-->
+    <div class="back-to-top"><i class="far fa-arrow-up"></i></div>
+    <!--====== Jquery js ======-->
+    @include('website.layouts.partials.script')
+
+    @stack('schema')
+    @stack('js')
+
+    <script>
+        function handleGlobalSearch(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+
+                let q = e.target.value.trim();
+
+                if (q.length < 2) {
+                    alert('Please enter at least 2 characters');
+                    return;
+                }
+                window.location.href = "{{ route('global.search') }}?q=" + encodeURIComponent(q);
+            }
+        }
+    </script>
+    
+    <!-- WhatsApp Floating Button -->
+<a href="https://wa.me/8801986333311" target="_blank" class="whatsapp-float">
+    <img src="https://cdn.simpleicons.org/whatsapp/ffffff" 
+         alt="WhatsApp Chat" class="whatsapp-icon">
+</a>
+
+<style>
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 100px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+.whatsapp-icon {
+    width: 32px;
+    height: 32px;
+}
+</style>
+
+</body>
+
+</html>
