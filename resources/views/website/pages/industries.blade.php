@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', 'Industries | Unique Prime Engineering Solutions')
 @section('description', 'Explore our industries activities including power plant, health & pharma, educations, cements, fodder production, and sustainable farming practices.')
 @section('keyword', 'industry solutions, electrical service, sustainable engineering solutions')

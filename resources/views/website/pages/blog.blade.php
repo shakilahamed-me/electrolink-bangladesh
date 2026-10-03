@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', 'Our Activities | Regenerative Agro Operations')
 @section('description', 'Explore our ongoing agricultural activities including crop cultivation, livestock management,
     fodder production, and sustainable farming practices.')

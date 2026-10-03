@@ -29,6 +29,7 @@ jobs:
           **/public/uploads/**
           **/app/Http/Controllers/Seller/**
           **/app/Http/Controllers/Merchant/**
+          **/public/backends/**
           .env.example
           .env
           .editorconfig

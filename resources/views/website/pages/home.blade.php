@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', 'Unique Prime Engineering Solutions')
 @section('description', 'Unique Prime Engineering Solutions delivers reliable electrical services, innovative power solutions, and sustainable technologies to enhance industrial performance.')
 @section('keyword',

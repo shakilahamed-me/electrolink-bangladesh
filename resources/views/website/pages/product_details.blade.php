@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', $productInfo->meta_title ?? $productInfo->name)
 @section('description', $productInfo->meta_description)
 @section('keyword', $productInfo->meta_key)

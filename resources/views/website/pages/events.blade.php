@@ -5,8 +5,6 @@
 @section('image', $eventItems[0]->image ?? imageNotFound())
 @section('url', url()->current())
 @section('canonical', url()->current())
-
-
 @section('content')
 <main class="region region-content main">
     <div class="hdg1-01">

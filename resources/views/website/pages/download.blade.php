@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', 'Download | Kyoritsu Bangladesh')
 @section('description', 'Download catalogs and manuals of all Kyoritsu products. Find all product guides and manuals here.')
 @section('keywords', 'Kyoritsu products, product download, catalog, manual, support, subcategory download')

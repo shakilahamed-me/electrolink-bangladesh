@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', $whoWeAre->meta_title ?? 'About Regenerative Agrotech Limited')
 @section('description', $whoWeAre->meta_description ?? 'Learn about Regenerative Agrotech Limited, our vision, mission, and commitment to sustainable, regenerative agriculture, renewable energy, and rural development in Bangladesh.')
 @section('keyword', $whoWeAre->meta_keywords ?? 'about regenerative agrotech limited, sustainable agriculture, regenerative farming, renewable energy, rural development')

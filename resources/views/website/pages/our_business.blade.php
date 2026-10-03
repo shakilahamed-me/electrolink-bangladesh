@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', $dataInfo->meta_title ?? 'Our Business | Unique Prime Engineerng Solutions')
 @section('description', $dataInfo->meta_description ?? 'Discover our integrated business model engineering solutions, renewable energy, livestock development, and sustainable electrical engineering solutions.')
 @section('keyword', $dataInfo->meta_keywords ?? 'engineering solutions business, sustainable engineering solutions, renewable energy')

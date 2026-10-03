@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', 'Explore Brands | Regenerative Agrotech Limited')
 @section('description', 'Explore our top quality brands at Regenerative Agrotech Limited.')
 @section('keyword', 'brands, agriculture, partners')

@@ -9,7 +9,6 @@
 @section('canonical', url()->current())
 
 
-
 @section('content')
     <main><!--====== Start Page Banner ======-->
          <section class="page-banner bg_cover"

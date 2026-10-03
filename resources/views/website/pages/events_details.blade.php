@@ -1,7 +1,6 @@
 @extends('website.layouts.master')
 @section('title', $event->meta_title ?? $event->title)
 @section('description', $event->meta_description ?? '')
-
 @section('content')
 <main class="region region-content main">
     <p class="breadcrumb">

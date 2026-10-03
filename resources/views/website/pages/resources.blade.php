@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', 'Resources | Unique Prime Engineering solutions')
 @section('description', 'Unique Prime Engineering resources in Bangladesh provide technical expertise modern equipment and reliable support materials to ensure efficient and accurate engineering solutions across industries.')
 @section('keyword', 'modern equipment, engineering solutions, electrical, civil, mechanical')

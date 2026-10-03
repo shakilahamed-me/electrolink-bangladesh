@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', 'Projects | Regenerative Agrotech Limited')
 @section('description', 'Explore ongoing and completed agricultural projects of Regenerative Agrotech Limited including crop cultivation, livestock development, fodder production, and sustainable agro initiatives.')
 @section('keyword', 'Regenerative Agrotech Projects, Sustainable Agriculture Projects, Agro Projects Bangladesh, Livestock Projects, Crop Farming Projects')

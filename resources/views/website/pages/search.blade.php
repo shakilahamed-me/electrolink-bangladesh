@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', 'Search Results for "' . e($q) . '"')
 @section('description', 'Search results for "' . e($q) . '" on ' . ($siteInfo->name ?? 'our website'))
 @section('keyword', e($q))

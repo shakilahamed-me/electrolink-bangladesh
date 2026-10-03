@@ -1,5 +1,4 @@
 @extends('website.layouts.master')
-
 @section('title', $service->meta_title ?? '')
 @section('description', $service->meta_description ?? '')
 @section('keyword', $service->meta_keywords ?? '')
