@@ -25,10 +25,18 @@ jobs:
         rm -rf public/backends
         rm -f .env .env.example
 
-    - name: FTP Deploy
-      uses: appleboy/ftp-action@master
-      with:
-        host: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
-        port: 21
+    - name: Deploy via lftp
+      env:
+        FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      run: |
+        sudo apt-get update && sudo apt-get install -y lftp gettext-base
+        cat > script.lftp.template << 'EOF'
+        set ftp:ssl-allow no
+        open $FTP_SERVER
+        user $FTP_USERNAME "$FTP_PASSWORD"
+        mirror -R -v -c ./ ./
+        EOF
+        envsubst < script.lftp.template > script.lftp
+        lftp -f script.lftp
