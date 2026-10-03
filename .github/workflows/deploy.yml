@@ -13,7 +13,22 @@ jobs:
     - name: Get latest code
       uses: actions/checkout@v3
 
-    - name: Deploy via lftp
+    - name: Remove excluded files before deploy
       run: |
-        sudo apt-get update && sudo apt-get install -y lftp
-        lftp -c "set ftp:ssl-allow no; open -u ${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }} ${{ secrets.FTP_SERVER }}; mirror -R -v -c --exclude-glob .git* --exclude-glob node_modules/ --exclude-glob vendor/ --exclude-glob storage/ --exclude-glob public/uploads/ --exclude-glob .env --exclude-glob .env.example ./ ./"
+        rm -rf .git
+        rm -rf node_modules
+        rm -rf vendor
+        rm -rf storage
+        rm -rf public/uploads
+        rm -rf app/Http/Controllers/Seller
+        rm -rf app/Http/Controllers/Merchant
+        rm -rf public/backends
+        rm -f .env .env.example
+
+    - name: FTP Deploy
+      uses: appleboy/ftp-action@master
+      with:
+        host: ${{ secrets.FTP_SERVER }}
+        username: ${{ secrets.FTP_USERNAME }}
+        password: ${{ secrets.FTP_PASSWORD }}
+        port: 21
