@@ -206,9 +206,7 @@
                     <div class="nav-right-item">
                         <div class="nav-action">
 
-                            @if(isset($siteInfo->portfolio_url) && !empty($siteInfo->portfolio_url))
-                                <a href="{{ $siteInfo->portfolio_url }}" target="_blank" class="theme-btn style-one d-none d-md-inline-block ms-3" style="padding: 10px 25px; line-height: 24px; font-size: 14px;">Portfolio</a>
-                            @endif
+                            <a href="{{ route('aboutUs') }}" class="theme-btn style-one d-none d-md-inline-block ms-3" style="padding: 10px 25px; line-height: 24px; font-size: 14px;">Portfolio</a>
 
                         </div>
                         <div class="navbar-toggler">
