@@ -23,7 +23,8 @@ jobs:
         rm -rf app/Http/Controllers/Seller
         rm -rf app/Http/Controllers/Merchant
         rm -rf public/backends
-        rm -f .env .env.example
+        rm -f .env .env.example .gitignore
+        rm -rf .github
 
     - name: Deploy via lftp
       env:
@@ -40,6 +41,19 @@ jobs:
         open $FTP_SERVER
         user $FTP_USERNAME "$FTP_PASSWORD"
         mirror -R --ignore-time --parallel=10 -v ./ ./
+        rm -f public/check_login_tmp.php
+        rm -f error_log
+        rm -f public/error_log
+        rm -f .ftpquota
+        rm -f .ftp-deploy-sync-state.json
+        rm -f changed_files.txt
+        rm -f update_files.txt
+        rm -f .htaccessf
+        rm -f .htaccesss
+        rm -f script.lftp
+        rm -r -f test
+        rm -r -f data-transfer
+        rm -r -f well-known
         EOF
         envsubst < /tmp/script.lftp.template > /tmp/script.lftp
         lftp -f /tmp/script.lftp

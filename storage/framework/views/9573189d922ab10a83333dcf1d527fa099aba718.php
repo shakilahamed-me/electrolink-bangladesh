@@ -1,1 +1,0 @@
-<?php /**PATH /home/uniqtahg/public_html/resources/views/website/pages/ajax/categories.blade.php ENDPATH**/ ?>
