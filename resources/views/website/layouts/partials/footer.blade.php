@@ -40,12 +40,12 @@
                             <img src="{{ asset($siteInfo->logo) }}" width="100" class="mb-25" alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions Logo' }}" loading="lazy">
                             <p>{{ $siteInfo->footer_content ?? $siteInfo->name }}</p>
                             <div class="social-box">
-                                <a href="{{ $siteInfo->facebook_url }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                                <a href="{{ $siteInfo->twitter_url }}" target="_blank"><i class="fab fa-twitter"></i></a>
-                                <a href="{{ $siteInfo->linkedin_url }}" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                                <a href="{{ $siteInfo->pinterest_url }}" target="_blank"><i class="fab fa-pinterest-p"></i></a>
-                                <a href="{{ $siteInfo->instagram_url }}" target="_blank"><i class="fab fa-instagram"></i></a>
-                                <a href="{{ $siteInfo->youtube_url }}" target="_blank"><i class="fab fa-youtube"></i></a>
+                                <a href="{{ $siteInfo->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="{{ $siteInfo->twitter_url }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="{{ $siteInfo->linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="{{ $siteInfo->pinterest_url }}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                                <a href="{{ $siteInfo->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="{{ $siteInfo->youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                             </div>
                         </div>
                     </div>
@@ -79,7 +79,7 @@
                                         </div>
                                         <div class="content">
                                             <span class="title">Location</span>
-                                            <p>Baishteki, Mipur 13, Dhaka-1216, Bangladesh</p>
+                                            <p>{{ $siteInfo->address ?? 'Baishteki, Mirpur 13, Dhaka-1216, Bangladesh' }}</p>
                                         </div>
                                     </div>
                                     <div class="agricko-info-box mb-25">

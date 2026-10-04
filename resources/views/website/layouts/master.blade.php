@@ -128,7 +128,7 @@
     </script>
     
     <!-- WhatsApp Floating Button -->
-<a href="https://wa.me/8801986333311" target="_blank" class="whatsapp-float">
+<a href="https://wa.me/{{ $siteInfo->whatsapp_number ?? '8801986333311' }}" target="_blank" class="whatsapp-float">
     <img src="https://cdn.simpleicons.org/whatsapp/ffffff" 
          alt="WhatsApp Chat" class="whatsapp-icon">
 </a>

@@ -195,10 +195,10 @@
                         <div class="theme-menu-bottom mt-5 d-block d-xl-none">
                             <h5>Follow Us</h5>
                             <ul class="social-link">
-                                <li><a href="{{ $siteInfo->facebook_url }}" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
-                                <li><a href="{{ $siteInfo->twitter_url }}" target="_blank"><i class="fab fa-twitter"></i></a></li>
-                                <li><a href="{{ $siteInfo->linkedin_url }}" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="{{ $siteInfo->youtube_url }}" target="_blank"><i class="fab fa-youtube"></i></a></li>
+                                <li><a href="{{ $siteInfo->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="{{ $siteInfo->twitter_url }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
+                                <li><a href="{{ $siteInfo->linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="{{ $siteInfo->youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
                             </ul>
                         </div>
                     </div>

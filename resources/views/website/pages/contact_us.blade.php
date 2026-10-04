@@ -40,8 +40,10 @@
                                 </div>
                                 <div class="content">
                                     <h5>Call This Number</h5>
-                                    <p><a href="tel:+8801986333311">+8801986333311</a></p>
-                                    <p><a href="tel:+8801986333311">+8801986333311</a></p>
+                                    <p><a href="tel:{{ $siteInfo->phone ?? '+8801986333311' }}">{{ $siteInfo->phone ?? '+8801986333311' }}</a></p>
+                                    @if($siteInfo->phone_optional)
+                                    <p><a href="tel:{{ $siteInfo->phone_optional }}">{{ $siteInfo->phone_optional }}</a></p>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -53,8 +55,10 @@
                                 </div>
                                 <div class="content">
                                     <h5>Email Address</h5>
-                                    <p><a href="mailto:your@agricko.com">info@uniqueprime.com.bd</a></p>
-                                    <p><a href="mailto:info@uniqueprime.com.bd">sales@uniqueprime.com.bd</a></p>
+                                    <p><a href="mailto:{{ $siteInfo->email ?? 'info@uniqueprime.com.bd' }}">{{ $siteInfo->email ?? 'info@uniqueprime.com.bd' }}</a></p>
+                                    @if($siteInfo->email_optional)
+                                    <p><a href="mailto:{{ $siteInfo->email_optional }}">{{ $siteInfo->email_optional }}</a></p>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -66,9 +70,7 @@
                                 </div>
                                 <div class="content">
                                     <h5>Our Location</h5>
-                                    <p>Baishteki, Mirpur 13, Dhaka-1216</p>
-                                    <p>Dhaka, Bangladesh</p>
-
+                                    <p>{{ $siteInfo->address ?? 'Baishteki, Mirpur 13, Dhaka-1216, Dhaka, Bangladesh' }}</p>
                                 </div>
                             </div>
                         </div>
@@ -87,7 +89,7 @@
                             <!-- Section Title -->
                             <div class="section-title text-center mb-60 text-white" data-aos="fade-up"
                                 data-aos-duration="1000">
-                                <span class="sub-title"><i class="flaticon-leaves"></i>Get in Touch</span>
+                                <span class="sub-title"><i class="fas fa-envelope"></i>Get in Touch</span>
                                 <h2>Get in Touch</h2>
                             </div>
                         </div>
