@@ -9,6 +9,8 @@ use App\Traits\SystemTrait;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
 use DB;
+use Exception;
+use Illuminate\Support\Facades\Schema;
 
 class SiteInfoController extends BaseController
 {
@@ -18,6 +20,17 @@ class SiteInfoController extends BaseController
     public function __construct(SiteInfoRepository $repository)
     {
         $this->repository = $repository;
+    }
+    /**
+     * Adds site_infos.youtube_url if the migration has not been run on this database.
+     */
+    private function ensureYoutubeColumn(): void
+    {
+        if (!Schema::hasColumn('site_infos', 'youtube_url')) {
+            Schema::table('site_infos', function ($table) {
+                $table->string('youtube_url')->nullable();
+            });
+        }
     }
     function index(): View
     {
@@ -29,6 +42,7 @@ class SiteInfoController extends BaseController
 
     public function store(SiteInfoRequest $request): JsonResponse
     {
+        $this->ensureYoutubeColumn();
         DB::beginTransaction();
         try {
             $data = $request->validated();
@@ -47,7 +61,7 @@ class SiteInfoController extends BaseController
             if ($dataInfo) {
                 $message = 'Company Info ' . (($dataInfo->wasChanged()) ? 'Updated' : 'Created') . ' Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'site_infos', $message);
-                $url = (auth('admin')->user()->can('site-info')) ? route('admin.aboutUs.index') : null;
+                $url = route('admin.siteInfo.index');
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
             } else {
