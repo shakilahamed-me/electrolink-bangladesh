@@ -24,7 +24,7 @@ class AdminFactory extends Factory
         return [
             'first_name' => 'Al',
             'last_name' => 'Mamun',
-            'email' => 'admin@tools.com.bd',
+            'email' => 'admin@uniqueprime.com.bd',
             'phone' => '01612423280',
             'password' => '123Abc@', // You can customize the password
             'role_id' => Role::inRandomorder()->first()->id??null,

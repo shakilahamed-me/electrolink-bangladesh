@@ -1,9 +1,7 @@
 @extends('website.layouts.master')
-@section('title', 'Gallery | Regenerative Agrotech Limited')
-@section('description', 'Explore the photo gallery of Regenerative Agrotech Limited showcasing regenerative farming,
-    livestock development, silage production, renewable energy use, and sustainable agricultural activities in Bangladesh.')
-@section('keyword', 'Regenerative Agrotech Gallery, Sustainable Agriculture Photos, Agro Project Gallery Bangladesh,
-    Livestock Farming Images, Silage Production Gallery, Green Agriculture')
+@section('title', 'Gallery | Unique Prime Engineering Solutions')
+@section('description', 'Explore the photo gallery of Unique Prime Engineering Solutions showcasing engineering, testing equipment, calibration tools, and solutions.')
+@section('keyword', 'Engineering Gallery, Testing Equipment Photos, Calibration Gallery, Unique Prime Gallery')
 @section('image', asset('frontend/images/innerpage/bg/page-banner.jpg'))
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -57,12 +55,12 @@
 {
   "@context": "https://schema.org",
   "@type": "ImageGallery",
-  "name": "Project Gallery - Regenerative Agrotech Limited",
-  "description": "A visual showcase of regenerative farming, livestock development, silage production, renewable energy integration, and sustainable agricultural activities by Regenerative Agrotech Limited in Bangladesh.",
+  "name": "Project Gallery - Unique Prime Engineering Solutions",
+  "description": "A visual showcase of engineering, testing, calibration, and power solutions by Unique Prime Engineering Solutions in Bangladesh.",
   "url": "{{ url()->current() }}",
   "publisher": {
     "@type": "Organization",
-    "name": "{{ $siteInfo->name ?? 'Regenerative Agrotech Limited' }}",
+    "name": "{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions' }}",
     "logo": {
       "@type": "ImageObject",
       "url": "{{ $siteInfo->logo ?? asset('frontend/images/default.png') }}"

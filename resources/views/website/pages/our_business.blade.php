@@ -1,6 +1,6 @@
 @extends('website.layouts.master')
 @section('title', $dataInfo->meta_title ?? 'Our Business | Unique Prime Engineerng Solutions')
-@section('description', $dataInfo->meta_description ?? 'Discover our integrated business model engineering solutions, renewable energy, livestock development, and sustainable electrical engineering solutions.')
+@section('description', $dataInfo->meta_description ?? 'Discover our integrated business model engineering solutions, testing, calibration, and sustainable electrical engineering solutions.')
 @section('keyword', $dataInfo->meta_keywords ?? 'engineering solutions business, sustainable engineering solutions, renewable energy')
 @section('image', (isset($dataInfo->image) && $dataInfo->image) ? asset($dataInfo->image) : asset('frontend/images/about.jpg'))
 @section('url', url()->current())
@@ -43,14 +43,14 @@
                     <div class="col-lg-6">
                         <div class="business-intro-content mb-50" data-aos="fade-left" data-aos-duration="1000">
                             <div class="section-title mb-25">
-                                <span class="sub-title"><i class="flaticon-leaves"></i> Integrated Ecosystem</span>
+                                <span class="sub-title"><i class="fas fa-cogs"></i> Integrated Ecosystem</span>
                                 <h2>{{ $dataInfo->sub_title ?? 'Building Bangladesh\'s Electrical Engineering Soltuions' }}</h2>
                             </div>
                             <div class="cms-content">
                                 @if($dataInfo && $dataInfo->description)
                                     {!! $dataInfo->description !!}
                                 @else
-                                    <p>We're pioneering a holistic approach that combines engineering solutions, renewable energy, livestock development, and agroforestry to create a self-sustaining business model that benefits both people and planet.</p>
+                                    <p>We're pioneering a holistic approach that combines engineering solutions, testing, calibration, and power solutions to create a reliable and efficient model that benefits industries.</p>
                                 @endif
                             </div>
                         </div>
@@ -66,7 +66,7 @@
                 <div class="row justify-content-center mb-60">
                     <div class="col-lg-8">
                         <div class="section-title text-center" data-aos="fade-up" data-aos-duration="1000">
-                            <span class="sub-title"><i class="flaticon-leaves"></i> Our Business Pillars</span>
+                            <span class="sub-title"><i class="fas fa-cogs"></i> Our Business Pillars</span>
                             <h2>Four Integrated Verticals Working in Harmony</h2>
                         </div>
                     </div>
@@ -83,13 +83,13 @@
                         <div class="pillar-content mb-50" data-aos="fade-right" data-aos-duration="1000">
                             <div class="pillar-header">
                                 <span class="pillar-num">01</span>
-                                <h3>{{ $pillar1->title ?? 'Regenerative Crop Farming' }}</h3>
+                                <h3>{{ $pillar1->title ?? 'Testing & Calibration' }}</h3>
                             </div>
                             <div class="cms-content">
                                 @if($pillar1 && $pillar1->description)
                                     {!! $pillar1->description !!}
                                 @else
-                                    <p>Restoring soil health and biodiversity through chemical-free cultivation, crop rotation, and carbon sequestration practices.</p>
+                                    <p>Delivering state-of-the-art testing and calibration services for precise and reliable electrical measurements across industries.</p>
                                 @endif
                             </div>
                         </div>
@@ -107,13 +107,13 @@
                         <div class="pillar-content mb-50" data-aos="fade-left" data-aos-duration="1000">
                             <div class="pillar-header">
                                 <span class="pillar-num">02</span>
-                                <h3>{{ $pillar2->title ?? 'Solar Grazing & Renewable Energy' }}</h3>
+                                <h3>{{ $pillar2->title ?? 'Advanced Electrical Solutions' }}</h3>
                             </div>
                             <div class="cms-content">
                                 @if($pillar2 && $pillar2->description)
                                     {!! $pillar2->description !!}
                                 @else
-                                    <p>Dual-use land systems combining solar energy production with livestock grazing for maximum productivity.</p>
+                                    <p>Advanced electrical solutions ensuring reliability and precision for industrial growth.</p>
                                 @endif
                             </div>
                         </div>
@@ -131,13 +131,13 @@
                         <div class="pillar-content mb-50" data-aos="fade-right" data-aos-duration="1000">
                             <div class="pillar-header">
                                 <span class="pillar-num">03</span>
-                                <h3>{{ $pillar3->title ?? 'Livestock Development' }}</h3>
+                                <h3>{{ $pillar3->title ?? 'Maintenance & Support' }}</h3>
                             </div>
                             <div class="cms-content">
                                 @if($pillar3 && $pillar3->description)
                                     {!! $pillar3->description !!}
                                 @else
-                                    <p>Sustainable animal husbandry integrating.</p>
+                                    <p>Comprehensive maintenance and troubleshooting support for industrial machinery and electrical grids.</p>
                                 @endif
                             </div>
                         </div>
@@ -155,13 +155,13 @@
                         <div class="pillar-content mb-50" data-aos="fade-left" data-aos-duration="1000">
                             <div class="pillar-header">
                                 <span class="pillar-num">04</span>
-                                <h3>{{ $pillar4->title ?? 'Agroforestry & Tree Plantation' }}</h3>
+                                <h3>{{ $pillar4->title ?? 'Engineering Projects & Consultation' }}</h3>
                             </div>
                             <div class="cms-content">
                                 @if($pillar4 && $pillar4->description)
                                     {!! $pillar4->description !!}
                                 @else
-                                    <p>Integrating native trees and shrubs to enhance biodiversity, improve soil quality, and create additional income streams.</p>
+                                    <p>Providing expert consultation and end-to-end execution for large-scale engineering and electrical projects.</p>
                                 @endif
                             </div>
                         </div>
@@ -177,30 +177,30 @@
                 <div class="row justify-content-center">
                     <div class="col-lg-3 col-md-6">
                         <div class="stat-card" data-aos="zoom-in" data-aos-duration="1000">
-                            <div class="icon"><i class="flaticon-farm"></i></div>
+                            <div class="icon"><i class="fas fa-industry"></i></div>
                             <h2 class="counter">500</h2><span class="plus">+</span>
-                            <p>Acres Managed</p>
+                            <p>Projects Completed</p>
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6">
                         <div class="stat-card" data-aos="zoom-in" data-aos-duration="1200">
-                            <div class="icon"><i class="flaticon-solar-panel"></i></div>
-                            <h2 class="counter">100</h2><span class="plus">kW</span>
-                            <p>Solar Capacity</p>
+                            <div class="icon"><i class="fas fa-users"></i></div>
+                            <h2 class="counter">100</h2><span class="plus">+</span>
+                            <p>Clients Served</p>
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6">
                         <div class="stat-card" data-aos="zoom-in" data-aos-duration="1400">
-                            <div class="icon"><i class="flaticon-farmer"></i></div>
+                            <div class="icon"><i class="fas fa-hard-hat"></i></div>
                             <h2 class="counter">50</h2><span class="plus">+</span>
-                            <p>Farmers Supported</p>
+                            <p>Engineers Deployed</p>
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6">
                         <div class="stat-card" data-aos="zoom-in" data-aos-duration="1600">
-                            <div class="icon"><i class="flaticon-growth"></i></div>
+                            <div class="icon"><i class="fas fa-tools"></i></div>
                             <h2 class="counter">1000</h2><span class="plus">+</span>
-                            <p>Tons CO₂ Captured</p>
+                            <p>Equipment Calibrated</p>
                         </div>
                     </div>
                 </div>
@@ -214,7 +214,7 @@
                 <div class="row justify-content-center mb-60">
                     <div class="col-lg-8">
                         <div class="section-title text-center" data-aos="fade-up" data-aos-duration="1000">
-                            <span class="sub-title"><i class="flaticon-leaves"></i> Why Partner With Us</span>
+                            <span class="sub-title"><i class="fas fa-cogs"></i> Why Partner With Us</span>
                             <h2>The Engineering Advantage</h2>
                         </div>
                     </div>
@@ -224,8 +224,8 @@
                         $advantages = [
                             ['icon' => 'flaticon-idea', 'title' => 'Innovation First', 'desc' => 'Cutting-edge technologies for maximum efficiency.'],
                             ['icon' => 'flaticon-eco-friendly', 'title' => 'Holistic Integration', 'desc' => 'Synergies between verticals create resource efficiency.'],
-                            ['icon' => 'flaticon-medal', 'title' => 'Quality Assured', 'desc' => 'Premium organic products benefitting people and planet.'],
-                            ['icon' => 'flaticon-group', 'title' => 'Community Focused', 'desc' => 'Training and employment for local farmers.'],
+                            ['icon' => 'flaticon-medal', 'title' => 'Quality Assured', 'desc' => 'Premium engineering solutions benefitting industries.'],
+                            ['icon' => 'flaticon-group', 'title' => 'Client Focused', 'desc' => 'Dedicated support and execution for our clients.'],
                         ];
                     @endphp
                     @foreach($advantages as $adv)

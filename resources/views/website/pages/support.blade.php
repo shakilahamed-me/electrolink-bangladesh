@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Support | Kyoritsu Bangladesh')
+@section('title', 'Support | Unique Prime Engineering Solutions')
 @section('description', 'Get answers to your questions and support information on our Support page.')
 @section('keyword', 'support, help, FAQ, customer support, contact')
 @section('image', asset('frontend/images/page_header/ph_support_bg.png'))
@@ -125,10 +125,10 @@
   },
   "publisher": {
     "@type": "Organization",
-    "name": "Kyoritsu Bangladesh",
+    "name": "Unique Prime Engineering Solutions",
     "logo": {
       "@type": "ImageObject",
-      "url": "{{ asset('frontend/images/global/en/logo-black.png') }}"
+      "url": "{{ asset($siteInfo->logo ?? 'frontend/images/logo.png') }}"
     }
   },
   "mainEntity": [

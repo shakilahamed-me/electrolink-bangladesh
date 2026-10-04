@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>Tools Bangladesh-Quotation</title>
+    <title>Unique Prime Engineering Solutions-Quotation</title>
     {{-- <title>{{ $fileName ?? 'N/A' }}</title> --}}
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -392,7 +392,7 @@ img {
                 </div>
                 <div class="footer-item">
                     <i class="fa-solid fa-globe"></i>
-                    <span>www.tools.com.bd<br>{{ $siteInfo->email ?? 'N/A' }}</span>
+                    <span>www.uniqueprime.com.bd<br>{{ $siteInfo->email ?? 'N/A' }}</span>
                 </div>
                 <div class="footer-item" style="width: 300px;">
                     <i class="fa-solid fa-location-dot"></i>

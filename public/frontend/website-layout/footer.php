@@ -13,7 +13,7 @@
         <div class="info_item text-center">
           <img src="images/growth.png" alt="growth">
           <h2 class="title">Marketplace</h2>
-          <p>Tools Bangladesh is a Trustworthy e-Marketplace in Bangladesh. Connect buyer and seller on the trade fair.</p>
+          <p>Unique Prime Engineering Solutions is a Trustworthy e-Marketplace in Bangladesh. Connect buyer and seller on the trade fair.</p>
         </div>
       </div>
       <div class="col-lg-4 col-md-6">
@@ -50,7 +50,7 @@
                 </li>
                 <li>
                   <i class="fa-solid fa-envelope"></i>
-                  <a href=""> sales@tools.com.bd</a>
+                  <a href=""> sales@uniqueprime.com.bd</a>
                 </li>
               </ul>
             </div>
@@ -116,7 +116,7 @@
   <div class="container">
     <ul class="list-unstyled d-flex justify-content-center justify-content-md-start">
       <li>Copyright@2023</li>
-      <li>Tools Bangladesh</li>
+      <li>Unique Prime Engineering Solutions</li>
     </ul>
   </div>
 </section>

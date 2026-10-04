@@ -2,7 +2,7 @@
 @section('title', $service->meta_title ?? $service->title)
 @section('description', $service->meta_description ??
     Str::limit(strip_tags(optional($service->contents->first())->details_segment), 160))
-@section('keyword', $service->meta_keywords ?? 'regenerative agriculture, sustainable farming, agro services')
+@section('keyword', $service->meta_keywords ?? 'engineering services, electrical testing, calibration services')
 @section('image', asset($service->image ?? imageNotFound()))
 @section('url', url()->current())
 @section('canonical', url()->current())

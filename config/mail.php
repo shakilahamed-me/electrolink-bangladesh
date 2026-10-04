@@ -101,7 +101,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'abdullahfardeen.iconic@gmail.com'),
-        'name' => env('MAIL_FROM_NAME', 'Tools Bangladesh'),
+        'name' => env('MAIL_FROM_NAME', 'Unique Prime Engineering Solutions'),
     ],
 
     /*

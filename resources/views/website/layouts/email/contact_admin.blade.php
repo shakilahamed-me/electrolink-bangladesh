@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Regenerative Agrotech Ltd.| New Inquiry Received</title>
+    <title>Unique Prime Engineering Solutions | New Inquiry Received</title>
 </head>
 <body style="font-family: Arial, sans-serif; font-size: 14px; margin: 0; padding: 0; color: #333;">
     <div style="width: 95%; max-width: 600px; margin: 10px auto; background-color: #fff; border: 1px solid #ddd; padding: 20px;">
 
         <!-- Header -->
         <div style="text-align: center; margin-bottom: 20px;">
-             <h1 style="text-align: center;font-size: 40px;">{{$siteInfo->name ?? 'Kyoritsu Bangladesh'}}</h1>
+             <h1 style="text-align: center;font-size: 40px;">{{$siteInfo->name ?? 'Unique Prime Engineering Solutions'}}</h1>
             <h1 style="height: 2px; background-color: #16f0d3; margin: 10px 0 0 0; font-size: 0;"></h1>
             <h2 style="color: #58595b; font-size: 20px; margin-top: 10px;">New Inquiry Received</h2>
         </div>
@@ -59,7 +59,7 @@
                         <table style="display: inline-block; border-collapse: collapse;">
                             <tr>
                                 <td>🌐</td>
-                                <td style="padding-left: 5px; font-size: 12px; color: #555;">farm.com.bd<br>{{ $siteInfo->email ?? 'N/A' }}</td>
+                                <td style="padding-left: 5px; font-size: 12px; color: #555;">uniqueprime.com.bd<br>{{ $siteInfo->email ?? 'N/A' }}</td>
                             </tr>
                         </table>
                     </td>

@@ -1,6 +1,9 @@
 @extends('website.layouts.master')
-@section('title', 'Contact Us')
-@section('description', 'Contact Us')
+@section('title', 'Contact Us | Unique Prime Engineering Solutions')
+@section('description', 'Get in touch with Unique Prime Engineering Solutions for advanced electrical testing, calibration services, and technical support.')
+@section('keyword', 'Contact Unique Prime Engineering Solutions, testing services inquiry, calibration support, engineering consulting Bangladesh')
+@section('url', url()->current())
+@section('canonical', url()->current())
 @section('content')
 
     <main><!--====== Start Page Banner ======-->

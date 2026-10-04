@@ -1,7 +1,7 @@
 @extends('website.layouts.master')
 @section('title', $blogInfo->title)
-@section('description', $blogInfo->meta_description)
-@section('keyword', $blogInfo->meta_keywords)
+@section('description', $blogInfo->meta_description ?? 'Read about ' . ($blogInfo->title ?? 'our resource') . ' at Unique Prime Engineering Solutions.')
+@section('keyword', $blogInfo->meta_keywords ?? ($blogInfo->title ?? 'Resource') . ', engineering knowledge, technical support')
 @section('image', asset($blogInfo->image))
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -125,7 +125,7 @@
     "datePublished": "{{ $blogInfo->created_at }}",
     "publisher": {
         "@type": "Organization",
-        "name": "{{ $siteInfo->name ?? 'Kyoritsu Bangladesh' }}",
+        "name": "{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions' }}",
         "logo": {
             "@type": "ImageObject",
             "url": "{{ $siteInfo->logo ?? '' }}"

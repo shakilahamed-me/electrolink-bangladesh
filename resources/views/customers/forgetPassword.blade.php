@@ -60,7 +60,7 @@ You can reset password from bellow link:
                                         <tbody>
                                             <tr>
                                                 <td width="100%" align="center">
-                                                    <img width="200" src="{{ $siteInfo->logo??'https://tools.com.bd/public/frontend/images/logo-1.png' }}" alt="CodeWiz Logo" border="0" style="text-align: center;"/>
+                                                    <img width="200" src="{{ $siteInfo->logo??'https://uniqueprime.com.bd/public/frontend/images/logo-1.png' }}" alt="CodeWiz Logo" border="0" style="text-align: center;"/>
                                                 </td>
                                             </tr>
                                         </tbody>

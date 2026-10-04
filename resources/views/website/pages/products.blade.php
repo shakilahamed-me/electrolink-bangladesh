@@ -115,7 +115,7 @@
                                     <i class="fas fa-question-circle"></i> Got Questions?
                                 </div>
                                 <h2 class="section-main-title">Frequently Asked Questions</h2>
-                                <p class="section-description">Find answers to common questions about our wide range of agricultural products.</p>
+                                <p class="section-description">Find answers to common questions about our wide range of engineering products.</p>
                             </div>
 
                             <div class="faq-accordion" data-aos="fade-up" data-aos-duration="800">
@@ -286,7 +286,7 @@
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Line up",
+  "name": "Products",
   "description": "Explore our wide range of products at Unique Prime Engineering Solutions.",
   "url": "{{ url()->current() }}",
   "isPartOf": {

@@ -104,7 +104,7 @@ class LoginController extends BaseController
                 DB::commit();
                 // dd($dataInfo);
                 // $this->loginAfterRegister($dataInfo);
-                $url = route('support.myhioki.login');
+                $url = route('customer.loginPage');
                 $message = "Registration Successfully Done.";
 
                 return response()->json($this->successResponse($message, $url, null), 200);

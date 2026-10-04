@@ -73,7 +73,7 @@
                                     <i class="fas fa-question-circle"></i> Got Questions?
                                 </div>
                                 <h2 class="section-main-title">Frequently Asked Questions</h2>
-                                <p class="section-description">Find answers to common questions about our environmental and agricultural resources.</p>
+                                <p class="section-description">Find answers to common questions about our engineering and technical resources.</p>
                             </div>
 
                             <div class="faq-accordion" data-aos="fade-up" data-aos-duration="800">

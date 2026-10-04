@@ -117,24 +117,7 @@ Route::get('/support/service/{slug}', [WebsiteController::class, 'supportService
 Route::get('/faqs', [WebsiteController::class, 'faq'])->name('support.faq');
 Route::get('/faq/search', [WebsiteController::class, 'faq'])->name('faq.search');
 
-Route::get('/sitemap.xml', function () {
-    $urls = [
-        url('/'),
-        route('aboutUs'),
-        route('contact.us'),
-        route('products'),
-        route('services'),
-        route('projects'),
-        route('gallery'),
-    ];
-    $xml = '<?xml version="1.0" encoding="UTF-8"?>';
-    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-    foreach ($urls as $url) {
-        $xml .= '<url><loc>' . $url . '</loc><lastmod>' . date('Y-m-d') . '</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>';
-    }
-    $xml .= '</urlset>';
-    return response($xml)->header('Content-Type', 'text/xml');
-});
+
 
 
 Route::get('/news', [WebsiteController::class, 'news'])->name('news');
@@ -180,6 +163,8 @@ Route::get('{slug}', [WebsiteController::class, 'handleDynamicSlug'])->name('dyn
 Route::post('/filter-products-by-category', [WebsiteController::class, 'productFilterByCategory'])->name('products.filter.by.category');
 
 // for support and service request
+Route::get('/request-service', [ServiceRequestController::class, 'requestForServices'])->name('requestForServices');
+Route::post('/request-service', [ServiceRequestController::class, 'store'])->name('requestForServices.store');
 
 // for background calls start
 

@@ -23,10 +23,12 @@
       
         <tr>
             <!-- Footer -->
-            <p style="text-align: center; margin-top: 20px;">
-                <strong>Thank you for shopping with <a href="https://tools.com.bd/"
-                        style="color: #065c06;">Tools Bangladesh</a></strong>
-            </p>
+            <td>
+                <p style="text-align: center; margin-top: 20px;">
+                    <strong>Thank you for shopping with <a href="https://uniqueprime.com.bd/"
+                            style="color: #065c06;">Unique Prime Engineering Solutions</a></strong>
+                </p>
+            </td>
         </tr>
     </table>
 </body>

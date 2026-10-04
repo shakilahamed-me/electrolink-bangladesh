@@ -78,7 +78,7 @@ class ContactUsController extends BaseController
              * -------------------------
              */
                 Mail::send('website.layouts.email.contact_admin', ['data' => $data], function ($message) {
-                    $message->to('info@farm.com.bd')
+                    $message->to('info@uniqueprime.com.bd')
                         ->subject('New Contact Inquiry Received');
                 });
 
@@ -88,7 +88,7 @@ class ContactUsController extends BaseController
              */
                 Mail::send('website.layouts.email.contact_customer_reply', ['data' => $data], function ($message) use ($data) {
                     $message->to($data['contact_email'])
-                        ->subject('Thank you for contacting Regenerative Agrotech Ltd.');
+                        ->subject('Thank you for contacting Unique Prime Engineering Solutions');
                 });
 
 

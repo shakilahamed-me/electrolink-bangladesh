@@ -12,7 +12,7 @@
                 <div class="row align-items-center">
                     <div class="col-lg-7">
                         <div class="section-title">
-                            <h3>Join Our Community for Agricultural Updates Newsletter</h3>
+                            <h3>Join Our Community for Engineering Updates Newsletter</h3>
                         </div>
                     </div>
                     <div class="col-lg-5">
@@ -37,7 +37,7 @@
                     <!--=== Footer Widget ===-->
                     <div class="footer-widget footer-about-widget mb-40">
                         <div class="widget-content">
-                            <img src="{{ asset($siteInfo->logo) }}" width="100" class="mb-25" alt="{{ $siteInfo->name }}">
+                            <img src="{{ asset($siteInfo->logo) }}" width="100" class="mb-25" alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions Logo' }}" loading="lazy">
                             <p>{{ $siteInfo->footer_content ?? $siteInfo->name }}</p>
                             <div class="social-box">
                                 <a href="{{ $siteInfo->facebook_url }}" target="_blank"><i class="fab fa-facebook-f"></i></a>

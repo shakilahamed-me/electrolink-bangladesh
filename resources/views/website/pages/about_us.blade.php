@@ -1,7 +1,7 @@
 @extends('website.layouts.master')
-@section('title', $whoWeAre->meta_title ?? 'About Regenerative Agrotech Limited')
-@section('description', $whoWeAre->meta_description ?? 'Learn about Regenerative Agrotech Limited, our vision, mission, and commitment to sustainable, regenerative agriculture, renewable energy, and rural development in Bangladesh.')
-@section('keyword', $whoWeAre->meta_keywords ?? 'about regenerative agrotech limited, sustainable agriculture, regenerative farming, renewable energy, rural development')
+@section('title', $whoWeAre->meta_title ?? 'About Unique Prime Engineering Solutions')
+@section('description', $whoWeAre->meta_description ?? 'Learn about Unique Prime Engineering Solutions, our vision, mission, and commitment to electrical testing, calibration, and maintenance in Bangladesh.')
+@section('keyword', $whoWeAre->meta_keywords ?? 'Unique Prime Engineering Solutions, electrical testing, calibration services, maintenance, engineering solutions')
 @section('image', imageNotFound())
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -113,7 +113,7 @@
                                 @if($vision && $vision->description)
                                     {!! $vision->description !!}
                                 @else
-                                    <p>To be the leading pioneer in regenerative agriculture in South Asia, setting a global benchmark for sustainable farming, environmental stewardship, and social impact in the agricultural sector.</p>
+                                    <p>To be the leading pioneer in engineering solutions in South Asia, setting a global benchmark for reliable testing, calibration, and industrial support.</p>
                                 @endif
                             </div>
                         </div>

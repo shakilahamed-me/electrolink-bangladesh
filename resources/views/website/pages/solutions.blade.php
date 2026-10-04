@@ -1,7 +1,7 @@
 @extends('website.layouts.master')
 @section('title', 'Solutions | Unique Prime Engineering solutions')
 @section('description', 'Explore Unique Prime Engineering solutions offer in  Bangladesh the advanced electrical testing calibration and maintenance services ensuring safety accuracy and reliable performance across industries.')
-@section('keyword', 'testing calibration, advanced electrical solutions,ensuring safety, Livestock Projects, Crop Farming Projects')
+@section('keyword', 'testing calibration, advanced electrical solutions, ensuring safety, Engineering Projects')
 @section('image', asset('frontend/images/innerpage/bg/page-banner.jpg'))
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -73,7 +73,7 @@
                                     <i class="fas fa-question-circle"></i> Got Questions?
                                 </div>
                                 <h2 class="section-main-title">Frequently Asked Questions</h2>
-                                <p class="section-description">Find answers to common questions about our agricultural solutions and services.</p>
+                                <p class="section-description">Find answers to common questions about our engineering solutions and services.</p>
                             </div>
 
                             <div class="faq-accordion" data-aos="fade-up" data-aos-duration="800">
@@ -135,6 +135,8 @@
   }
 }
 </script>
+@endpush
+
 @push('js')
     <script>
         document.addEventListener('DOMContentLoaded', function() {

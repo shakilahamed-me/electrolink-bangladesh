@@ -1,7 +1,7 @@
 @extends('website.layouts.master')
-@section('title', 'Explore Brands | Regenerative Agrotech Limited')
-@section('description', 'Explore our top quality brands at Regenerative Agrotech Limited.')
-@section('keyword', 'brands, agriculture, partners')
+@section('title', 'Explore Brands | Unique Prime Engineering Solutions')
+@section('description', 'Explore our top quality engineering brands at Unique Prime Engineering Solutions.')
+@section('keyword', 'brands, engineering, partners, testing equipment')
 @section('url', url()->current())
 @section('canonical', url()->current())
 

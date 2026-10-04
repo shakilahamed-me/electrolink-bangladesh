@@ -1,5 +1,9 @@
 @extends('website.layouts.master')
-@section('title', 'Request For Services')
+@section('title', 'Request For Services | Unique Prime Engineering Solutions')
+@section('description', 'Request a quote for our advanced electrical testing, calibration, and engineering services at Unique Prime Engineering Solutions.')
+@section('keyword', 'request service, engineering quote, electrical testing, calibration services')
+@section('url', url()->current())
+@section('canonical', url()->current())
 
 @section('content')
     <style>

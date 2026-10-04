@@ -54,9 +54,6 @@
     @include('website.layouts.partials.style')
     @stack('style')
     
-    <!-- Google Search Console -->
-    <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_ID" />
-
     <!-- Schema Markup for Local Business -->
     <script type="application/ld+json">
     {

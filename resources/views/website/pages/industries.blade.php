@@ -1,7 +1,7 @@
 @extends('website.layouts.master')
 @section('title', 'Industries | Unique Prime Engineering Solutions')
-@section('description', 'Explore our industries activities including power plant, health & pharma, educations, cements, fodder production, and sustainable farming practices.')
-@section('keyword', 'industry solutions, electrical service, sustainable engineering solutions')
+@section('description', 'Explore our industries activities including power plant, health & pharma, educations, cements, electrical testing, and calibration services.')
+@section('keyword', 'industry solutions, electrical service, testing services, calibration, engineering solutions')
 @section('image', imageNotFound())
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -112,7 +112,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Our Activities",
-  "description": "Explore our industries activities including power plant, health & pharma, educations, cements, fodder production, and sustainable farming practices.",
+  "description": "Explore our industries activities including power plant, health & pharma, educations, cements, electrical testing, and calibration services.",
   "url": "{{ url()->current() }}",
   "isPartOf": {
     "@type": "WebSite",

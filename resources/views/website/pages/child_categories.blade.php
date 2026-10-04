@@ -1,17 +1,37 @@
 @extends('website.layouts.master')
-@section('title', $categoryInfo->meta_title)
-@section('description', $categoryInfo->meta_description)
-@section('keyword', $categoryInfo->meta_keywords)
-@section('image', $categoryInfo->image)
+@section('title', $categoryInfo->meta_title ?? $categoryInfo->name)
+@section('description', $categoryInfo->meta_description ?? 'Explore ' . ($categoryInfo->name ?? 'our collection') . ' at Unique Prime Engineering Solutions.')
+@section('keyword', $categoryInfo->meta_keywords ?? ($categoryInfo->name ?? 'Category') . ', engineering solutions, testing, calibration')
+@section('image', $categoryInfo->image ? asset($categoryInfo->image) : imageNotFound())
 @section('url', url()->current())
 @section('canonical', url()->current())
 
+@push('style')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "{{ url('/') }}"
+  },{
+    "@type": "ListItem",
+    "position": 2,
+    "name": "{{ $categoryInfo->name ?? 'Category' }}",
+    "item": "{{ url()->current() }}"
+  }]
+}
+</script>
+@endpush
+
 @section('content')
     <div class="pageHeader">
-        <div class="pageHeader_bg"><img src="{{ asset('frontend/images/global/pageHeader_bg.png') }}" alt="Line up"
+        <div class="pageHeader_bg"><img src="{{ asset('frontend/images/global/pageHeader_bg.png') }}" alt="{{ $categoryInfo->name ?? 'Category' }}"
                 loading="lazy"></div>
         <div class="pageHeader_inner">
-            <h1 class="pageHeader_title">Line up</h1>
+            <h1 class="pageHeader_title">{{ $categoryInfo->name ?? 'Category' }}</h1>
         </div>
     </div>
 
@@ -19,7 +39,7 @@
         <div class="pankuzu_inner">
             <ul class="pankuzu_list">
                 <li class="pankuzu_item"><a href="{{ route('home') }}">HOME</a></li>
-                <li class="pankuzu_item">Line up</li>
+                <li class="pankuzu_item">{{ $categoryInfo->name ?? 'Category' }}</li>
             </ul>
         </div>
     </nav>
@@ -82,9 +102,9 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Products",
-  "description": "{{ $productList[0]->meta_description ?? 'Explore our wide range of products.' }}",
+  "description": "{{ $categoryInfo->meta_description ?? 'Explore our wide range of products.' }}",
   "url": "{{ url()->current() }}",
-  "image": "{{ asset($productList[0]->thumbnail ?? 'frontend/images/default.png') }}"
+  "image": "{{ asset($categoryInfo->image ?? 'frontend/images/default.png') }}"
 }
 </script>
 @endpush

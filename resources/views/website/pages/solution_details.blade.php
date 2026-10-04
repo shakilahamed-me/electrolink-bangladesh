@@ -109,7 +109,7 @@
   "url": "{{ url()->current() }}",
   "publisher": {
     "@type": "Organization",
-    "name": "Regenerative Agrotech Limited"
+    "name": "Unique Prime Engineering Solutions"
   }
 }
 </script>

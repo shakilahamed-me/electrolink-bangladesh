@@ -1,10 +1,49 @@
 @extends('website.layouts.master')
 @section('title', $productInfo->meta_title ?? $productInfo->name)
-@section('description', $productInfo->meta_description)
-@section('keyword', $productInfo->meta_key)
-@section('image', $productInfo->thumbnail)
+@section('description', $productInfo->meta_description ?? 'Discover ' . ($productInfo->name ?? 'our product') . ' for advanced electrical testing and calibration.')
+@section('keyword', $productInfo->meta_key ?? ($productInfo->name ?? 'Product') . ', electrical testing, engineering equipment')
+@section('image', productImage($productInfo->thumbnail))
 @section('url', url()->current())
 @section('canonical', url()->current())
+
+@push('style')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "{{ $productInfo->name }}",
+  "image": "{{ productImage($productInfo->thumbnail) }}",
+  "description": "{{ strip_tags($productInfo->meta_description ?? $productInfo->short_description) }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{{ $productInfo->brand->name ?? env('APP_NAME') }}"
+  },
+  "url": "{{ url()->current() }}"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "{{ url('/') }}"
+  },{
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Products",
+    "item": "{{ route('products') }}"
+  },{
+    "@type": "ListItem",
+    "position": 3,
+    "name": "{{ $productInfo->name }}",
+    "item": "{{ url()->current() }}"
+  }]
+}
+</script>
+@endpush
 
 @section('content')
 
@@ -35,7 +74,7 @@
                 <div class="project-details-wrapper">
                     <div class="project-item">
                         <div class="thumbnail mb-40" data-aos="fade-up" data-aos-duration="1000">
-                            <img src="{{ productImage($productInfo->thumbnail) }}" alt="{{ $productInfo->name }}">
+                            <img src="{{ productImage($productInfo->thumbnail) }}" alt="{{ $productInfo->name }}" loading="lazy">
                         </div>
 
                         <div class="content" data-aos="fade-up" data-aos-duration="1200">
@@ -94,7 +133,7 @@
                         <div class="contact-box" data-aos="fade-up">
                             <h3 class="mb-20">Interested in this product?</h3>
                             <p class="mb-30">Contact us via WhatsApp for more information, pricing, or to place an order.</p>
-                            <a href="https://wa.me/{{ $siteInfo->WhatsApp_Number }}?text=Hi, I'm interested in {{ urlencode($productInfo->name) }}. Can you provide more details?" 
+                            <a href="https://wa.me/{{ $siteInfo->whatsapp_number }}?text=Hi, I'm interested in {{ urlencode($productInfo->name) }}. Can you provide more details?" 
                                target="_blank" 
                                class="whatsapp-contact-btn">
                                 <i class="fab fa-whatsapp"></i> Contact Us on WhatsApp
@@ -176,19 +215,4 @@
 
 @endsection
 
-@push('schema')
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": "{{ $productInfo->name }}",
-        "description": "{{ $productInfo->meta_description }}",
-        "url": "{{ url()->current() }}",
-        "image": "{{ $productInfo->thumbnail }}",
-        "brand": {
-            "@type": "Brand",
-            "name": "Unique Prime Engineering Solutions"
-        }
-    }
-</script>
-@endpush
+

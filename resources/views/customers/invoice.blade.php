@@ -169,7 +169,7 @@
                             <img src="{{ asset('/images/global.png') }}" style="height: 30px; width: 30px;">
                         </td>
                         <td style="vertical-align: middle; padding-left: 10px;">
-                            <span style="font-size: 14px;">www.tools.com.bd<br>{{ $siteInfo->email ?? 'N/A' }}</span>
+                            <span style="font-size: 14px;">www.uniqueprime.com.bd<br>{{ $siteInfo->email ?? 'N/A' }}</span>
                         </td>
                     </tr>
                 </table>

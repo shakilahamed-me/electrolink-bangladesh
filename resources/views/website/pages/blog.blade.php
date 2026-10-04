@@ -1,9 +1,7 @@
 @extends('website.layouts.master')
-@section('title', 'Our Activities | Regenerative Agro Operations')
-@section('description', 'Explore our ongoing agricultural activities including crop cultivation, livestock management,
-    fodder production, and sustainable farming practices.')
-@section('keyword', 'agro activities, regenerative farming activities, livestock farming, fodder production, sustainable
-    agriculture')
+@section('title', 'Our Activities | Unique Prime Engineering Solutions')
+@section('description', 'Explore our ongoing engineering activities including testing, calibration, equipment maintenance, and technical solutions.')
+@section('keyword', 'engineering activities, testing services, calibration, technical solutions, maintenance')
 @section('image', imageNotFound())
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -70,11 +68,11 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Our Activities",
-  "description": "Our ongoing agricultural activities including crop cultivation, livestock management, fodder production, and regenerative farming practices.",
+  "description": "Our ongoing engineering activities including testing, calibration, maintenance, and technical solutions.",
   "url": "{{ url()->current() }}",
   "isPartOf": {
     "@type": "WebSite",
-    "name": "Regenerative Agrotech Limited",
+    "name": "Unique Prime Engineering Solutions",
     "url": "{{ url('/') }}"
   },
   "mainEntity": {

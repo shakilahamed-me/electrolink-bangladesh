@@ -2,7 +2,7 @@
 @section('title', $focus->meta_title ?? $focus->title)
 @section('description', $focus->meta_description ??
     Str::limit(strip_tags(optional($focus->contents->first())->details_segment), 160))
-@section('keyword', $focus->meta_keywords ?? 'regenerative agriculture, sustainable farming, agro services')
+@section('keyword', $focus->meta_keywords ?? 'engineering solutions, testing, calibration, focus areas')
 @section('image', asset($focus->image ?? imageNotFound()))
 @section('url', url()->current())
 @section('canonical', url()->current())

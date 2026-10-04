@@ -1,10 +1,40 @@
 @extends('website.layouts.master')
 @section('title', $service->meta_title ?? '')
-@section('description', $service->meta_description ?? '')
-@section('keyword', $service->meta_keywords ?? '')
-@section('image', $service->image ?? imageNotFound())
+@section('description', $service->meta_description ?? 'Learn about our ' . ($service->title ?? 'service') . ' at Unique Prime Engineering Solutions.')
+@section('keyword', $service->meta_keywords ?? ($service->title ?? 'Service') . ', engineering services, electrical testing')
+@section('image', asset($service->image ?? imageNotFound()))
 @section('url', url()->current())
 @section('canonical', url()->current())
+
+@push('style')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "{{ url('/') }}"
+  },{
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Service & Support",
+    "item": "{{ route('support') }}"
+  },{
+    "@type": "ListItem",
+    "position": 3,
+    "name": "{{ $service->type }}",
+    "item": "{{ route('support.service', ['typeSlug' => Str::slug($service->type)]) }}"
+  },{
+    "@type": "ListItem",
+    "position": 4,
+    "name": "{{ $service->title ?? '' }}",
+    "item": "{{ url()->current() }}"
+  }]
+}
+</script>
+@endpush
 
 @section('content')
     <main class="region region-content main">
@@ -37,7 +67,7 @@
                         <li>
                             <a href="{{ route('support') }}">Service & Support</a>
                             <ul>
-                                <li><a href="{{ route('support.myhioki.login') }}">Login</a></li>
+                                <li><a href="{{ route('customer.loginPage') }}">Login</a></li>
                                 <li><a href="{{route('support.faq')}}">FAQ</a></li>
                                 {{-- Calibration & Repair --}}
                                 @php

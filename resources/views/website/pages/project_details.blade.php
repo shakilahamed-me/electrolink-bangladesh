@@ -1,7 +1,7 @@
 @extends('website.layouts.master')
 @section('title', $projectInfo->title)
-@section('description', $projectInfo->meta_description)
-@section('keyword', $projectInfo->meta_keywords)
+@section('description', $projectInfo->meta_description ?? 'Explore ' . ($projectInfo->title ?? 'our project') . ' at Unique Prime Engineering Solutions.')
+@section('keyword', $projectInfo->meta_keywords ?? ($projectInfo->title ?? 'Project') . ', engineering solutions, testing, calibration')
 @section('image', asset($projectInfo->image))
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -59,7 +59,7 @@
                 <div class="col-lg-12">
                     <div class="section-title text-center mb-55" data-aos="fade-up" data-aos-duration="1000">
                         <span class="sub-title"><i class="flaticon-leaves"></i>Recent Projects</span>
-                        <h2>Similar Agricultural Initiatives</h2>
+                        <h2>Similar Engineering Projects</h2>
 
 
                     </div>
@@ -103,13 +103,13 @@
 {
   "@context": "https://schema.org",
   "@type": "Project",
-  "name": "Agricultural Development Project",
-  "description": "A sustainable agricultural project focusing on regenerative farming, soil health, and eco-friendly practices in Bangladesh.",
+  "name": "Engineering Development Project",
+  "description": "A successful engineering project focusing on advanced testing, calibration, and power solutions in Bangladesh.",
   "image": "{{ asset('frontend/images/innerpage/project/project-single1.jpg') }}",
   "url": "{{ url()->current() }}",
   "creator": {
     "@type": "Organization",
-    "name": "Regenerative Agrotech Limited"
+    "name": "Unique Prime Engineering Solutions"
   }
 }
 </script>

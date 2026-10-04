@@ -1,7 +1,7 @@
 @extends('website.layouts.master')
-@section('title', 'Projects | Regenerative Agrotech Limited')
-@section('description', 'Explore ongoing and completed agricultural projects of Regenerative Agrotech Limited including crop cultivation, livestock development, fodder production, and sustainable agro initiatives.')
-@section('keyword', 'Regenerative Agrotech Projects, Sustainable Agriculture Projects, Agro Projects Bangladesh, Livestock Projects, Crop Farming Projects')
+@section('title', 'Projects | Unique Prime Engineering Solutions')
+@section('description', 'Explore ongoing and completed engineering projects of Unique Prime Engineering Solutions including testing, calibration, and power solutions.')
+@section('keyword', 'Engineering Projects, Testing Projects, Power Solutions Bangladesh, Calibration Projects')
 @section('image', asset('frontend/images/innerpage/bg/page-banner.jpg'))
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -70,12 +70,12 @@
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Projects - Regenerative Agrotech Limited",
-  "description": "A collection of sustainable agriculture and livestock development projects by Regenerative Agrotech Limited.",
+  "name": "Projects - Unique Prime Engineering Solutions",
+  "description": "A collection of successful engineering, testing, and calibration projects by Unique Prime Engineering Solutions.",
   "url": "{{ url()->current() }}",
   "publisher": {
     "@type": "Organization",
-    "name": "{{ $siteInfo->name ?? 'Regenerative Agrotech Limited' }}",
+    "name": "{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions' }}",
     "logo": {
       "@type": "ImageObject",
       "url": "{{ $siteInfo->logo ?? asset('frontend/images/logo.png') }}"

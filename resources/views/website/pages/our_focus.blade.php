@@ -1,9 +1,7 @@
 @extends('website.layouts.master')
-@section('title', 'Our Focus Areas | Regenerative Agrotech Limited')
-@section('description', 'Explore the key focus areas of our regenerative agro project, including crop farming, livestock
-    development, renewable energy, and sustainable agriculture.')
-@section('keyword', 'regenerative agriculture, focus areas, sustainable farming, livestock development, renewable
-    energy')
+@section('title', 'Our Focus Areas | Unique Prime Engineering Solutions')
+@section('description', 'Explore the key focus areas of Unique Prime Engineering Solutions, including electrical solutions, testing, calibration, and maintenance.')
+@section('keyword', 'electrical solutions, testing, calibration, engineering maintenance')
 @section('image', imageNotFound())
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -70,7 +68,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Our Focus Areas",
-  "description": "Key focus areas of our regenerative and sustainable agro project, including crop farming, livestock development, renewable energy, and community support.",
+  "description": "Key focus areas of our engineering services, including testing, calibration, maintenance, and reliable electrical solutions.",
   "url": "{{ url()->current() }}",
   "publisher": {
     "@type": "Organization",

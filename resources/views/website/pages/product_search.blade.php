@@ -11,18 +11,18 @@
 
 
     <div class="pageHeader">
-        <div class="pageHeader_bg"><img src="{{ asset('frontend/images/global/pageHeader_bg.png') }}" alt="Line up"
+        <div class="pageHeader_bg"><img src="{{ asset('frontend/images/global/pageHeader_bg.png') }}" alt="Search Results"
                 loading="lazy">
         </div>
         <div class="pageHeader_inner">
-            <div class="pageHeader_title">Line up</div>
+            <div class="pageHeader_title">Search Results</div>
         </div>
     </div>
     <nav class="pankuzu">
         <div class="pankuzu_inner">
             <ul class="pankuzu_list">
                 <li class="pankuzu_item"><a href="{{ route('home') }}">HOME</a></li>
-                <li class="pankuzu_item"><a href="#lineup">Line up</a></li>
+                <li class="pankuzu_item"><a href="{{ route('products') }}">Products</a></li>
                 <li class="pankuzu_item">Free word search results</li>
             </ul>
         </div>
@@ -65,7 +65,7 @@
                                                 <div class="list_left">
                                                     <div class="list_img ">
                                                         <a href="{{ route('dynamicUrl', ['slug' => $product->slug]) }}"><img
-                                                                src="{{ asset($product->thumbnail) }}" alt=""
+                                                                src="{{ asset($product->thumbnail) }}" alt="{{ $product->name }}"
                                                                 loading="lazy"></a>
                                                     </div>
                                                     <div class="list_btnArea">
@@ -103,7 +103,7 @@
                                                 <ul class="list_marks">
                                                     @foreach ($product->productImage as $img)
                                                         <li class="list_mark">
-                                                            <img src="{{ asset($img->image) }}" alt=""
+                                                            <img src="{{ asset($img->image) }}" alt="{{ $product->name }}"
                                                                 loading="lazy" title="{{ $img->title ?? '' }}">
                                                         </li>
                                                     @endforeach

@@ -1,9 +1,7 @@
 @extends('website.layouts.master')
-@section('title', 'Services | Regenerative Agrotech Limited')
-@section('description', 'Explore the key services of our regenerative agro project, including crop farming, livestock
-    development, renewable energy, and sustainable agriculture.')
-@section('keyword', 'regenerative agriculture, services, sustainable farming, livestock development, renewable
-    energy')
+@section('title', 'Services | Unique Prime Engineering Solutions')
+@section('description', 'Explore the key services of Unique Prime Engineering Solutions, including electrical testing, calibration, and maintenance.')
+@section('keyword', 'engineering services, electrical testing, calibration services, maintenance')
 @section('image', imageNotFound())
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -70,7 +68,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Services",
-  "description": "Key services of our regenerative and sustainable agro project, including crop farming, livestock development, renewable energy, and community support.",
+  "description": "Key services of our engineering company, including electrical testing, calibration, and power solutions.",
   "url": "{{ url()->current() }}",
   "publisher": {
     "@type": "Organization",
