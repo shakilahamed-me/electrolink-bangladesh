@@ -25,6 +25,7 @@ class SiteInfo extends Model
         'linkedin_url',
         'instagram_url',
         'pinterest_url',
+        'youtube_url',
         'footer_content',
         'portfolio_url',
     ];

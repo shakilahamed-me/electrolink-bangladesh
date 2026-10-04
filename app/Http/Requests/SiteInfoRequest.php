@@ -37,6 +37,7 @@ class SiteInfoRequest extends FormRequest
                     'linkedin_url' => 'nullable|string|url',
                     'instagram_url' => 'nullable|string|url',
                     'pinterest_url' => 'nullable|string|url',
+                    'youtube_url' => 'nullable|string|url',
                     'footer_content' => 'nullable|string',
                     'portfolio_url' => 'nullable|string|url',
                 ];
@@ -56,6 +57,7 @@ class SiteInfoRequest extends FormRequest
                     'linkedin_url' => 'nullable|string|url',
                     'instagram_url' => 'nullable|string|url',
                     'pinterest_url' => 'nullable|string|url',
+                    'youtube_url' => 'nullable|string|url',
                     'footer_content' => 'nullable|string',
                     'portfolio_url' => 'nullable|string|url',
                 ];

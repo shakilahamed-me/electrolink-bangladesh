@@ -198,7 +198,7 @@
                                 <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
                                 <li><a href="#"><i class="fab fa-twitter"></i></a></li>
                                 <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="https://www.youtube.com/@uniqueprimeengineeringsolution" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                                @if (!empty($siteInfo->youtube_url))<li><a href="{{ $siteInfo->youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>@endif
                             </ul>
                         </div>
                     </div>

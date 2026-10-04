@@ -101,6 +101,13 @@
                         </div>
 
                         <div class="col-md-6 mb-2">
+                            <label><strong>YouTube URL</strong></label>
+                            <input type="url" class="form-control" name="youtube_url"
+                                value="{{ $dataInfo->youtube_url ?? '' }}"
+                                placeholder="https://www.youtube.com/@yourchannel">
+                        </div>
+
+                        <div class="col-md-6 mb-2">
                             <label><strong>Portfolio URL</strong></label>
                             <input type="url" class="form-control" name="portfolio_url"
                                 value="{{ $dataInfo->portfolio_url ?? '' }}"
