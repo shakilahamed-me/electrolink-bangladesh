@@ -45,6 +45,7 @@
                                 <a href="{{ $siteInfo->linkedin_url }}" target="_blank"><i class="fab fa-linkedin-in"></i></a>
                                 <a href="{{ $siteInfo->pinterest_url }}" target="_blank"><i class="fab fa-pinterest-p"></i></a>
                                 <a href="{{ $siteInfo->instagram_url }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                                <a href="https://www.youtube.com/@uniqueprimeengineeringsolution" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                             </div>
                         </div>
                     </div>
