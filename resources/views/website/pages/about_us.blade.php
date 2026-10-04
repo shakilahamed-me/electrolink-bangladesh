@@ -55,7 +55,7 @@
                                 @if($whoWeAre && $whoWeAre->description)
                                     {!! $whoWeAre->description !!}
                                 @else
-                                    <p>Regenerative Agrotech Limited is a forward-looking agricultural organization in Bangladesh, dedicated to building a sustainable and regenerative agro ecosystem. Our integrated approach combines regenerative crop farming, renewable energy, livestock development, and modern agricultural technology to create a self-sustaining model that supports food security, environmental protection, and rural prosperity.</p>
+                                    <p>Unique Prime Engineering Solutions is a premier engineering service provider in Bangladesh, dedicated to delivering top-tier electrical testing, calibration, and industrial maintenance services. Our integrated approach combines advanced diagnostic tools, expert engineering, and modern technology to ensure the safety, efficiency, and reliability of your industrial systems.</p>
                                 @endif
                             </div>
                         </div>
@@ -84,7 +84,7 @@
                                 @if($mission && $mission->description)
                                     {!! $mission->description !!}
                                 @else
-                                    <p>Our mission is to revolutionize the agricultural landscape by implementing regenerative practices that restore soil health, enhance biodiversity, and provide high-quality organic produce. We aim to empower rural communities through technology and sustainable energy solutions.</p>
+                                    <p>Our mission is to empower industries by providing precise testing, accurate calibration, and reliable engineering solutions. We aim to enhance operational efficiency, ensure safety compliance, and deliver innovative technical support tailored to the unique needs of our clients in Bangladesh.</p>
                                 @endif
                             </div>
                         </div>

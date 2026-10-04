@@ -54,7 +54,26 @@
     @include('website.layouts.partials.style')
     @stack('style')
     
-    
+    <!-- Google Search Console -->
+    <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_ID" />
+
+    <!-- Schema Markup for Local Business -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EngineeringBusiness",
+      "name": "{{ env('APP_NAME') }}",
+      "image": "{{ asset($siteInfo->logo) }}",
+      "@id": "{{ env('APP_URL') }}",
+      "url": "{{ env('APP_URL') }}",
+      "telephone": "{{ $siteInfo->phone ?? '' }}",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ $siteInfo->address ?? '' }}",
+        "addressCountry": "BD"
+      }
+    }
+    </script>
 </head>
 
 <body>
