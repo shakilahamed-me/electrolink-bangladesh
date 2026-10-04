@@ -212,7 +212,7 @@
         <section class="modern-faq-section" style="padding-top: 40px; padding-bottom: 40px;">
             <div class="container">
                 <div class="row justify-content-center">
-                    <div class="col-lg-10">
+                    <div class="col-lg-12">
                         <div class="section-header text-center mb-5" data-aos="fade-up">
                             <div class="section-subtitle">
                                 <i class="fas fa-question-circle"></i> Got Questions?
@@ -222,24 +222,28 @@
                         </div>
 
                         <div class="faq-accordion" data-aos="fade-up" data-aos-duration="800">
-                            @foreach ($faqList as $index => $faq)
-                                <div class="faq-accordion-item {{ $index === 0 ? 'active' : '' }}">
-                                    <div class="faq-question-wrapper">
-                                        <button class="faq-question-btn" type="button">
-                                            <span class="question-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                                            <span class="question-text">{{ $faq->question }}</span>
-                                            <span class="question-icon">
-                                                <i class="fas fa-plus"></i>
-                                            </span>
-                                        </button>
-                                    </div>
-                                    <div class="faq-answer-wrapper" style="display: {{ $index === 0 ? 'block' : 'none' }}">
-                                        <div class="faq-answer-content">
-                                            {!! $faq->answer !!}
+                            <div class="row">
+                                @foreach ($faqList as $index => $faq)
+                                    <div class="col-lg-6 mb-3">
+                                        <div class="faq-accordion-item">
+                                            <div class="faq-question-wrapper">
+                                                <button class="faq-question-btn" type="button">
+                                                    <span class="question-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                                    <span class="question-text">{{ $faq->question }}</span>
+                                                    <span class="question-icon">
+                                                        <i class="fas fa-plus"></i>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                            <div class="faq-answer-wrapper" style="display: none;">
+                                                <div class="faq-answer-content">
+                                                    {!! $faq->answer !!}
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            @endforeach
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                 </div>

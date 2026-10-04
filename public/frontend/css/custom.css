@@ -1404,7 +1404,7 @@
     height: 50px;
     background: linear-gradient(135deg, #08b4e5 0%, #2c2c2c 100%);
     color: #fff;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
     border-radius: 12px;
     transition: all 0.3s ease;
@@ -1416,7 +1416,7 @@
 
 .faq-question-btn .question-text {
     flex: 1;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
     color: #1a1a1a;
     line-height: 1.4;
@@ -1454,10 +1454,11 @@
 }
 
 .faq-answer-content {
-    padding: 0 30px 30px 100px;
+    padding: 0 30px 30px 30px;
     color: #666;
     font-size: 16px;
     line-height: 1.8;
+    text-align: justify;
 }
 
 .faq-answer-content p {

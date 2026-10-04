@@ -1794,7 +1794,7 @@ label {
 
 /* Footer CSS */
 .footer-one {
-  padding-top: 100px;
+  padding-top: 0;
 }
 
 .default-footer {
