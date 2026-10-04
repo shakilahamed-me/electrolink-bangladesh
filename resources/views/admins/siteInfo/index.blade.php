@@ -108,10 +108,11 @@
                         </div>
 
                         <div class="col-md-6 mb-2">
-                            <label><strong>Portfolio URL</strong></label>
-                            <input type="url" class="form-control" name="portfolio_url"
-                                value="{{ $dataInfo->portfolio_url ?? '' }}"
-                                placeholder="https://portfolio.com/yourprofile">
+                            <label><strong>Portfolio PDF (Company Profile)</strong></label>
+                            <input type="file" class="form-control" name="portfolio_url" accept=".pdf">
+                            @if(!empty($dataInfo->portfolio_url))
+                                <small class="text-success">Current PDF uploaded. <a href="{{ asset($dataInfo->portfolio_url) }}" target="_blank">View</a></small>
+                            @endif
                         </div>
 
                         <div class="col-md-6 mb-2">

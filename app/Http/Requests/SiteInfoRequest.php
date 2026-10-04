@@ -39,7 +39,7 @@ class SiteInfoRequest extends FormRequest
                     'pinterest_url' => 'nullable|string|url',
                     'youtube_url' => 'nullable|string|url',
                     'footer_content' => 'nullable|string',
-                    'portfolio_url' => 'nullable|string|url',
+                    'portfolio_url' => 'nullable|file|mimes:pdf',
                 ];
                 break;
 
@@ -59,7 +59,7 @@ class SiteInfoRequest extends FormRequest
                     'pinterest_url' => 'nullable|string|url',
                     'youtube_url' => 'nullable|string|url',
                     'footer_content' => 'nullable|string',
-                    'portfolio_url' => 'nullable|string|url',
+                    'portfolio_url' => 'nullable|file|mimes:pdf',
                 ];
                 break;
         }

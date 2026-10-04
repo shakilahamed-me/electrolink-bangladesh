@@ -56,6 +56,13 @@ class SiteInfoController extends BaseController
                 $data['favicon'] = $faviconPath;
             }
 
+            if ($request->hasFile('portfolio_url')) {
+                $portfolioPath = $request->file('portfolio_url')->store('portfolio', 'public');
+                $data['portfolio_url'] = $portfolioPath;
+            } else {
+                unset($data['portfolio_url']); // prevent overwriting with null if nothing uploaded
+            }
+
             $dataInfo = $this->repository->createOrUpdate($data);
 
             if ($dataInfo) {

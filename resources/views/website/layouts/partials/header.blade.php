@@ -195,10 +195,10 @@
                         <div class="theme-menu-bottom mt-5 d-block d-xl-none">
                             <h5>Follow Us</h5>
                             <ul class="social-link">
-                                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
-                                <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                @if (!empty($siteInfo->youtube_url))<li><a href="{{ $siteInfo->youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>@endif
+                                <li><a href="{{ $siteInfo->facebook_url }}" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="{{ $siteInfo->twitter_url }}" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                                <li><a href="{{ $siteInfo->linkedin_url }}" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="{{ $siteInfo->youtube_url }}" target="_blank"><i class="fab fa-youtube"></i></a></li>
                             </ul>
                         </div>
                     </div>
@@ -206,7 +206,11 @@
                     <div class="nav-right-item">
                         <div class="nav-action">
 
-                            <a href="{{ route('aboutUs') }}" class="theme-btn style-one d-none d-md-inline-block ms-3" style="padding: 10px 25px; line-height: 24px; font-size: 14px;">Portfolio</a>
+                            @if(!empty($siteInfo->portfolio_url))
+                                <a href="{{ asset($siteInfo->portfolio_url) }}" target="_blank" class="theme-btn style-one d-none d-md-inline-block ms-3" style="padding: 10px 25px; line-height: 24px; font-size: 14px;">Portfolio</a>
+                            @else
+                                <a href="{{ route('aboutUs') }}" class="theme-btn style-one d-none d-md-inline-block ms-3" style="padding: 10px 25px; line-height: 24px; font-size: 14px;">Portfolio</a>
+                            @endif
 
                         </div>
                         <div class="navbar-toggler">
