@@ -199,3 +199,8 @@ Route::group(['prefix' => 'ajax', 'as' => 'ajax.'], function () {
 Route::get('/compare/products', [WebsiteController::class, 'comparePage'])->name('compare.page');
 Route::post('/ajax/get-compare-products', [WebsiteController::class, 'getCompareProducts'])->name('ajax.getCompareProducts');
 // for background calls end
+
+// 404 Fallback Redirect to Home
+Route::fallback(function () {
+    return redirect()->route('home');
+});

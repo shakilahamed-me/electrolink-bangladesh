@@ -678,10 +678,10 @@ class WebsiteController extends BaseController
              }
 
 
-            abort(404);
+            return redirect()->route('home');
 
         } catch (\Exception $e) {
-            abort(404);
+            return redirect()->route('home');
         }
     }
     

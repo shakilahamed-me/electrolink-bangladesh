@@ -127,17 +127,50 @@ trait SystemTrait
     }
 
 
-    public function imageUpload($image, $folder)
+    private function convertToWebp($image, $folder)
     {
-
-        $imageName = Str::slug(pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME)) . '-' . uniqid() . '.' . $image->getClientOriginalExtension();
-
+        $imageName = Str::slug(pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME)) . '-' . uniqid() . '.webp';
+        
         if (!Storage::disk('public')->exists($folder)) {
             Storage::disk('public')->makeDirectory($folder);
         }
 
-        $image->storeAs($folder, $imageName, 'public');
-        return $folder . '/' . $imageName;
+        $destinationPath = storage_path('app/public/' . $folder . '/' . $imageName);
+        $extension = strtolower($image->getClientOriginalExtension());
+        $sourcePath = $image->getRealPath();
+        
+        $img = null;
+        if (in_array($extension, ['jpg', 'jpeg'])) {
+            $img = @imagecreatefromjpeg($sourcePath);
+        } elseif ($extension == 'png') {
+            $img = @imagecreatefrompng($sourcePath);
+            if ($img) {
+                imagepalettetotruecolor($img);
+                imagealphablending($img, true);
+                imagesavealpha($img, true);
+            }
+        } elseif ($extension == 'gif') {
+            $img = @imagecreatefromgif($sourcePath);
+            if ($img) {
+                imagepalettetotruecolor($img);
+            }
+        }
+
+        if ($img) {
+            imagewebp($img, $destinationPath, 80);
+            imagedestroy($img);
+            return $folder . '/' . $imageName;
+        }
+
+        // Fallback to original if conversion fails
+        $fallbackName = Str::slug(pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME)) . '-' . uniqid() . '.' . $extension;
+        $image->storeAs($folder, $fallbackName, 'public');
+        return $folder . '/' . $fallbackName;
+    }
+
+    public function imageUpload($image, $folder)
+    {
+        return $this->convertToWebp($image, $folder);
     }
     public function deleteImage($folder, $image)
     {
@@ -150,17 +183,10 @@ trait SystemTrait
     public function __multiImageCreate($images, $folder, $id)
     {
         foreach ($images as $key => $image) {
-
-            $imageName = Str::slug(pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME)) . '-' . uniqid() . '.' . $image->getClientOriginalExtension();
-
-            if (!Storage::disk('public')->exists($folder)) {
-                Storage::disk('public')->makeDirectory($folder);
-            }
-
-            $image->storeAs($folder, $imageName, 'public');
+            $imagePath = $this->convertToWebp($image, $folder);
             ProductImage::create([
                 'product_id' => $id,
-                'image' => $folder . '/' . $imageName
+                'image' => $imagePath
             ]);
         }
         return true;
@@ -169,17 +195,10 @@ trait SystemTrait
     public function __multiImageUpload($images, $folder, $id)
     {
         foreach ($images as $key => $image) {
-
-            $imageName = Str::slug(pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME)) . '-' . uniqid() . '.' . $image->getClientOriginalExtension();
-
-            if (!Storage::disk('public')->exists($folder)) {
-                Storage::disk('public')->makeDirectory($folder);
-            }
-
-            $image->storeAs($folder, $imageName, 'public');
+            $imagePath = $this->convertToWebp($image, $folder);
             ProductImage::create([
                 'product_id' => $id,
-                'image' => $folder . '/' . $imageName
+                'image' => $imagePath
             ]);
         }
         return true;
