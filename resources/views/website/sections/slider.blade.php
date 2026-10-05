@@ -39,9 +39,9 @@
                                     <a href="{{ $sliderInfo->button_url }}" target="{{ $sliderInfo->url_type }}"
                                         class="theme-btn style-one">
                                        {{ $sliderInfo->button_text }}
-                                    </a><a href="{{ $sliderInfo->button_url2 }}" target="{{ $sliderInfo->url_type }}"
-                                        class="theme-btn style-one">
-                                        {{ $sliderInfo->button_text2 }}
+                                    </a><a href="{{ route('contactUs') }}" target="{{ $sliderInfo->url_type }}"
+                                        class="theme-btn style-two">
+                                        {{ $sliderInfo->button_text2 ?: 'Contact Us' }}
                                     </a>
                                 </div>
                             </div>

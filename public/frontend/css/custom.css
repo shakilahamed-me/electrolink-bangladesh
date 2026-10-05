@@ -2212,3 +2212,22 @@
     line-height: 1.5;
     margin-bottom: 0;
 }
+
+/* Global Text Alignment for Details and CMS Content */
+.cms-content, 
+.cms-content p, 
+.cms-content ul, 
+.cms-content li, 
+.about-content-box p, 
+.details-content, 
+.details-content p, 
+.details-content ul, 
+.details-content li, 
+.short-description p, 
+.service-details-wrapper .content p, 
+.project-details-sec .content p,
+.project-item .content p,
+.project-item .content li,
+.blog-details-wrapper .content p {
+    text-align: justify !important;
+}
