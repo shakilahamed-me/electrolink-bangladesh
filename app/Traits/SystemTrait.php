@@ -135,7 +135,7 @@ trait SystemTrait
             Storage::disk('public')->makeDirectory($folder);
         }
 
-        $destinationPath = storage_path('app/public/' . $folder . '/' . $imageName);
+        $destinationPath = Storage::disk('public')->path($folder . '/' . $imageName);
         $extension = strtolower($image->getClientOriginalExtension());
         $sourcePath = $image->getRealPath();
         
