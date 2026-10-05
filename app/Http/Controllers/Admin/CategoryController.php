@@ -314,11 +314,11 @@ class CategoryController extends BaseController
                 if($module == 'Resource') $prefix = 'admin.resource';
 
                 if ($request->type === 'Main') {
-                    $url = route($prefix . '.category.main.create'); // Should redirect to create page or index? User said "update", usually stays or goes to index. Existing code goes to create??
+                    $url = route($prefix . '.category.main.index');
                 } elseif ($request->type === 'Sub') {
-                    $url = route($prefix . '.category.sub.create');
+                    $url = route($prefix . '.category.sub.index');
                 } elseif ($request->type === 'Child') {
-                    $url = route($prefix . '.category.child.create');
+                    $url = route($prefix . '.category.child.index');
                 } else {
                     $url = url()->previous();
                 }
