@@ -23,6 +23,12 @@ class CategoryController extends BaseController
     public function __construct(CategoryRepository $repository)
     {
         $this->repository = $repository;
+        $this->middleware(function ($request, $next) {
+            if ($request->isMethod('get') && $request->routeIs('*.index')) {
+                session(['category_index_url' => $request->fullUrl()]);
+            }
+            return $next($request);
+        });
     }
 
     function indexMain(): View
@@ -314,11 +320,11 @@ class CategoryController extends BaseController
                 if($module == 'Resource') $prefix = 'admin.resource';
 
                 if ($request->type === 'Main') {
-                    $url = route($prefix . '.category.main.index');
+                    $url = session('category_index_url', route($prefix . '.category.main.index'));
                 } elseif ($request->type === 'Sub') {
-                    $url = route($prefix . '.category.sub.index');
+                    $url = session('category_index_url', route($prefix . '.category.sub.index'));
                 } elseif ($request->type === 'Child') {
-                    $url = route($prefix . '.category.child.index');
+                    $url = session('category_index_url', route($prefix . '.category.child.index'));
                 } else {
                     $url = url()->previous();
                 }

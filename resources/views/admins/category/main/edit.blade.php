@@ -8,7 +8,7 @@
                     <h2 class="content-header-title float-left mb-0">Main Category Edit</h2>
                 </div>
                 <div class="col-4 d-flex flex-row-reverse px-0">
-                    <a class="btn btn-primary btn-round btn-sm" href="{{ route(($routePrefix ?? 'admin') . '.category.main.index') }}"> <i
+                    <a class="btn btn-primary btn-round btn-sm" href="{{ session('category_index_url', route(($routePrefix ?? 'admin') . '.category.main.index')) }}"> <i
                             data-feather="list"></i> List View</a>
                 </div>
             </div>
@@ -120,7 +120,7 @@
                                 <button class="btn btn-primary btn-icon" id="save-btn" type="submit">
                                     <i data-feather='save'></i> Update
                                 </button>
-                                <a href="{{ route(($routePrefix ?? 'admin') . '.category.main.index') }}" class="btn btn-warning btn-icon mr-1">
+                                <a href="{{ session('category_index_url', route(($routePrefix ?? 'admin') . '.category.main.index')) }}" class="btn btn-warning btn-icon mr-1">
                                     <i data-feather='refresh-ccw'></i> Cancel
                                 </a>
                             </div>
