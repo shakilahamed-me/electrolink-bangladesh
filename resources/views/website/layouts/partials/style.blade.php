@@ -8,17 +8,17 @@
 <!--====== Flaticon css ======-->
 <link rel="stylesheet" href="{{ asset('frontend/fonts/flaticon/flaticon_agricko.css') }}">
 <!--====== FontAwesome css ======-->
-<link rel="stylesheet" href="{{ asset('frontend/fonts/fontawesome/css/all.min.css') }}">
+<link rel="stylesheet" href="{{ asset('frontend/fonts/fontawesome/css/all.min.css') }}" media="print" onload="this.media='all'">
 <!--====== Bootstrap css ======-->
 <link rel="stylesheet" href="{{ asset('frontend/css/plugins/bootstrap.min.css') }}">
 <!--====== Slick-popup css ======-->
-<link rel="stylesheet" href="{{ asset('frontend/css/plugins/slick.css') }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/plugins/slick.css') }}" media="print" onload="this.media='all'">
 <!--====== Magnific-popup css ======-->
-<link rel="stylesheet" href="{{ asset('frontend/css/plugins/magnific-popup.css') }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/plugins/magnific-popup.css') }}" media="print" onload="this.media='all'">
 <!--====== Nice Select CSS ======-->
-<link rel="stylesheet" href="{{ asset('frontend/css/plugins/nice-select.css') }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/plugins/nice-select.css') }}" media="print" onload="this.media='all'">
 <!--====== AOS Animation ======-->
-<link rel="stylesheet" href="{{ asset('frontend/css/plugins/aos.css') }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/plugins/aos.css') }}" media="print" onload="this.media='all'">
  <link rel="stylesheet" href="{{ asset('frontend/css/pages/home-two.css') }}">
  <link rel="stylesheet" href="{{ asset('frontend/css/pages/innerpage.css') }}">
 <!--====== Spacing CSS  ======-->
@@ -34,4 +34,4 @@
 @endif
 <link rel="stylesheet" href="{{ asset('frontend/css/custom.css') }}">
 
-<link href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" />
+<link href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" media="print" onload="this.media='all'" />

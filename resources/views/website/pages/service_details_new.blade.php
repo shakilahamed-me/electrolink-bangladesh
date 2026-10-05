@@ -62,7 +62,7 @@
                             <!--===  Sidebar Widget  ===-->
                             <div class="sidebar-widget sidebar-categories-widget mb-30" data-aos="fade-up"
                                 data-aos-duration="800">
-                                <h4 class="widget-title">All Services</h4>
+                                <h3 class="widget-title">All Services</h3>
                                 <div class="widget-content">
                                     <ul>
                                         @foreach ($servicesList as $serviceItem)

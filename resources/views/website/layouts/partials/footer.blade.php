@@ -55,7 +55,7 @@
                         <div class="col-md-6">
                             <!--=== Footer Widget ===-->
                             <div class="footer-widget footer-nav-widget mb-40">
-                                <h4 class="widget-title">Our Link</h4>
+                                <h3 class="widget-title">Our Link</h3>
                                 <div class="widget-content">
                                     <ul class="widget-nav">
                                         <li><a href="{{ route('aboutUs') }}">About</a></li>
@@ -71,7 +71,7 @@
                         <div class="col-md-6">
                             <!--=== Footer Widget ===-->
                             <div class="footer-widget footer-contact-info-widget mb-40">
-                                <h4 class="widget-title">Address</h4>
+                                <h3 class="widget-title">Address</h3>
                                 <div class="widget-content">
                                     <div class="agricko-info-box mb-25">
                                         <div class="icon">
@@ -108,7 +108,7 @@
                 <div class="col-xl-3 col-md-6 order-2 order-xl-3">
                     <!--=== Footer Widget ===-->
                     <div class="footer-widget footer-recent-post-widget mb-40">
-                        <h4 class="widget-title">Recent Resources</h4>
+                        <h3 class="widget-title">Recent Resources</h3>
                         <div class="widget-content">
                             @foreach ($resources as $res)
                                 <div class="recent-post-item">
@@ -116,9 +116,9 @@
                                         <img src="{{ asset($res->image) }}" alt="{{ $res->title }}">
                                     </div>
                                     <div class="content">
-                                        <h6><a
+                                        <h4><a
                                                 href="{{ url($res->slug) }}">{{ $res->title }}</a>
-                                        </h6>
+                                        </h4>
                                     </div>
                                 </div>
                             @endforeach

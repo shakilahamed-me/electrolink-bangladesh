@@ -48,7 +48,7 @@
                                             href="{{ url($activity->slug) }}">{{ $activity->title }}</a>
                                     </h4>
                                     <a href="{{ url($activity->slug) }}"
-                                        class="read-more style-one">Learn More</a>
+                                        class="read-more style-one" aria-label="Learn more about {{ $activity->title }}">Learn More</a>
                                 </div>
                             </div>
                         </div>

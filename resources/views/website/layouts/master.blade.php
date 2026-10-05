@@ -42,7 +42,7 @@
     <link rel="apple-touch-icon" href="{{ asset($siteInfo->logo) }}">
     
    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ8EB4HJPJ"></script>
+<script defer src="https://www.googletagmanager.com/gtag/js?id=G-JQ8EB4HJPJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}

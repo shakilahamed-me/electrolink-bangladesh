@@ -35,7 +35,7 @@
                 <div class="primary-menu">
                     <!--====  Site Branding  ===-->
                     <div class="site-branding">
-                        <a href="{{ route('home') }}" class="brand-logo"><img src="{{ asset($siteInfo->logo) }}"
+                        <a href="{{ route('home') }}" class="brand-logo"><img src="{{ asset($siteInfo->logo) }}" width="85" height="85"
                                 alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions Logo' }}" loading="lazy">
                             {{-- {{ $siteInfo->name }} --}}
                         </a>
@@ -45,7 +45,7 @@
                         <!-- Theme Menu Top -->
                         <div class="theme-menu-top d-flex justify-content-between d-block d-xl-none mb-4">
                             <div class="site-branding text-center">
-                                <a href="{{ route('home') }}" class="brand-logo"><img src="{{ asset($siteInfo->logo) }}"
+                                <a href="{{ route('home') }}" class="brand-logo"><img src="{{ asset($siteInfo->logo) }}" width="85" height="85"
                                         alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions Logo' }}" loading="lazy"></a>
                             </div>
                         </div>

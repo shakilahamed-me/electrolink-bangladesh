@@ -64,12 +64,12 @@
                                         </a>
                                     </div>
                                     <div class="card-content">
-                                        <h4 class="card-title">
+                                        <h3 class="card-title">
                                             <a href="{{ url($item->slug) }}">
                                                 {{ $item->title }}
                                             </a>
-                                        </h4>
-                                        <a href="{{ url($item->slug) }}" class="view-more-btn">Read More <i class="far fa-arrow-right"></i></a>
+                                        </h3>
+                                        <a href="{{ url($item->slug) }}" class="view-more-btn" aria-label="Read more about {{ $item->title }}">Read More <i class="far fa-arrow-right"></i></a>
                                     </div>
                                 </div>
                             </div>

@@ -43,11 +43,11 @@
                                         </a>
                                     </div>
                                     <div class="card-content">
-                                        <h4 class="card-title">
+                                        <h3 class="card-title">
                                             <a href="{{ route('services.details', $service->slug) }}">
                                                 {{ $service->title }}
                                             </a>
-                                        </h4>
+                                        </h3>
                                         <a href="{{ route('services.details', $service->slug) }}" class="view-more-btn">View More <i class="far fa-arrow-right"></i></a>
                                     </div>
                                 </div>

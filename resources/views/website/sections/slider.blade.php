@@ -4,7 +4,7 @@
         @foreach ($sliderList as $key => $sliderInfo)
             @if($key === 0)
                 @push('style')
-                    <link rel="preload" as="image" href="{{ asset($sliderInfo->slider) }}">
+                    <link rel="preload" as="image" href="{{ asset($sliderInfo->slider) }}" fetchpriority="high">
                 @endpush
             @endif
 

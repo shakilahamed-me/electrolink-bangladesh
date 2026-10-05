@@ -53,7 +53,7 @@
                         <!--===  Sidebar Widget  ===-->
                         <div class="sidebar-widget sidebar-categories-widget mb-30" data-aos="fade-up"
                             data-aos-duration="800">
-                            <h4 class="widget-title">All Solutions</h4>
+                            <h3 class="widget-title">All Solutions</h3>
                             <div class="widget-content">
                                 <ul id="sidebar-load-more-container">
                                     @foreach ($solutionsList as $index => $solutionItem)

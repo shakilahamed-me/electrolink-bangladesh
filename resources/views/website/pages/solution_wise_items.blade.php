@@ -64,11 +64,11 @@
                                         </a>
                                     </div>
                                     <div class="card-content">
-                                        <h4 class="card-title">
+                                        <h3 class="card-title">
                                             <a href="{{ url($item->slug) }}">
                                                 {{ $item->title }}
                                             </a>
-                                        </h4>
+                                        </h3>
                                         <a href="{{ url($item->slug) }}" class="view-more-btn">View Details <i class="far fa-arrow-right"></i></a>
                                     </div>
                                 </div>

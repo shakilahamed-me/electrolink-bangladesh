@@ -62,7 +62,7 @@
 
                         <!--=== Sidebar Widget ===-->
                         <div class="sidebar-widget sidebar-post-widget mb-40" data-aos="fade-up" data-aos-duration="1000">
-                            <h4 class="widget-title">Recent Resources</h4>
+                            <h3 class="widget-title">Recent Resources</h3>
                             <div class="widget-content">
                                 <ul class="recent-post-list">
                                     @foreach ($activitesList as $activity)

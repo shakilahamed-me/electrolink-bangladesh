@@ -43,7 +43,7 @@
                                         </a>
                                     </div>
                                     <div class="card-content">
-                                        <h4 class="card-title"><a href="{{ url($category->slug) }}">{{ $category->name }}</a></h4>
+                                        <h3 class="card-title"><a href="{{ url($category->slug) }}">{{ $category->name }}</a></h3>
                                         <a href="{{ url($category->slug) }}" class="view-more-btn">View More <i class="far fa-arrow-right"></i></a>
                                     </div>
                                 </div>
@@ -84,7 +84,7 @@
                             <div class="partners-slider">
                                 @foreach($brands as $brand)
                                     <div class="partner-item">
-                                        <a href="{{ route('brand.details', $brand->slug) }}" class="partner-logo-box text-center">
+                                        <a href="{{ route('brand.details', $brand->slug) }}" class="partner-logo-box text-center" tabindex="-1">
                                             <img src="{{ asset($brand->logo) }}" alt="{{ $brand->name }}">
                                         </a>
                                     </div>
@@ -204,6 +204,7 @@
                 });
             });
             $('.partners-slider').slick({
+                accessibility: false,
                 infinite: true,
                 slidesToShow: 6,
                 slidesToScroll: 1,

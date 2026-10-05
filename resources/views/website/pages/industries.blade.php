@@ -43,7 +43,7 @@
                                         </a>
                                     </div>
                                     <div class="card-content">
-                                        <h4 class="card-title"><a href="{{ url($category->slug) }}">{{ $category->name }}</a></h4>
+                                        <h3 class="card-title"><a href="{{ url($category->slug) }}">{{ $category->name }}</a></h3>
                                         <a href="{{ url($category->slug) }}" class="view-more-btn">View More <i class="far fa-arrow-right"></i></a>
                                     </div>
                                 </div>

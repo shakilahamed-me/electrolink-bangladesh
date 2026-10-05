@@ -23,13 +23,13 @@
                         <!--=== Agricko Image Box ===-->
                         <div class="agricko-image-box mb-5 mb-xl-0">
                             <div class="agricko-image image-one" data-aos="fade-up" data-aos-duration="1000">
-                                <img src="{{ asset('frontend/images/aboutunique.jpg') }}" class="about_image" alt="Unique Prime Engineering Solutions" loading="lazy">
+                                <img src="{{ asset('frontend/images/aboutunique.jpg') }}" class="about_image" alt="Unique Prime Engineering Solutions" width="600" height="400" loading="lazy">
                             </div>
 
                             <!--=== Experience / Highlight Box ===-->
                             <div class="experience-box" data-aos="fade-up" data-aos-duration="1400">
                                 <i class="flaticon-leaves-1"></i>
-                                <h4>Future-Ready <span>Unique Prime Engineering Solutions</span></h4>
+                                <h3>Future-Ready <span>Unique Prime Engineering Solutions</span></h3>
                             </div>
                         </div>
                     </div>
@@ -56,7 +56,7 @@
                                         <i class="flaticon-check"></i>
                                     </div>
                                     <div class="content">
-                                        <h4>Client Support</h4>
+                                        <h3>Client Support</h3>
                                         <p>We ensure responsive, reliable assistance to meet client needs with efficiency and care.
                                         </p>
                                     </div>
@@ -67,7 +67,7 @@
                                         <i class="flaticon-idea"></i>
                                     </div>
                                     <div class="content">
-                                        <h4>Innovation</h4>
+                                        <h3>Innovation</h3>
                                         <p>We embrace advanced technologies and creative solutions to drive smarter engineering outcomes.
                                         </p>
                                     </div>
@@ -77,7 +77,7 @@
                             <!--=== Agricko Button Box ===-->
                             <div class="agricko-button-wrap" data-aos="fade-up" data-aos-duration="2000">
                                 <div class="agricko-button">
-                                    <a href="{{ route('aboutUs') }}" class="theme-btn style-one">Learn More</a>
+                                    <a href="{{ route('aboutUs') }}" class="theme-btn style-one" aria-label="Learn more about Unique Prime Engineering Solutions">Learn More</a>
                                 </div>
                             </div>
 
@@ -110,15 +110,15 @@
                                 <div class="modern-card">
                                     <div class="thumbnail-wrap">
                                         <a href="{{ url($activity->slug) }}">
-                                             <img src="{{ $activity->image ? asset($activity->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $activity->title }}" loading="lazy">
+                                             <img src="{{ $activity->image ? asset($activity->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $activity->title }}" width="400" height="260" loading="lazy">
                                         </a>
                                     </div>
                                     <div class="card-content">
-                                        <h4 class="card-title">
+                                        <h3 class="card-title">
                                             <a href="{{ url($activity->slug) }}">
                                                 {{ $activity->title }}
                                             </a>
-                                        </h4>
+                                        </h3>
                                         <a href="{{ url($activity->slug) }}" class="view-more-btn">View More <i class="far fa-arrow-right"></i></a>
                                     </div>
                                 </div>
@@ -160,10 +160,10 @@
                     <div class="col-xl-3 col-md-6 col-sm-12">
                         <div class="agricko-choose-item mb-40" data-aos="fade-up" data-aos-duration="{{ 1000 + $loop->index * 200 }}">
                             <div class="icon" style="background-color: #08b4e5; width: 80px; height: 80px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 25px;">
-                                <img src="{{ asset($matter->image) }}" alt="choose icon" style="max-width: 50px;">
+                                <img src="{{ asset($matter->image) }}" alt="choose icon" width="50" height="50" style="max-width: 50px;">
                             </div>
                             <div class="content">
-                                <h4 style="color: #fff; font-size: 20px; margin-bottom: 15px;">{{ $matter->title }}</h4>
+                                <h3 style="color: #fff; font-size: 20px; margin-bottom: 15px;">{{ $matter->title }}</h3>
                                 <div style="color: rgba(255, 255, 255, 0.8); font-size: 15px; line-height: 1.6;">
                                     {!! $matter->description !!}
                                 </div>
@@ -194,8 +194,8 @@
                             <div class="partners-slider">
                                 @foreach($partnerList as $partner)
                                     <div class="partner-item">
-                                        <a href="{{ $partner->link ?? '#' }}" target="_blank" class="partner-logo-box">
-                                            <img src="{{ $partner->logo }}" alt="{{ $partner->name }}" loading="lazy">
+                                        <a href="{{ $partner->link ?? '#' }}" target="_blank" class="partner-logo-box" tabindex="-1">
+                                            <img src="{{ $partner->logo }}" alt="{{ $partner->name }}" width="120" height="70" loading="lazy">
                                         </a>
                                     </div>
                                 @endforeach
@@ -279,6 +279,7 @@
 <script>
     $(document).ready(function(){
         $('.partners-slider').slick({
+            accessibility: false,
             dots: false,
             arrows: false,
             infinite: true,

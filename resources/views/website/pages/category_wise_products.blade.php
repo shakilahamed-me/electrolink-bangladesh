@@ -58,7 +58,7 @@
                         <div class="modern-sidebar-widget" data-aos="fade-right" data-aos-duration="600">
                             <div class="widget-header">
                                 <i class="fas fa-layer-group"></i>
-                                <h4 class="widget-title">Browse Categories</h4>
+                                <h3 class="widget-title">Browse Categories</h3>
                             </div>
                             <div class="category-navigation">
                                 @foreach($mainCategories as $index => $mainCat)

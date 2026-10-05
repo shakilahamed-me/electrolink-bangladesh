@@ -9,7 +9,7 @@
 *         https://www.flaticon.com
 */
 
-@font-face {
+@font-face{font-display:swap;
     font-family: "flaticon_agricko";
     src: url("flaticon_agricko3640.woff2?4fd295adcbe04e40825b2b95b61d88d7") format("woff2"),
 url("flaticon_agricko3640.woff?4fd295adcbe04e40825b2b95b61d88d7") format("woff"),
