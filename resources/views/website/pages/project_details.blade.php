@@ -39,7 +39,7 @@
                     </div>
 
                     <div class="content" data-aos="fade-up" data-aos-duration="1200">
-                        <h4 class="title">{{ $projectInfo->title }}</h4>
+                        <h3 class="title">{{ $projectInfo->title }}</h4>
 
                         @foreach ($projectInfo->contents as $descriptionInfo)
                             {!! $descriptionInfo->details_segment !!}

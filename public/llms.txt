@@ -1,0 +1,17 @@
+# Unique Prime Engineering Solutions
+
+Welcome to the Unique Prime Engineering Solutions LLM directory. 
+This file helps AI agents understand the structure and offerings of this website.
+
+## Site Purpose
+Provides smart engineering solutions, energy audits, earth ground testing, and related activities.
+
+## Pages
+- Home: /
+- About Us: /about-us
+- Contact: /contact
+- Services: /services
+- Products: /products
+- Resources: /resources
+
+For more details, see the ai-catalog.json.

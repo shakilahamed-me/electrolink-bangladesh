@@ -35,7 +35,7 @@
             <div class="project-details-wrapper">
                 <div class="project-item">
                     <div class="content" data-aos="fade-up" data-aos-duration="1200">
-                        <h4 class="title">{{ $blogInfo->title }}</h4>
+                        <h3 class="title">{{ $blogInfo->title }}</h4>
                         @foreach ($blogInfo->contents as $descriptionInfo)
                             {!! $descriptionInfo->details_segment !!}
                         @endforeach

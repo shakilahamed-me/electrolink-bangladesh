@@ -23,7 +23,7 @@
                         <!--=== Agricko Image Box ===-->
                         <div class="agricko-image-box mb-5 mb-xl-0">
                             <div class="agricko-image image-one" data-aos="fade-up" data-aos-duration="1000">
-                                <img src="{{ asset('frontend/images/aboutunique.jpg') }}" class="about_image" alt="Unique Prime Engineering Solutions" width="600" height="400" loading="lazy">
+                                <img src="{{ asset('frontend/images/aboutunique.jpg') }}" class="about_image" alt="Unique Prime Engineering Solutions" width="538" height="404" loading="lazy">
                             </div>
 
                             <!--=== Experience / Highlight Box ===-->
@@ -77,7 +77,7 @@
                             <!--=== Agricko Button Box ===-->
                             <div class="agricko-button-wrap" data-aos="fade-up" data-aos-duration="2000">
                                 <div class="agricko-button">
-                                    <a href="{{ route('aboutUs') }}" class="theme-btn style-one" aria-label="Learn more about Unique Prime Engineering Solutions">Learn More</a>
+                                    <a href="{{ route('aboutUs') }}" class="theme-btn style-one" aria-label="Learn more about Unique Prime Engineering Solutions">Learn More About Us</a>
                                 </div>
                             </div>
 

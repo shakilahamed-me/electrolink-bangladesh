@@ -69,7 +69,7 @@
                                     <li class="post-thumbnail-content sidebar-load-more-item" @if($index >= 5) style="display: none;" @endif>
                                         <img src="{{ asset($resource->image) }}" alt="post thumb">
                                         <div class="post-title-date">
-                                            <h6><a href="{{ url($resource->slug) }}">{{ $resource->title }}</a></h6>
+                                            <h4><a href="{{ url($resource->slug) }}">{{ $resource->title }}</a></h4>
                                         </div>
                                     </li>
                                     @endforeach

@@ -37,7 +37,7 @@
                     <!--=== Footer Widget ===-->
                     <div class="footer-widget footer-about-widget mb-40">
                         <div class="widget-content">
-                            <img src="{{ asset($siteInfo->logo) }}" width="100" class="mb-25" alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions Logo' }}" loading="lazy">
+                            <img src="{{ asset($siteInfo->logo) }}" width="100" height="100" class="mb-25" alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions Logo' }}" loading="lazy">
                             <p>{{ $siteInfo->footer_content ?? $siteInfo->name }}</p>
                             <div class="social-box">
                                 <a href="{{ $siteInfo->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>

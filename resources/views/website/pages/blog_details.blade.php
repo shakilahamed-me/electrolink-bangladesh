@@ -69,7 +69,7 @@
                                     <li class="post-thumbnail-content">
                                         <img src="{{ asset($activity->image) }}" alt="post thumb">
                                         <div class="post-title-date">
-                                            <h6><a href="{{ url($activity->slug) }}">{{ $activity->title }}</a></h6>
+                                            <h4><a href="{{ url($activity->slug) }}">{{ $activity->title }}</a></h4>
                                         </div>
                                     </li>
                                     @endforeach
