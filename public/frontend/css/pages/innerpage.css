@@ -2410,13 +2410,13 @@ Version: 1.0
   flex: 0 0 auto;
 }
 
-.sidebar-widget.sidebar-post-widget .post-thumbnail-content .post-title-date h6 {
+.sidebar-widget.sidebar-post-widget .post-thumbnail-content .post-title-date h4 {
   font-size: 16px;
   line-height: 26px;
 }
 
 @media (max-width: 1650px) {
-  .sidebar-widget.sidebar-post-widget .post-thumbnail-content .post-title-date h6 {
+  .sidebar-widget.sidebar-post-widget .post-thumbnail-content .post-title-date h4 {
     font-size: 16px;
   }
 }
