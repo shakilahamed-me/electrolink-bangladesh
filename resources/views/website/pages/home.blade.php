@@ -23,7 +23,7 @@
                         <!--=== Agricko Image Box ===-->
                         <div class="agricko-image-box mb-5 mb-xl-0">
                             <div class="agricko-image image-one" data-aos="fade-up" data-aos-duration="1000">
-                                <img src="{{ asset('frontend/images/aboutunique.jpg') }}" class="about_image" alt="Unique Prime Engineering Solutions" width="538" height="404" loading="lazy">
+                                <img src="{{ asset('frontend/images/aboutunique.jpg') }}" class="about_image" alt="Unique Prime Engineering Solutions" width="538" height="404">
                             </div>
 
                             <!--=== Experience / Highlight Box ===-->
