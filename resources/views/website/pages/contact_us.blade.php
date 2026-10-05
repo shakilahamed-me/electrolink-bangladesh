@@ -154,8 +154,7 @@
         <section class="agricko-map-sec">
             <!--=== Map Box ===-->
             <div class="map-box" data-aos="fade-up" data-aos-duration="1300">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d233668.06396725783!2d90.25487754014735!3d23.780753031632905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa122028b3768c821%3A0x619b0800b2e63d30!2sEdge%20Engineering!5e0!3m2!1sen!2sbd!4v1773497524295!5m2!1sen!2sbd" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5000!2d87.70365756587404!3d23.489444177112155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4bc5d7a41cf40c19%3A0x41709185527ebd00!2sUnique%20Prime%20Engineering%20Solutions!5e0!3m2!1sen!2sbd!4v1791176602563!5m2!1sen!2sbd" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
         </section><!--====== End Map Section ======-->
     </main>
