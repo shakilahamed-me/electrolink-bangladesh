@@ -24,16 +24,16 @@
     <link rel="stylesheet" href="{{ asset('frontend/css/pages/innerpage.css') }}">
 @endif
 <!--====== Spacing CSS  ======-->
-<link rel="stylesheet" href="{{ asset('frontend/css/spacings.css?v=2') }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/spacings.css?v=3') }}">
 <!--====== Common Style css ======-->
-<link rel="stylesheet" href="{{ asset('frontend/css/common-style.css?v=2') }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/common-style.css?v=3') }}">
 <!--====== Style css ======-->
 @if (request()->routeIs('home'))
-<link rel="stylesheet" href="{{ asset('frontend/css/pages/home-one.css?v=2') }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/pages/home-one.css?v=3') }}">
 @endif
 @if (!request()->routeIs('home'))
-    <link rel="stylesheet" href="{{ asset('frontend/css/pages/innerpage.css?v=2') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/pages/innerpage.css?v=3') }}">
 @endif
-<link rel="stylesheet" href="{{ asset('frontend/css/custom.css?v=2') }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/custom.css?v=3') }}">
 
 <link href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
