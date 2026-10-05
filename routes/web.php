@@ -31,7 +31,7 @@ Route::get('/system-clear', function () {
     Artisan::call('storage:link');
     // Artisan::call('optimize');
     session()->flush('message', 'System Updated Successfully.');
-    return redirect()->route('home');
+    return redirect()->route('home')->header('X-LiteSpeed-Purge', '*');
 });
 
 Route::get('/optimize', function () {
