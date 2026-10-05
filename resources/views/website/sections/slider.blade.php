@@ -2,6 +2,11 @@
     <div class="hero-slider">
 
         @foreach ($sliderList as $key => $sliderInfo)
+            @if($key === 0)
+                @push('style')
+                    <link rel="preload" as="image" href="{{ asset($sliderInfo->slider) }}">
+                @endpush
+            @endif
 
             <div class="single-slider">
                 <div class="image-layer bg_cover"

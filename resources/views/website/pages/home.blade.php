@@ -23,8 +23,7 @@
                         <!--=== Agricko Image Box ===-->
                         <div class="agricko-image-box mb-5 mb-xl-0">
                             <div class="agricko-image image-one" data-aos="fade-up" data-aos-duration="1000">
-                                <img src="{{ asset('frontend/images/aboutunique.jpg') }}" class="about_image" alt="Unique Prime Engineering Solutions"
->
+                                <img src="{{ asset('frontend/images/aboutunique.jpg') }}" class="about_image" alt="Unique Prime Engineering Solutions" loading="lazy">
                             </div>
 
                             <!--=== Experience / Highlight Box ===-->
@@ -111,7 +110,7 @@
                                 <div class="modern-card">
                                     <div class="thumbnail-wrap">
                                         <a href="{{ url($activity->slug) }}">
-                                             <img src="{{ $activity->image ? asset($activity->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $activity->title }}">
+                                             <img src="{{ $activity->image ? asset($activity->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $activity->title }}" loading="lazy">
                                         </a>
                                     </div>
                                     <div class="card-content">
@@ -196,7 +195,7 @@
                                 @foreach($partnerList as $partner)
                                     <div class="partner-item">
                                         <a href="{{ $partner->link ?? '#' }}" target="_blank" class="partner-logo-box">
-                                            <img src="{{ $partner->logo }}" alt="{{ $partner->name }}">
+                                            <img src="{{ $partner->logo }}" alt="{{ $partner->name }}" loading="lazy">
                                         </a>
                                     </div>
                                 @endforeach
