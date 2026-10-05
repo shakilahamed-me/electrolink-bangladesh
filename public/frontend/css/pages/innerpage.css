@@ -435,7 +435,7 @@ Version: 1.0
   }
 }
 
-.agricko-iconic-left-box-two .content h4 {
+.agricko-iconic-left-box-two .content h6 {
   margin-bottom: 7px;
 }
 
@@ -630,7 +630,7 @@ Version: 1.0
   padding: 10px 10px 10px 10px;
 }
 
-.agricko-service-item .thumbnail .hover-content-wrap .content h4 {
+.agricko-service-item .thumbnail .hover-content-wrap .content h6 {
   color: var(--white-color);
 }
 
@@ -1016,7 +1016,7 @@ Version: 1.0
   transform: rotate(0deg);
 }
 
-.agricko-project-item .thumbnail .content h4 {
+.agricko-project-item .thumbnail .content h6 {
   color: var(--white-color);
 }
 
@@ -1071,7 +1071,7 @@ Version: 1.0
   width: 90%;
 }
 
-.agricko-project-item-two .thumbnail .hover-content .content h4 a {
+.agricko-project-item-two .thumbnail .hover-content .content h6 a {
   color: var(--white-color);
 }
 
@@ -1089,7 +1089,7 @@ Version: 1.0
   width: 100%;
 }
 
-.project-details-sec .project-details-wrapper .project-item .content h4.title {
+.project-details-sec .project-details-wrapper .project-item .content h6.title {
   font-size: 40px;
   line-height: 55px;
   margin-bottom: 20px;
@@ -1099,7 +1099,7 @@ Version: 1.0
   margin-bottom: 40px;
 }
 
-.project-details-sec .project-details-wrapper .project-item .content h4 {
+.project-details-sec .project-details-wrapper .project-item .content h6 {
   margin-bottom: 20px;
 }
 
@@ -2410,13 +2410,13 @@ Version: 1.0
   flex: 0 0 auto;
 }
 
-.sidebar-widget.sidebar-post-widget .post-thumbnail-content .post-title-date h4 {
+.sidebar-widget.sidebar-post-widget .post-thumbnail-content .post-title-date h6 {
   font-size: 16px;
   line-height: 26px;
 }
 
 @media (max-width: 1650px) {
-  .sidebar-widget.sidebar-post-widget .post-thumbnail-content .post-title-date h4 {
+  .sidebar-widget.sidebar-post-widget .post-thumbnail-content .post-title-date h6 {
     font-size: 16px;
   }
 }

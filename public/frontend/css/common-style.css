@@ -1514,7 +1514,7 @@ label {
   }
 }
 
-.footer-widget h3.widget-title {
+.footer-widget h4.widget-title {
   color: var(--white-color);
   margin-bottom: 25px;
 }
@@ -1623,7 +1623,7 @@ label {
   color: var(--secondary-color);
 }
 
-.footer-recent-post-widget .recent-post-item .content h4 {
+.footer-recent-post-widget .recent-post-item .content h6 {
   color: var(--white-color);
 }
 
@@ -1808,7 +1808,7 @@ label {
   margin-top: -200px;
 }
 
-.default-footer .footer-widget h3.widget-title {
+.default-footer .footer-widget h4.widget-title {
   color: var(--white-color);
 }
 
