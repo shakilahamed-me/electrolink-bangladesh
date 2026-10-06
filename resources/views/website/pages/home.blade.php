@@ -157,7 +157,16 @@
                     <div class="col-xl-3 col-md-6 col-sm-12 d-flex align-items-stretch mb-40">
                         <div class="agricko-choose-item w-100" style="margin-bottom: 0;" data-aos="fade-up" data-aos-duration="{{ 1000 + $loop->index * 200 }}">
                             <div class="icon" style="background-color: #08b4e5; width: 80px; height: 80px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 25px;">
-                                <img src="{{ asset($matter->image) }}" alt="choose icon" width="50" height="50" style="max-width: 50px;">
+                                @php
+                                    $icons = [
+                                        'fas fa-clipboard-check',
+                                        'fas fa-toolbox',
+                                        'fas fa-cogs',
+                                        'fas fa-headset'
+                                    ];
+                                    $iconClass = $icons[$loop->index] ?? 'fas fa-star';
+                                @endphp
+                                <i class="{{ $iconClass }}" style="font-size: 35px; color: #fff;"></i>
                             </div>
                             <div class="content">
                                 <h3 style="color: #fff; font-size: 20px; margin-bottom: 15px;">{{ $matter->title }}</h3>
