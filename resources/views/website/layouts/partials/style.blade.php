@@ -34,6 +34,6 @@
 @if (!request()->routeIs('home'))
     <link rel="stylesheet" href="{{ asset('frontend/css/pages/innerpage.css?v=3') }}">
 @endif
-<link rel="stylesheet" href="{{ asset('frontend/css/custom.css?v=5') }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/custom.css?v=6') }}">
 
 <link href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
