@@ -1,8 +1,8 @@
 @extends('website.layouts.master')
-@section('title', 'Unique Prime Engineering Solutions')
-@section('description', 'Unique Prime Engineering Solutions delivers reliable electrical services, innovative power solutions, and sustainable technologies to enhance industrial performance.')
+@section('title', 'Electrical Testing and Test Equipment Supplier in Bangladesh')
+@section('description', 'Unique Prime Engineering Solutions provides professional electrical testing services and test equipment Supplier in Bangladesh, including power solutions, power plant solutions, industrial automation and energy efficiency solutions.')
 @section('keyword',
-'Unique Prime Engineering, electrical engineering solutions, power plant solutions, industrial automation, energy efficiency, engineering services Bangladesh, electrical maintenance, smart power solutions, sustainable engineering, technical support')
+'Electrical Testing, Electrical Testing Services, Test Equipment Supplier Bangladesh, Electrical Test Equipment, Electrical Testing Equipment, Electrical Testing Bangladesh, Electrical Engineering Solutions, Power Solutions, Power Plant Solutions, Industrial Automation, Energy Efficiency, Electrical Maintenance, Smart Power Solutions, Engineering Services Bangladesh, Electrical Measurement Equipment, Electrical Inspection Services')
 @section('image', $siteInfo->logo ?? '')
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -40,36 +40,33 @@
                             <!--=== Section-Title ===-->
                             <div class="section-title mb-20" data-aos="fade-up" data-aos-duration="1000">
                                 <span class="sub-title">
-                                    <i class="flaticon-leaves"></i>About Us
+                                    <i class="flaticon-leaves"></i>About Unique Prime
                                 </span>
-                                <h2>Smart Engineering Solutions</h2>
+                                <h2 style="font-size: 34px; line-height: 1.3;">Leading Electrical Engineering & Testing Solutions in Bangladesh</h2>
                             </div>
 
-                            <p class="mb-30" data-aos="fade-up" data-aos-duration="1200">
-                                Unique Prime Engineering provides innovative and reliable electrical engineering solutions for modern industries. We focus on quality, safety, and sustainability to ensure efficient project execution and long-term performance.
-
+                            <p class="mb-30" style="text-align: justify;" data-aos="fade-up" data-aos-duration="1200">
+                               Unique Prime Engineering Solutions is a trusted provider of electrical engineering, testing and industrial solutions in Bangladesh. We provide professional electrical testing services and test & measurement equipment for industrial, commercial and power applications. Our expertise also includes power solutions, power plant solutions, industrial automation and energy efficiency, helping businesses improve electrical safety, reliability, performance and operational efficiency.
                             </p>
 
                             <div class="iconic-box-list mb-40">
                                 <div class="agricko-left-iconic-box" data-aos="fade-up" data-aos-duration="1400">
                                     <div class="icon">
-                                        <i class="flaticon-check"></i>
+                                        <i class="fas fa-bolt"></i>
                                     </div>
                                     <div class="content">
-                                        <h3>Client Support</h3>
-                                        <p>We ensure responsive, reliable assistance to meet client needs with efficiency and care.
-                                        </p>
+                                        <h3>Electrical Testing & Inspection</h3>
+                                        <p style="text-align: justify;">Professional electrical testing, inspection and measurement services to identify electrical faults, improve system safety and ensure reliable performance.</p>
                                     </div>
                                 </div>
 
                                 <div class="agricko-left-iconic-box" data-aos="fade-up" data-aos-duration="1800">
                                     <div class="icon">
-                                        <i class="flaticon-idea"></i>
+                                        <i class="fas fa-industry"></i>
                                     </div>
                                     <div class="content">
-                                        <h3>Innovation</h3>
-                                        <p>We embrace advanced technologies and creative solutions to drive smarter engineering outcomes.
-                                        </p>
+                                        <h3>Power & Industrial Solutions</h3>
+                                        <p style="text-align: justify;">Integrated power, power plant, industrial automation and energy efficiency solutions designed to improve productivity, reliability and long-term operational performance.</p>
                                     </div>
                                 </div>
                             </div>
@@ -77,7 +74,7 @@
                             <!--=== Agricko Button Box ===-->
                             <div class="agricko-button-wrap" data-aos="fade-up" data-aos-duration="2000">
                                 <div class="agricko-button">
-                                    <a href="{{ route('aboutUs') }}" class="theme-btn style-one" aria-label="Learn more about Unique Prime Engineering Solutions">Learn More About Us</a>
+                                    <a href="{{ route('aboutUs') }}" class="theme-btn style-one" aria-label="Learn More About Our Engineering Solutions">Learn More About Our Engineering Solutions</a>
                                 </div>
                             </div>
 
@@ -157,8 +154,8 @@
 
                 <div class="row">
                     @foreach ($matterList as $matter)
-                    <div class="col-xl-3 col-md-6 col-sm-12">
-                        <div class="agricko-choose-item mb-40" data-aos="fade-up" data-aos-duration="{{ 1000 + $loop->index * 200 }}">
+                    <div class="col-xl-3 col-md-6 col-sm-12 d-flex align-items-stretch mb-40">
+                        <div class="agricko-choose-item w-100" style="margin-bottom: 0;" data-aos="fade-up" data-aos-duration="{{ 1000 + $loop->index * 200 }}">
                             <div class="icon" style="background-color: #08b4e5; width: 80px; height: 80px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 25px;">
                                 <img src="{{ asset($matter->image) }}" alt="choose icon" width="50" height="50" style="max-width: 50px;">
                             </div>
