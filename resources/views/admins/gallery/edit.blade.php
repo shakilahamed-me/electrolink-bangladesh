@@ -21,7 +21,7 @@
                             @csrf
                             <input type="hidden" value="{{ $dataInfo->id }}" name="id">
 
-                            <div class="col-md-4 col-sm-6 form-group">
+                            <div class="col-md-6 col-sm-6 form-group">
                                 <strong>Name</strong>
                                 <input type="text" class="form-control custom-input" name="name"
                                     value="{{ $dataInfo->name }}" required placeholder="Title"/>
@@ -30,13 +30,7 @@
                                 @endif
                             </div>
 
-                            <div class="col-md-4 col-sm-6 form-group">
-                                <strong>Sorting</strong>
-                                <input type="number" class="form-control custom-input" name="sorting"
-                                    value="{{ $dataInfo->sorting }}" />
-                            </div>
-
-                            <div class="col-md-4 col-sm-6 form-group">
+                            <div class="col-md-6 col-sm-6 form-group">
                                 <strong>Image</strong>
                                 <div class="d-flex">
                                     <input type="file" name="image" class="form-control custom-input"

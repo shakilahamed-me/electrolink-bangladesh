@@ -20,7 +20,7 @@
                             enctype="multipart/form-data">
                             @csrf
 
-                            <div class="col-md-4 col-sm-6 form-group">
+                            <div class="col-md-6 col-sm-6 form-group">
                                 <strong>Name</strong>
                                 <input type="text" class="form-control custom-input"name="name" required
                                     placeholder="Title" />
@@ -28,12 +28,7 @@
                                     <span class="error">{{ $errors->first('name') }}</span>
                                 @endif
                             </div>
-                            <div class="col-md-4 col-sm-6 form-group">
-                                <strong>Sorting</strong>
-                                <input type="number" class="form-control custom-input" name="sorting"
-                                    placeholder="Sorting" />
-                            </div>
-                            <div class="col-md-4 col-sm-6 form-group">
+                            <div class="col-md-6 col-sm-6 form-group">
                                 <strong>Image</strong>
                                 <div class="d-flex">
                                     <input type="file" name="image" class="form-control custom-input"

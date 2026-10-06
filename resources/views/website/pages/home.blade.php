@@ -14,7 +14,6 @@
         @include('website.sections.slider')
         <!--====== End Hero Section ======-->
 
-
         <!--====== Start About Section ======-->
         <section class="agricko-about-sec pt-100">
             <div class="container">
@@ -272,48 +271,121 @@
         <!--====== End Choose Section ======-->
 
         <!--====== Start Statistics Section ======-->
-        <section class="statistics-sec pt-80 pb-50" style="background: url('{{ asset('frontend/images/counter-bg.jpg') }}') no-repeat center center/cover; position: relative;">
-            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(36, 47, 94, 0.9);"></div>
-            <div class="container" style="position: relative; z-index: 1;">
+        <section class="statistics-sec pt-100 pb-100" style="background-color: #ffffff; border-bottom: 1px solid #f0f0f0; position: relative;">
+            <div class="container">
                 <div class="row">
+                    <!-- Item 1 -->
                     <div class="col-lg-3 col-md-6 col-sm-6 mb-30" data-aos="fade-up" data-aos-duration="1000">
-                        <div class="counter-box text-center text-white">
-                            <div class="icon mb-3">
-                                <i class="fas fa-calendar-alt" style="font-size: 40px; color: #08b4e5;"></i>
+                        <div class="premium-stat-box text-center">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
                             </div>
-                            <h2 style="font-size: 45px; font-weight: 700; margin-bottom: 5px; color: #fff;"><span class="counter">10</span>+</h2>
-                            <p style="font-size: 18px; margin: 0; color: #e9eaf2;">Years of Experience</p>
+                            <h2 class="stat-number"><span class="counter">10</span><span class="plus-sign">+</span></h2>
+                            <div class="stat-divider"></div>
+                            <p class="stat-title">Years of Experience</p>
                         </div>
                     </div>
+                    <!-- Item 2 -->
                     <div class="col-lg-3 col-md-6 col-sm-6 mb-30" data-aos="fade-up" data-aos-duration="1200">
-                        <div class="counter-box text-center text-white">
-                            <div class="icon mb-3">
-                                <i class="fas fa-project-diagram" style="font-size: 40px; color: #08b4e5;"></i>
+                        <div class="premium-stat-box text-center">
+                            <div class="stat-icon">
+                                <i class="fas fa-project-diagram"></i>
                             </div>
-                            <h2 style="font-size: 45px; font-weight: 700; margin-bottom: 5px; color: #fff;"><span class="counter">500</span>+</h2>
-                            <p style="font-size: 18px; margin: 0; color: #e9eaf2;">Successful Projects</p>
+                            <h2 class="stat-number"><span class="counter">500</span><span class="plus-sign">+</span></h2>
+                            <div class="stat-divider"></div>
+                            <p class="stat-title">Successful Projects</p>
                         </div>
                     </div>
+                    <!-- Item 3 -->
                     <div class="col-lg-3 col-md-6 col-sm-6 mb-30" data-aos="fade-up" data-aos-duration="1400">
-                        <div class="counter-box text-center text-white">
-                            <div class="icon mb-3">
-                                <i class="fas fa-users" style="font-size: 40px; color: #08b4e5;"></i>
+                        <div class="premium-stat-box text-center">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
                             </div>
-                            <h2 style="font-size: 45px; font-weight: 700; margin-bottom: 5px; color: #fff;"><span class="counter">200</span>+</h2>
-                            <p style="font-size: 18px; margin: 0; color: #e9eaf2;">Happy Clients</p>
+                            <h2 class="stat-number"><span class="counter">200</span><span class="plus-sign">+</span></h2>
+                            <div class="stat-divider"></div>
+                            <p class="stat-title">Happy Clients</p>
                         </div>
                     </div>
+                    <!-- Item 4 -->
                     <div class="col-lg-3 col-md-6 col-sm-6 mb-30" data-aos="fade-up" data-aos-duration="1600">
-                        <div class="counter-box text-center text-white">
-                            <div class="icon mb-3">
-                                <i class="fas fa-user-tie" style="font-size: 40px; color: #08b4e5;"></i>
+                        <div class="premium-stat-box text-center">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-tie"></i>
                             </div>
-                            <h2 style="font-size: 45px; font-weight: 700; margin-bottom: 5px; color: #fff;"><span class="counter">50</span>+</h2>
-                            <p style="font-size: 18px; margin: 0; color: #e9eaf2;">Expert Engineers</p>
+                            <h2 class="stat-number"><span class="counter">50</span><span class="plus-sign">+</span></h2>
+                            <div class="stat-divider"></div>
+                            <p class="stat-title">Expert Engineers</p>
                         </div>
                     </div>
                 </div>
             </div>
+            <style>
+                .premium-stat-box {
+                    padding: 40px 20px;
+                    background: #ffffff;
+                    transition: all 0.4s ease;
+                    border-radius: 16px;
+                    border: 1px solid #e2e8f0;
+                    height: 100%;
+                }
+                .premium-stat-box:hover {
+                    box-shadow: 0 15px 40px rgba(13, 38, 70, 0.06);
+                    border-color: #cbd5e1;
+                }
+                .premium-stat-box .stat-icon {
+                    width: 75px;
+                    height: 75px;
+                    margin: 0 auto 25px;
+                    background: rgba(42, 83, 161, 0.08);
+                    color: #2A53A1;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 32px;
+                    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                }
+                .premium-stat-box:hover .stat-icon {
+                    background: #2A53A1;
+                    color: #ffffff;
+                    transform: scale(1.15) rotate(5deg);
+                    box-shadow: 0 10px 20px rgba(42, 83, 161, 0.2);
+                }
+                .premium-stat-box .stat-number {
+                    font-size: 55px;
+                    font-weight: 800;
+                    color: #1e293b;
+                    margin-bottom: 18px;
+                    line-height: 1;
+                    letter-spacing: -1px;
+                }
+                .premium-stat-box .stat-number .plus-sign {
+                    color: #08b4e5;
+                    font-size: 45px;
+                    vertical-align: top;
+                    font-weight: 700;
+                }
+                .premium-stat-box .stat-divider {
+                    width: 40px;
+                    height: 4px;
+                    background: linear-gradient(90deg, #2A53A1, #08b4e5);
+                    margin: 0 auto 20px;
+                    border-radius: 2px;
+                    transition: width 0.4s ease;
+                }
+                .premium-stat-box:hover .stat-divider {
+                    width: 80px;
+                }
+                .premium-stat-box .stat-title {
+                    font-size: 15px;
+                    font-weight: 700;
+                    color: #64748b;
+                    text-transform: uppercase;
+                    letter-spacing: 1.5px;
+                    margin: 0;
+                }
+            </style>
         </section>
         <!--====== End Statistics Section ======-->
 
