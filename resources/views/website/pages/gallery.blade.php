@@ -28,24 +28,22 @@
             </div>
         </section>
         <!--====== End Page Banner ======-->
-        <!--====== Start Blog Section ======-->
-        <section class="blog-grid-sec pt-130 pb-190">
+        <!--====== Start Gallery Grid Section ======-->
+        <section class="gallery-grid-sec pt-100 pb-100">
             <div class="container">
                 <div class="row">
                     @foreach ( $gallerylist as $gallery)
-                    <div class="col-xl-4 col-md-6 col-sm-12">
-                        <!--=== Agricko Post Item ===-->
-                        <div class="agricko-post-item mb-40" data-aos="fade-up" data-aos-duration="{{ 1000 + $loop->index * 200 }}">
-                            <div class="post-thumbnail">
-                                <img src="{{ asset($gallery->image) }}" alt="{{ $gallery->name }}">
-                            </div>
-
+                    <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                        <div class="gallery-image-wrap" data-aos="fade-up" data-aos-duration="{{ 1000 + $loop->index * 200 }}" style="overflow: hidden;">
+                            <a href="{{ asset($gallery->image) }}" class="img-popup" data-fancybox="gallery" title="{{ $gallery->name }}">
+                                <img src="{{ asset($gallery->image) }}" alt="{{ $gallery->name }}" style="width: 100%; height: 300px; object-fit: cover; transition: transform 0.3s; display: block;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            </a>
                         </div>
                     </div>
                     @endforeach
                 </div>
             </div>
-        </section><!--====== End Blog Section ======-->
+        </section><!--====== End Gallery Grid Section ======-->
 
     </main>
 @endsection
@@ -67,5 +65,20 @@
     }
   }
 }
+</script>
+@endpush
+
+@push('js')
+<script>
+    $(document).ready(function() {
+        if($.fn.magnificPopup) {
+            $('.img-popup').magnificPopup({
+                type: 'image',
+                gallery: {
+                    enabled: true
+                }
+            });
+        }
+    });
 </script>
 @endpush

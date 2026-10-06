@@ -188,6 +188,7 @@
                                     @endif
                                 </li>
 
+                                <li class="menu-item"><a href="{{ route('gallery') }}">Gallery</a></li>
                                 <li class="menu-item"><a href="{{ route('ourBusiness') }}">Our Business</a></li>
                             </ul>
                         </nav> <!--=== Theme Nav Button ===-->

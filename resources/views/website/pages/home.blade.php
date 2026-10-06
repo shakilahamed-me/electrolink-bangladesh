@@ -270,6 +270,105 @@
             </div>
         </section>
         <!--====== End Choose Section ======-->
+
+        <!--====== Start Statistics Section ======-->
+        <section class="statistics-sec pt-80 pb-50" style="background: url('{{ asset('frontend/images/counter-bg.jpg') }}') no-repeat center center/cover; position: relative;">
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(36, 47, 94, 0.9);"></div>
+            <div class="container" style="position: relative; z-index: 1;">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-30" data-aos="fade-up" data-aos-duration="1000">
+                        <div class="counter-box text-center text-white">
+                            <div class="icon mb-3">
+                                <i class="fas fa-calendar-alt" style="font-size: 40px; color: #08b4e5;"></i>
+                            </div>
+                            <h2 style="font-size: 45px; font-weight: 700; margin-bottom: 5px; color: #fff;"><span class="counter">10</span>+</h2>
+                            <p style="font-size: 18px; margin: 0; color: #e9eaf2;">Years of Experience</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-30" data-aos="fade-up" data-aos-duration="1200">
+                        <div class="counter-box text-center text-white">
+                            <div class="icon mb-3">
+                                <i class="fas fa-project-diagram" style="font-size: 40px; color: #08b4e5;"></i>
+                            </div>
+                            <h2 style="font-size: 45px; font-weight: 700; margin-bottom: 5px; color: #fff;"><span class="counter">500</span>+</h2>
+                            <p style="font-size: 18px; margin: 0; color: #e9eaf2;">Successful Projects</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-30" data-aos="fade-up" data-aos-duration="1400">
+                        <div class="counter-box text-center text-white">
+                            <div class="icon mb-3">
+                                <i class="fas fa-users" style="font-size: 40px; color: #08b4e5;"></i>
+                            </div>
+                            <h2 style="font-size: 45px; font-weight: 700; margin-bottom: 5px; color: #fff;"><span class="counter">200</span>+</h2>
+                            <p style="font-size: 18px; margin: 0; color: #e9eaf2;">Happy Clients</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-30" data-aos="fade-up" data-aos-duration="1600">
+                        <div class="counter-box text-center text-white">
+                            <div class="icon mb-3">
+                                <i class="fas fa-user-tie" style="font-size: 40px; color: #08b4e5;"></i>
+                            </div>
+                            <h2 style="font-size: 45px; font-weight: 700; margin-bottom: 5px; color: #fff;"><span class="counter">50</span>+</h2>
+                            <p style="font-size: 18px; margin: 0; color: #e9eaf2;">Expert Engineers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--====== End Statistics Section ======-->
+
+        <!--====== Start Portfolio Section ======-->
+        <section class="portfolio-sec pt-100 pb-70" style="overflow: hidden;">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="section-title text-center mb-50" data-aos="fade-up">
+                            <span class="sub-title"><i class="fas fa-briefcase" style="color: #08b4e5;"></i> Our Portfolio</span>
+                            <h2>Recent Successful Projects</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="gallery-slider-wrapper" data-aos="fade-up" data-aos-duration="1000">
+                            <div class="gallery-slider">
+                                @if(isset($gallerylist) && $gallerylist->count() > 0)
+                                    @foreach($gallerylist as $gallery)
+                                        <div class="gallery-item px-3">
+                                            <div class="project-card" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                                                <img src="{{ asset($gallery->image) }}" alt="Portfolio Image" style="width: 100%; height: 250px; object-fit: cover;">
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                @else
+                                    <div class="gallery-item px-3">
+                                        <div class="project-card" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                                            <img src="{{ asset('frontend/images/no-image.jpg') }}" alt="Placeholder" style="width: 100%; height: 250px; object-fit: cover;">
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item px-3">
+                                        <div class="project-card" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                                            <img src="{{ asset('frontend/images/no-image.jpg') }}" alt="Placeholder" style="width: 100%; height: 250px; object-fit: cover;">
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item px-3">
+                                        <div class="project-card" style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                                            <img src="{{ asset('frontend/images/no-image.jpg') }}" alt="Placeholder" style="width: 100%; height: 250px; object-fit: cover;">
+                                        </div>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-12 text-center">
+                        <a href="{{ url('gallery') }}" class="theme-btn style-one">View Full Gallery</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--====== End Portfolio Section ======-->
         
         <!--====== Start Partners Section ======-->
         <section class="partners-section pt-80 pb-80 bg-light">
@@ -408,6 +507,34 @@
                     breakpoint: 480,
                     settings: {
                         slidesToShow: 2
+                    }
+                }
+            ]
+        });
+
+        $('.gallery-slider').slick({
+            accessibility: false,
+            dots: false,
+            arrows: false,
+            infinite: true,
+            speed: 8000,
+            autoplay: true,
+            autoplaySpeed: 0,
+            cssEase: 'linear',
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            pauseOnHover: true,
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1
                     }
                 }
             ]

@@ -150,6 +150,8 @@ class WebsiteController extends BaseController
         return view('website.pages.brands', compact('brands'));
     }
 
+
+
     public function brandDetails($slug)
     {
         $brand = \App\Models\Brand::where('slug', $slug)->firstOrFail();
