@@ -52,6 +52,7 @@
                         <!--=== Main Menu ===-->
                         <nav class="main-menu">
                             <ul>
+                                <li class="menu-item"><a href="{{ url('/') }}">Home</a></li>
                                 <li class="menu-item"><a href="{{ route('aboutUs') }}">About</a></li>
 
                                 {{-- Products Menu --}}

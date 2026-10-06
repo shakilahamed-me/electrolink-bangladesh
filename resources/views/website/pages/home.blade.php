@@ -86,7 +86,7 @@
         <!--====== End About Section ======-->
 
         <!--====== Start Activities Section ======-->
-        <section class="agricko-service-sec pt-50 pb-50">
+        <section class="agricko-service-sec pt-100 pb-70">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-6">
@@ -134,7 +134,96 @@
         </section>
         <!--====== End Activities Section ======-->
 
+        <!--====== Start Industries We Serve Section ======-->
+        <section class="industries-we-serve-sec pt-100 pb-70" style="background-color: #f8f9fa;">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="section-title text-center mb-50" data-aos="fade-up" data-aos-duration="1000">
+                            <span class="sub-title">
+                                <i class="flaticon-leaves"></i>Sectors We Cover
+                            </span>
+                            <h2>Industries We Serve</h2>
+                            <p style="margin-top: 15px; color: #666; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+                                We provide electrical testing, test and measurement equipment, power solutions and engineering services for a wide range of industries across Bangladesh. Our solutions help businesses improve electrical safety, reliability, efficiency and operational performance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    @php
+                        $industries = [
+                            [
+                                'name' => 'Power Utilities & Substations', 
+                                'icon' => 'fas fa-bolt',
+                                'desc' => 'Electrical testing, substation testing, power system inspection and maintenance solutions for utilities, substations and distribution networks.'
+                            ],
+                            [
+                                'name' => 'Manufacturing & Factories', 
+                                'icon' => 'fas fa-industry',
+                                'desc' => 'Electrical testing, power quality analysis, energy efficiency and industrial automation solutions for factories and manufacturing facilities.'
+                            ],
+                            [
+                                'name' => 'Textile & Garments', 
+                                'icon' => 'fas fa-tshirt',
+                                'desc' => 'Electrical safety testing, energy efficiency, power quality and electrical inspection services for textile and garment industries.'
+                            ],
+                            [
+                                'name' => 'Construction & Infrastructure', 
+                                'icon' => 'fas fa-hard-hat',
+                                'desc' => 'Electrical testing, commissioning, inspection and test equipment solutions for construction, infrastructure and commercial development projects.'
+                            ],
+                            [
+                                'name' => 'Commercial Buildings', 
+                                'icon' => 'fas fa-building',
+                                'desc' => 'Electrical inspection, safety testing, power quality analysis and energy efficiency solutions for offices, buildings and commercial facilities.'
+                            ],
+                            [
+                                'name' => 'Oil & Gas', 
+                                'icon' => 'fas fa-gas-pump',
+                                'desc' => 'Electrical testing, inspection, condition monitoring and reliable test equipment for oil, gas and industrial energy facilities.'
+                            ],
+                            [
+                                'name' => 'Healthcare', 
+                                'icon' => 'fas fa-heartbeat',
+                                'desc' => 'Electrical safety testing, power quality monitoring and reliable test and measurement solutions for hospitals and healthcare facilities.'
+                            ],
+                            [
+                                'name' => 'Engineering & Industrial Projects', 
+                                'icon' => 'fas fa-drafting-compass',
+                                'desc' => 'Electrical testing, commissioning, measurement equipment and engineering solutions for industrial plants, engineering projects and technical applications.'
+                            ],
+                        ];
+                    @endphp
 
+                    @foreach($industries as $index => $industry)
+                    <div class="col-lg-3 col-md-6 col-12 d-flex align-items-stretch mb-30" data-aos="fade-up" data-aos-duration="{{ 1000 + $index * 100 }}">
+                        <div class="industry-card w-100 text-center" style="background: #fff; padding: 30px 20px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: all 0.3s ease; border-bottom: 3px solid transparent;">
+                            <div class="icon-wrap" style="width: 70px; height: 70px; background: rgba(36, 47, 94, 0.08); color: #242F5E; font-size: 30px; line-height: 70px; border-radius: 50%; margin: 0 auto 20px auto; transition: all 0.3s ease;">
+                                <i class="{{ $industry['icon'] }}"></i>
+                            </div>
+                            <h4 style="font-size: 18px; margin: 0 0 15px 0; color: #1a1a1a; transition: all 0.3s ease;">{{ $industry['name'] }}</h4>
+                            <p style="font-size: 16px; color: #666; margin: 0; line-height: 1.6;">{{ $industry['desc'] }}</p>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        <style>
+            .industry-card:hover {
+                border-bottom: 3px solid #2A53A1 !important;
+                box-shadow: 0 10px 30px rgba(42, 83, 161, 0.15) !important;
+            }
+            .industry-card:hover .icon-wrap {
+                background: #2A53A1 !important;
+                color: #fff !important;
+            }
+            .industry-card:hover h4 {
+                color: #2A53A1 !important;
+            }
+        </style>
+        <!--====== End Industries We Serve Section ======-->
 
 
         <!--====== Start Choose Section ======-->
@@ -145,9 +234,9 @@
                         <div class="section-title text-center text-white mb-50" data-aos="fade-up"
                             data-aos-duration="1000">
                             <span class="sub-title" style="border-color: rgba(255,255,255,0.2); background-color: rgba(255,255,255,0.1); color: #fff;">
-                                <i class="flaticon-leaves" style="color: #C7DB52;"></i>Why It Matters
+                                <i class="fas fa-check-circle" style="color: #08b4e5;"></i>Why Choose Unique Prime
                             </span>
-                            <h2 style="color: #fff;">Our Commitment to Sustainable Solutions</h2>
+                            <h2 style="color: #fff;">Reliable Electrical Testing & Engineering Solutions</h2>
                         </div>
                     </div>
                 </div>
