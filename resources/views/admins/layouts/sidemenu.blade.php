@@ -30,7 +30,12 @@
                     <i data-feather='home'></i>
                     <span class="menu-title text-truncate">Dashboard</span>
                 </a>
-
+            </li>
+            <li class="nav-item {{ Route::is('admin.gallery.*') ? 'active' : '' }}">
+                <a class="d-flex align-items-center" href="{{ route('admin.gallery.index') }}">
+                    <i data-feather='image'></i>
+                    <span class="menu-title text-truncate">Gallery</span>
+                </a>
             </li>
             @foreach ($menus as $key => $menu)
                 @php
