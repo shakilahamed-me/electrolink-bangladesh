@@ -7,20 +7,7 @@
 @section('canonical', url()->current())
 
 @push('style')
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org/",
-  "@type": "Product",
-  "name": "{{ $productInfo->name }}",
-  "image": "{{ productImage($productInfo->thumbnail) }}",
-  "description": "{{ strip_tags($productInfo->meta_description ?? $productInfo->short_description) }}",
-  "brand": {
-    "@type": "Brand",
-    "name": "{{ $productInfo->brand->name ?? env('APP_NAME') }}"
-  },
-  "url": "{{ url()->current() }}"
-}
-</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
