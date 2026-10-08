@@ -74,7 +74,7 @@ class ProductController extends BaseController
         $query = $this->repository->list();
 
         if (request()->filled('name'))
-            $query->where('name', 'like', request()->name . '%');
+            $query->where('name', 'like', '%' . request()->name . '%');
 
         if (request()->filled('category_id'))
             $query->where('category_id', request()->category_id);

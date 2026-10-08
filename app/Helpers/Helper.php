@@ -37,7 +37,7 @@ function getActiveMenuClass($routeName)
     if (empty($routeName)) {
         return '';
     }
-    return (url()->full() == route($routeName)) ? 'active' : '';
+    return (url()->current() == route($routeName)) ? 'active' : '';
 }
 
 function getYesNoBadge($status)
