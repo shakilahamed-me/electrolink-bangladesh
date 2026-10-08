@@ -18,7 +18,7 @@
             <div class="row" id="basic-table">
                 <div class="col-12">
                     <div class="card-body">
-                        <form action="" method="get" class="row">
+                        <form action="" method="get" class="row" id="searchForm">
                             <div class="col-md-2 col-sm-6 form-group">
                                 <strong>Product Title:</strong>
                                 <input class="form-control custom-input" name="name" placeholder="name"
@@ -49,11 +49,58 @@
                         </form>
                     </div>
 
-                    <x-base-table :tableHeaders="$tableHeaders" :dataFields="$dataFields" :datas="$datas"></x-base-table>
-                    <x-pagination :datas="$datas"></x-pagination>
+                    <div id="table-container">
+                        <x-base-table :tableHeaders="$tableHeaders" :dataFields="$dataFields" :datas="$datas"></x-base-table>
+                        <x-pagination :datas="$datas"></x-pagination>
+                    </div>
                 </div>
             </div>
         </div>
         <!-- Basic Tables end -->
     </div>
 @endsection
+
+@push('script')
+<script>
+    let timeout = null;
+    const searchForm = document.getElementById('searchForm');
+    
+    function performSearch() {
+        const url = new URL(window.location.href);
+        const formData = new FormData(searchForm);
+        for (const [key, value] of formData.entries()) {
+            url.searchParams.set(key, value);
+        }
+        
+        // Update URL without reload
+        window.history.pushState({}, '', url);
+
+        fetch(url)
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newTable = doc.getElementById('table-container');
+                if (newTable) {
+                    document.getElementById('table-container').innerHTML = newTable.innerHTML;
+                    if (typeof feather !== 'undefined') {
+                        feather.replace();
+                    }
+                }
+            });
+    }
+
+    const inputs = searchForm.querySelectorAll('input, select');
+    inputs.forEach(input => {
+        input.addEventListener('input', function() {
+            clearTimeout(timeout);
+            timeout = setTimeout(performSearch, 500);
+        });
+    });
+    
+    searchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        performSearch();
+    });
+</script>
+@endpush
