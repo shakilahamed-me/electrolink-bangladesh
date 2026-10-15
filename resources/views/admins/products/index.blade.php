@@ -36,6 +36,18 @@
                                     @endforeach
                                 </select>
                             </div>
+                            <div class="col-md-2 col-sm-6 form-group">
+                                <strong>Brand:</strong>
+                                <select name="brand_id">
+                                    <option value="">-- Select Brand --</option>
+                                    @foreach ($brands as $brandKey => $brand)
+                                        <option value="{{ $brand->id }}"
+                                            {{ $brand->id == request()->brand_id ? 'selected' : '' }}>
+                                            {{ $brand->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
 
                             <div class="col-md-2 col-sm-6 form-group">
                                 <strong></strong><br>
@@ -66,16 +78,18 @@
     const searchForm = document.getElementById('searchForm');
     
     function performSearch() {
-        const url = new URL(window.location.href);
+        const url = new URL(window.location.origin + window.location.pathname);
         const formData = new FormData(searchForm);
         for (const [key, value] of formData.entries()) {
-            url.searchParams.set(key, value);
+            if (value && value.trim() !== '') {
+                url.searchParams.set(key, value.trim());
+            }
         }
         
         // Update URL without reload
-        window.history.pushState({}, '', url);
+        window.history.pushState({}, '', url.toString());
 
-        fetch(url)
+        fetch(url.toString())
             .then(response => response.text())
             .then(html => {
                 const parser = new DOMParser();
@@ -90,17 +104,21 @@
             });
     }
 
-    const inputs = searchForm.querySelectorAll('input, select');
-    inputs.forEach(input => {
-        input.addEventListener('input', function() {
+    $(document).ready(function() {
+        $('#searchForm input').on('keyup input', function() {
             clearTimeout(timeout);
             timeout = setTimeout(performSearch, 500);
         });
-    });
-    
-    searchForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        performSearch();
+
+        $('#searchForm select').on('change', function() {
+            clearTimeout(timeout);
+            timeout = setTimeout(performSearch, 300);
+        });
+
+        $('#searchForm').on('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
     });
 </script>
 @endpush

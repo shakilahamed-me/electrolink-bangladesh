@@ -11,16 +11,17 @@ use App\Models\ProductVariation;
 use App\Services\ProductService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Http\RedirectResponse;
+use App\Models\Admin;
 use App\Repositories\UnitRepository;
 use App\Http\Requests\ProductRequest;
 use App\Repositories\BrandRepository;
 use App\Repositories\ProductRepository;
 use App\Repositories\CategoryRepository;
-use App\Repositories\PurchaseRepository;
 use App\Http\Requests\ProductUpdateRequest;
 use App\Models\ProductImage;
 use App\Repositories\ProductRatingRepository;
-use App\Repositories\PurchaseDetailsRepository;
 use App\Repositories\ProductVariationRepository;
 use App\Repositories\ProductAttributesRepository;
 use Illuminate\Routing\Controller as BaseController;
@@ -145,7 +146,7 @@ class ProductController extends BaseController
         $childCategories = $this->categoryRepository->childCategories();
         $units      = $this->unitRepository->activeList();
 
-        return view('admins.products.create', compact('brands', 'categories', 'units', 'categories', 'subCategories', 'childCategories'));
+        return view('admins.products.create', compact('brands', 'categories', 'units', 'subCategories', 'childCategories'));
     }
 
     public function store(ProductRequest $request): JsonResponse
@@ -200,7 +201,9 @@ class ProductController extends BaseController
             if ($dataInfo && $descriptionFlag && $featureFlag && $specificationFlag && $includeFlag && $accessoriesFlag && $downloadsFlag) {
                 $message = 'Product Created Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'products', $message);
-                $url = (auth('admin')->user()->can('Products-List')) ? route('admin.products.index') : url()->previous();
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('Products-List')) ? route('admin.product.index') : url()->previous();
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
             } else {
@@ -219,7 +222,7 @@ class ProductController extends BaseController
         }
     }
 
-    public function edit($id): View
+    public function edit($id): View|RedirectResponse
     {
         $brands     = $this->brandRepository->activeList();
         $categories = $this->categoryRepository->mainCategories();
@@ -368,7 +371,7 @@ class ProductController extends BaseController
             }
         } catch (Exception $err) {
             DB::rollBack();
-            \Log::error('ProductController@update: ' . $err->getMessage() . ' | ' . $err->getFile() . ':' . $err->getLine());
+            Log::error('ProductController@update: ' . $err->getMessage() . ' | ' . $err->getFile() . ':' . $err->getLine());
             $this->storeSystemError('Admin', 'ProductController', 'update', substr($err->getMessage(), 0, 1000));
             $message = "Server Errors Occur.Please Try Again.";
             $url = url()->previous();
@@ -502,7 +505,7 @@ class ProductController extends BaseController
             }
         } catch (Exception $err) {
             DB::rollBack();
-            $this->storeSystemError('Admin', 'ProductController', 'changeStatus', substr($err, 0, 1000));
+            $this->storeSystemError('Admin', 'ProductController', 'changeStatus', substr($err->getMessage(), 0, 1000));
             DB::commit();
             $message = "Server Errors Occur.Please Try Again.";
             $url = null;
@@ -546,7 +549,7 @@ class ProductController extends BaseController
             return redirect()->back()->with('success', $message);
         } catch (Exception $err) {
             DB::rollBack();
-            $this->storeSystemError('Admin', 'ProductController', 'reviewStatusChange', substr($err, 0, 1000));
+            $this->storeSystemError('Admin', 'ProductController', 'reviewStatusChange', substr($err->getMessage(), 0, 1000));
             DB::commit();
             return redirect()->back()->with('error', 'Server error. Please try again.');
         }
