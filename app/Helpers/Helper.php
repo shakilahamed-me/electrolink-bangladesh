@@ -37,7 +37,29 @@ function getActiveMenuClass($routeName)
     if (empty($routeName)) {
         return '';
     }
-    return (url()->current() == route($routeName)) ? 'active' : '';
+    try {
+        if (\Illuminate\Support\Facades\Route::is($routeName) || \Illuminate\Support\Facades\Route::is($routeName . '.*') || url()->current() == route($routeName)) {
+            return 'active';
+        }
+    } catch (\Exception $e) {
+        if (\Illuminate\Support\Facades\Route::is($routeName) || \Illuminate\Support\Facades\Route::is($routeName . '.*')) {
+            return 'active';
+        }
+    }
+    return '';
+}
+
+function isChildMenuActive($childrens)
+{
+    if (empty($childrens)) {
+        return false;
+    }
+    foreach ($childrens as $child) {
+        if (!empty($child->route) && getActiveMenuClass($child->route) === 'active') {
+            return true;
+        }
+    }
+    return false;
 }
 
 function getYesNoBadge($status)
@@ -235,4 +257,3 @@ function solutionImage($imagePath)
 {
     return getImageWithFallback($imagePath, 'solution');
 }
-

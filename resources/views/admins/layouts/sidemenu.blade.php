@@ -42,7 +42,16 @@
                     $hasChild = $menu->childrens->count() > 0;
                 @endphp
 
-                <li class="nav-item @if ($hasChild) getActiveMenuClass($menu->route) @endif">
+                @php
+                    $isParentActive = false;
+                    if ($hasChild) {
+                        $isParentActive = isChildMenuActive($menu->childrens);
+                    } else {
+                        $isParentActive = (getActiveMenuClass($menu->route) === 'active');
+                    }
+                @endphp
+
+                <li class="nav-item @if ($hasChild && $isParentActive) sidebar-group-active open @elseif(!$hasChild && $isParentActive) active @endif">
                     <a class="d-flex align-items-center"
                         href="@php echo (!$hasChild && !is_null($menu->route)) ? route($menu->route):'#' @endphp">
                         @if (!is_null($menu->icon))

@@ -22,7 +22,7 @@
                             <input type="hidden"  value="{{$dataInfo->type}}" name="type">
 
                             <div class="col-md-4 col-sm-6 form-group">
-                                <strong>Title</strong>
+                                <label class="form-label">Title <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control custom-input" name="name" id="category_title"
                                     required placeholder="Enter Category Name" value="{{ $dataInfo->name }}" />
                                 @if ($errors->has('name'))
@@ -30,12 +30,12 @@
                                 @endif
                             </div>
                             <div class="col-md-4 col-sm-6 form-group">
-                                <strong>Slug</strong>
+                                <label class="form-label">Slug</label>
                                 <input type="text" class="form-control custom-input" name="slug" id="slug"
                                     placeholder="Enter Slug Here" value="{{ $dataInfo->slug }}" />
                             </div>
                             <div class="col-md-4 col-sm-6 form-group">
-                                <strong>Meta Title</strong>
+                                <label class="form-label">Meta Title</label>
                                 <input type="text" class="form-control custom-input" name="meta_title" id="meta_title"
                                     placeholder="Enter Meta Title" value="{{ $dataInfo->meta_title }}" />
                                 @if ($errors->has('meta_title'))
@@ -43,13 +43,13 @@
                                 @endif
                             </div>
                             <div class="col-md-4 col-sm-6 form-group">
-                                <strong>Meta Keyword</strong>
+                                <label class="form-label">Meta Keyword</label>
                                 <input type="text" class="form-control custom-input" name="meta_keywords"
                                     id="meta_keywords" placeholder="Enter Meta Keyword"
                                     value="{{ $dataInfo->meta_keywords }}" />
                             </div>
                             <div class="col-md-4 col-sm-6 form-group">
-                                <strong>Tagline</strong>
+                                <label class="form-label">Tagline</label>
                                 <input type="text" class="form-control custom-input" name="tagline" id="tagline"
                                     placeholder="Category Tag line " value="{{ $dataInfo->tagline }}" />
                             </div>
@@ -59,7 +59,7 @@
                                     placeholder="Category Sorting " value="{{ $dataInfo->sorting }}" />
                             </div>
                               <div class="col-md-4 col-sm-6 form-group">
-                                <strong>Image</strong>
+                                <label class="form-label">Image</label>
                                 <input type="file" name="image" class="form-control custom-input"
                                     placeholder="Category Image">
                                 @if ($errors->has('image'))
@@ -68,7 +68,7 @@
                             </div>
 
                             <div class="col-md-12 col-sm-6 form-group">
-                                <label class="form-label">Meta Description</label>
+                                <label class="form-label">Meta Description <span class="text-danger">*</span></label>
                                 <textarea required class="form-control custom-input" name="meta_description" id="meta_description" rows="5"
                                     placeholder="Enter Target Description">{{ $dataInfo->meta_description }}</textarea>
                             </div>

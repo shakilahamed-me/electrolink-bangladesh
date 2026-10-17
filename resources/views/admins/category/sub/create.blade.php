@@ -22,7 +22,7 @@
                             <input type="hidden" name="type" value="Sub">
                             <input type="hidden" name="module" value="{{ $module ?? 'Product' }}">
                             <div class="col-md-4 col-sm-6 form-group" id="parent_input">
-                                <label class="form-label">Parent Category</label>
+                                <label class="form-label">Parent Category <span class="text-danger">*</span></label>
                                 <select class="form-control" name="parent_id" id="parent_id">
                                     <option value="">--Select Parent Category--</option>
                                         @foreach ($mainCategories as $category)
@@ -34,7 +34,7 @@
                             </div>
 
                             <div class="col-md-4 col-sm-6 form-group">
-                                <label class="form-label">Title</label>
+                                <label class="form-label">Title <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control custom-input" name="name" id="category_title"
                                     required placeholder="Enter Category Name" />
                                 @if ($errors->has('name'))
@@ -82,7 +82,7 @@
                             </div>
 
                             <div class="col-md-12 col-sm-6 form-group">
-                                <label class="form-label">Meta Description</label>
+                                <label class="form-label">Meta Description <span class="text-danger">*</span></label>
                                 <textarea required class="form-control custom-input" name="meta_description" id="meta_description" rows="5"
                                     placeholder="Enter Target Description"></textarea>
                             </div>

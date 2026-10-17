@@ -22,7 +22,7 @@
 
                             <input type="hidden" name="type" value="{{ $dataInfo->type }}">
                             <div class="col-md-4 col-sm-6 form-group" id="parent_input">
-                                <strong>Main Category</strong>
+                                <label class="form-label">Main Category <span class="text-danger">*</span></label>
                                 {{-- Main Category Select --}}
                                 <select name="main_category" id="main_category" class="form-control">
                                     <option value="">--Select Main Category--</option>
@@ -35,13 +35,13 @@
                                 </select>
                             </div>
                             <div class="col-md-4 col-sm-6 form-group" id="parent_input">
-                                <strong>Sub Category</strong>
+                                <label class="form-label">Sub Category <span class="text-danger">*</span></label>
                                 <select name="parent_id" id="sub_category" class="form-control">
                                     <option value="">--Select Sub Category--</option>
                                 </select>
                             </div>
                             <div class="col-md-4 col-sm-6 form-group">
-                                <strong>Title</strong>
+                                <label class="form-label">Title <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control custom-input" name="name" id="category_title"
                                     required placeholder="Enter Category Name" value="{{ $dataInfo->name }}" />
                                 @if ($errors->has('name'))
@@ -94,7 +94,7 @@
                             </div>
 
                             <div class="col-md-12 col-sm-6 form-group">
-                                <label class="form-label">Meta Description</label>
+                                <label class="form-label">Meta Description <span class="text-danger">*</span></label>
                                 <textarea required class="form-control custom-input" name="meta_description" id="meta_description" rows="5"
                                     placeholder="Enter Target Description">{{ $dataInfo->meta_description }}</textarea>
                             </div>

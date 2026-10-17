@@ -21,7 +21,7 @@
                             <input type="hidden" name="type" value="Main">
                             <input type="hidden" name="module" value="{{ $module ?? 'Product' }}">
                             <div class="col-md-4 col-sm-6 form-group">
-                                <label class="form-label">Title</label>
+                                <label class="form-label">Title <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control custom-input" name="name" id="category_title"
                                     required placeholder="Enter Category Name" />
                                 @if ($errors->has('name'))
@@ -59,7 +59,7 @@
                                     placeholder="Category Sorting " />
                             </div>
                             <div class="col-md-4 col-sm-6 form-group">
-                                <strong>Image</strong>
+                                <label class="form-label">Image</label>
                                 <input type="file" name="image" class="form-control custom-input"
                                     placeholder="Category Image">
                                 @if ($errors->has('image'))
@@ -68,7 +68,7 @@
                             </div>
 
                             <div class="col-md-12 col-sm-6 form-group">
-                                <label class="form-label">Meta Description</label>
+                                <label class="form-label">Meta Description <span class="text-danger">*</span></label>
                                 <textarea required class="form-control custom-input" name="meta_description" id="meta_description" rows="5"
                                     placeholder="Enter Target Description"></textarea>
                             </div>

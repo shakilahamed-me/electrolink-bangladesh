@@ -21,7 +21,7 @@
                             <input type="hidden" name="type" value="Child">
                             <input type="hidden" name="module" value="{{ $module ?? 'Product' }}">
                             <div class="col-md-4 col-sm-6 form-group">
-                                <label>Main Category</label>
+                                <label class="form-label">Main Category <span class="text-danger">*</span></label>
                                 <select name="main_category" id="main_category" class="form-control">
                                     <option value="">--Select Main Category--</option>
                                     @foreach ($mainCategories as $category)
@@ -31,7 +31,7 @@
                             </div>
 
                             <div class="col-md-4 col-sm-6 form-group">
-                                <label>Sub Category</label>
+                                <label class="form-label">Sub Category <span class="text-danger">*</span></label>
                                 <select name="parent_id" id="sub_category" class="form-control">
                                     <option value="">--Select Sub Category--</option>
                                 </select>
@@ -39,7 +39,7 @@
 
 
                             <div class="col-md-4 col-sm-6 form-group">
-                                <label class="form-label">Title</label>
+                                <label class="form-label">Title <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control custom-input" name="name" id="category_title"
                                     required placeholder="Enter Category Name" />
                                 @if ($errors->has('name'))
@@ -87,7 +87,7 @@
                             </div>
 
                             <div class="col-md-12 col-sm-6 form-group">
-                                <label class="form-label">Meta Description</label>
+                                <label class="form-label">Meta Description <span class="text-danger">*</span></label>
                                 <textarea required class="form-control custom-input" name="meta_description" id="meta_description" rows="5"
                                     placeholder="Enter Target Description"></textarea>
                             </div>
