@@ -240,12 +240,13 @@ class CategoryController extends BaseController
             }
         } catch (Exception $err) {
             DB::rollBack();
-            $this->storeSystemError('Admin', 'CategoryController', 'store', substr($err, 0, 1000));
+            \Illuminate\Support\Facades\Log::error("CategoryController store error: " . $err->getMessage(), ['trace' => $err->getTraceAsString()]);
+            $this->storeSystemError('Admin', 'CategoryController', 'store', substr($err->getMessage() . ' | ' . $err->getFile() . ':' . $err->getLine(), 0, 1000));
             DB::commit();
-            $message = "Server Errors Occur.Please Try Again.";
+            $message = "Server Errors Occur: " . $err->getMessage();
 
             $url = url()->previous();
-            return response()->json($this->errorResponse($message, $url, null), 200);
+            return response()->json($this->errorResponse($message, $url, null), 500);
         }
     }
 
@@ -338,11 +339,12 @@ class CategoryController extends BaseController
             }
         } catch (Exception $err) {
             DB::rollBack();
-            $this->storeSystemError('Admin', 'CategoryController', 'update', substr($err, 0, 1000));
+            \Illuminate\Support\Facades\Log::error("CategoryController update error: " . $err->getMessage(), ['trace' => $err->getTraceAsString()]);
+            $this->storeSystemError('Admin', 'CategoryController', 'update', substr($err->getMessage() . ' | ' . $err->getFile() . ':' . $err->getLine(), 0, 1000));
             DB::commit();
-            $message = "Server Errors Occur.Please Try Again.";
+            $message = "Server Errors Occur: " . $err->getMessage();
             $url = url()->previous();
-            return response()->json($this->errorResponse($message, $url, null), 200);
+            return response()->json($this->errorResponse($message, $url, null), 500);
         }
     }
 
