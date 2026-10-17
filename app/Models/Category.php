@@ -36,14 +36,21 @@ class Category extends Model
     {
         parent::boot();
 
-
         static::creating(function ($model) {
             $model->created_at = now();
+            if (is_null($model->sorting) || $model->sorting === '') {
+                $model->sorting = 0;
+            }
+            if (empty($model->slug) && !empty($model->name)) {
+                $model->slug = \Illuminate\Support\Str::slug($model->name);
+            }
         });
-
 
         static::updating(function ($model) {
             $model->updated_at = now();
+            if (is_null($model->sorting) || $model->sorting === '') {
+                $model->sorting = 0;
+            }
         });
     }
 

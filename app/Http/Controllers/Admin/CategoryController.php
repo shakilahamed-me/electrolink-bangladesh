@@ -208,6 +208,9 @@ class CategoryController extends BaseController
             if (empty($data['slug'])) {
                 $data['slug'] = \Illuminate\Support\Str::slug($data['name']);
             }
+            if (!isset($data['sorting']) || is_null($data['sorting']) || $data['sorting'] === '') {
+                $data['sorting'] = 0;
+            }
             if ($request->hasFile('image'))
                 $data['image'] = $this->imageUpload($request->file('image'), 'category');
 
@@ -306,6 +309,9 @@ class CategoryController extends BaseController
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            if (isset($data['sorting']) && ($data['sorting'] === '' || is_null($data['sorting']))) {
+                $data['sorting'] = 0;
+            }
             if ($request->hasFile('image'))
                 $data['image'] = $this->imageUpload($request->file('image'), 'category');
 
