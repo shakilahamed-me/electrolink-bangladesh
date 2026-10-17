@@ -37,6 +37,14 @@ function getActiveMenuClass($routeName)
     if (empty($routeName)) {
         return '';
     }
+
+    $currentRoute = \Illuminate\Support\Facades\Route::currentRouteName();
+    
+    // Direct match
+    if ($currentRoute === $routeName) {
+        return 'active';
+    }
+
     try {
         if (\Illuminate\Support\Facades\Route::is($routeName) || \Illuminate\Support\Facades\Route::is($routeName . '.*') || url()->current() == route($routeName)) {
             return 'active';
@@ -46,6 +54,42 @@ function getActiveMenuClass($routeName)
             return 'active';
         }
     }
+
+    // Handle standard resource / CRUD route variations like .index, .create, .edit
+    if (str_ends_with($routeName, '.index')) {
+        $prefix = substr($routeName, 0, -6);
+        if ($currentRoute && ($currentRoute === $prefix . '.create' || $currentRoute === $prefix . '.edit')) {
+            return 'active';
+        }
+        if (\Illuminate\Support\Facades\Route::is($prefix . '.*')) {
+            return 'active';
+        }
+    }
+
+    // Special handling for Category module routes (admin.industry.category.main.index etc.)
+    // If current route is category edit / create that shares view or controller
+    $requestModule = request()->get('module');
+    if ($currentRoute) {
+        // Match industry category routes
+        if (str_contains($routeName, 'industry.category') && str_contains($currentRoute, 'industry.category')) {
+            if (str_contains($routeName, '.main.') && str_contains($currentRoute, '.main.')) return 'active';
+            if (str_contains($routeName, '.sub.') && str_contains($currentRoute, '.sub.')) return 'active';
+            if (str_contains($routeName, '.child.') && str_contains($currentRoute, '.child.')) return 'active';
+        }
+        // Match solution category routes
+        if (str_contains($routeName, 'solution.category') && str_contains($currentRoute, 'solution.category')) {
+            if (str_contains($routeName, '.main.') && str_contains($currentRoute, '.main.')) return 'active';
+            if (str_contains($routeName, '.sub.') && str_contains($currentRoute, '.sub.')) return 'active';
+            if (str_contains($routeName, '.child.') && str_contains($currentRoute, '.child.')) return 'active';
+        }
+        // Match resource category routes
+        if (str_contains($routeName, 'resource.category') && str_contains($currentRoute, 'resource.category')) {
+            if (str_contains($routeName, '.main.') && str_contains($currentRoute, '.main.')) return 'active';
+            if (str_contains($routeName, '.sub.') && str_contains($currentRoute, '.sub.')) return 'active';
+            if (str_contains($routeName, '.child.') && str_contains($currentRoute, '.child.')) return 'active';
+        }
+    }
+
     return '';
 }
 
