@@ -205,6 +205,9 @@ class CategoryController extends BaseController
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            if (empty($data['slug'])) {
+                $data['slug'] = \Illuminate\Support\Str::slug($data['name']);
+            }
             if ($request->hasFile('image'))
                 $data['image'] = $this->imageUpload($request->file('image'), 'category');
 
@@ -246,7 +249,7 @@ class CategoryController extends BaseController
             $message = "Server Errors Occur: " . $err->getMessage();
 
             $url = url()->previous();
-            return response()->json($this->errorResponse($message, $url, null), 500);
+            return response()->json($this->errorResponse($message, $url, null), 200);
         }
     }
 
@@ -344,7 +347,7 @@ class CategoryController extends BaseController
             DB::commit();
             $message = "Server Errors Occur: " . $err->getMessage();
             $url = url()->previous();
-            return response()->json($this->errorResponse($message, $url, null), 500);
+            return response()->json($this->errorResponse($message, $url, null), 200);
         }
     }
 

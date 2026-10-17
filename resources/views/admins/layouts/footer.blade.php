@@ -129,12 +129,20 @@
                  }
              },
              error: function(response) {
-                 $.each(response.responseJSON.errors, function(field_name, error) {
-                     $(document).find('[name=' + field_name + '] span').remove();
-                     $(document).find('[name=' + field_name + ']').after(
-                         '<span class="alert-danger text-danger">' + error + '</span>');
-                     errorMessage(error);
-                 })
+                 if (response.responseJSON && response.responseJSON.errors) {
+                     $.each(response.responseJSON.errors, function(field_name, error) {
+                         $(document).find('[name=' + field_name + '] span').remove();
+                         $(document).find('[name=' + field_name + ']').after(
+                             '<span class="alert-danger text-danger">' + error + '</span>');
+                         errorMessage(error);
+                     });
+                 } else if (response.responseJSON && response.responseJSON.errorMessage) {
+                     errorMessage(response.responseJSON.errorMessage);
+                 } else if (response.responseJSON && response.responseJSON.message) {
+                     errorMessage(response.responseJSON.message);
+                 } else {
+                     errorMessage('An unexpected error occurred. Please try again.');
+                 }
              }
          });
      });
