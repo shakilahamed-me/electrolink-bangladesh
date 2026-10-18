@@ -2,3 +2,122 @@
 
 /* Footer Fixes */
 .footer-widget .widget-title { margin-bottom: 25px !important; } .footer-widget .widget-title, .footer-widget .widget-content, .footer-widget .widget-content a, .footer-widget .widget-content p, .footer-widget .widget-content span, .footer-widget .widget-content h6, .footer-widget .widget-content li { color: #ffffff !important; } .footer-widget .widget-content a:hover { color: #72a536 !important; }
+
+/* Industry & Details Content Typography & Alignment Fixes */
+.service-details-wrapper .service-content {
+    line-height: 1.8;
+    color: #555555;
+}
+
+.service-details-wrapper .service-content h1 {
+    font-size: 32px !important;
+    line-height: 42px !important;
+    font-weight: 700 !important;
+    color: #1a1a1a !important;
+    margin-top: 30px !important;
+    margin-bottom: 18px !important;
+    text-align: left !important;
+}
+
+.service-details-wrapper .service-content h2 {
+    font-size: 26px !important;
+    line-height: 36px !important;
+    font-weight: 700 !important;
+    color: #1a1a1a !important;
+    margin-top: 28px !important;
+    margin-bottom: 16px !important;
+    text-align: left !important;
+}
+
+.service-details-wrapper .service-content h3 {
+    font-size: 22px !important;
+    line-height: 32px !important;
+    font-weight: 700 !important;
+    color: #1a1a1a !important;
+    margin-top: 24px !important;
+    margin-bottom: 14px !important;
+    text-align: left !important;
+}
+
+.service-details-wrapper .service-content h3.title {
+    font-size: 20px !important;
+    line-height: 28px !important;
+    font-weight: 600 !important;
+    color: #72a536 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    margin-bottom: 15px !important;
+}
+
+.service-details-wrapper .service-content h4 {
+    font-size: 19px !important;
+    line-height: 28px !important;
+    font-weight: 600 !important;
+    color: #222222 !important;
+    margin-top: 20px !important;
+    margin-bottom: 12px !important;
+    text-align: left !important;
+}
+
+.service-details-wrapper .service-content h5,
+.service-details-wrapper .service-content h6 {
+    font-size: 17px !important;
+    line-height: 26px !important;
+    font-weight: 600 !important;
+    color: #222222 !important;
+    margin-top: 16px !important;
+    margin-bottom: 10px !important;
+    text-align: left !important;
+}
+
+.service-details-wrapper .service-content p {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+    color: #555555 !important;
+    margin-bottom: 18px !important;
+    text-align: justify !important;
+}
+
+.service-details-wrapper .service-content ul,
+.service-details-wrapper .service-content ol {
+    margin-left: 20px !important;
+    margin-bottom: 20px !important;
+    padding-left: 10px !important;
+    list-style-position: outside !important;
+}
+
+.service-details-wrapper .service-content ul {
+    list-style-type: disc !important;
+}
+
+.service-details-wrapper .service-content ol {
+    list-style-type: decimal !important;
+}
+
+.service-details-wrapper .service-content li {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    color: #555555 !important;
+    margin-bottom: 8px !important;
+    text-align: justify !important;
+}
+
+@media (max-width: 767px) {
+    .service-details-wrapper .service-content h1 {
+        font-size: 26px !important;
+        line-height: 34px !important;
+    }
+    .service-details-wrapper .service-content h2 {
+        font-size: 22px !important;
+        line-height: 30px !important;
+    }
+    .service-details-wrapper .service-content h3 {
+        font-size: 19px !important;
+        line-height: 26px !important;
+    }
+    .service-details-wrapper .service-content p,
+    .service-details-wrapper .service-content li {
+        font-size: 15px !important;
+        line-height: 1.7 !important;
+    }
+}
