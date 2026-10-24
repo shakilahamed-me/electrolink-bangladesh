@@ -25,8 +25,8 @@
 @endphp
 
 
-<header class="header-area header-one transparent-header">
-    <div class="container">
+<header class="header-area header-one transparent-header iconic-header-nav">
+    <div class="container-fluid iconic-container">
         <!--====  Header Navigation  ===-->
         <div class="header-navigation">
             <!--====  Header Nav Inner  ===-->
@@ -35,9 +35,8 @@
                 <div class="primary-menu">
                     <!--====  Site Branding  ===-->
                     <div class="site-branding">
-                        <a href="{{ route('home') }}" class="brand-logo"><img src="{{ asset($siteInfo->logo) }}" width="85" height="85"
-                                alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions Logo' }}" loading="lazy">
-                            {{-- {{ $siteInfo->name }} --}}
+                        <a href="{{ route('home') }}" class="brand-logo">
+                            <img src="{{ asset($siteInfo->logo) }}" alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions' }}" loading="lazy">
                         </a>
                     </div>
                     <!--=== Theme Main Menu ===-->
@@ -45,27 +44,40 @@
                         <!-- Theme Menu Top -->
                         <div class="theme-menu-top d-flex justify-content-between d-block d-xl-none mb-4">
                             <div class="site-branding text-center">
-                                <a href="{{ route('home') }}" class="brand-logo"><img src="{{ asset($siteInfo->logo) }}" width="85" height="85"
-                                        alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions Logo' }}" loading="lazy"></a>
+                                <a href="{{ route('home') }}" class="brand-logo">
+                                    <img src="{{ asset($siteInfo->logo) }}" alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions' }}" loading="lazy">
+                                </a>
                             </div>
                         </div>
                         <!--=== Main Menu ===-->
                         <nav class="main-menu">
                             <ul>
-                                <li class="menu-item"><a href="{{ url('/') }}">Home</a></li>
-                                <li class="menu-item"><a href="{{ route('aboutUs') }}">About</a></li>
+                                <li class="menu-item">
+                                    <a href="{{ url('/') }}">
+                                        <span class="nav-link-text">Home<span class="iconic-hover-line"></span></span>
+                                    </a>
+                                </li>
+                                <li class="menu-item">
+                                    <a href="{{ route('aboutUs') }}">
+                                        <span class="nav-link-text">About<span class="iconic-hover-line"></span></span>
+                                    </a>
+                                </li>
 
                                 {{-- Products Menu --}}
                                 @php
                                     $productModule = App\Models\Category::where('module', 'Product')->where('type', 'Main')->whereNull('deleted_at')->where('status', 'Active')->with(['subCategories.childCategories'])->orderBy('sorting', 'asc')->get();
                                 @endphp
                                 <li class="menu-item has-mega-menu">
-                                    <a href="{{ route('products') }}">Products <i class="far fa-angle-down ms-1" style="font-size:12px;"></i></a>
+                                    <a href="{{ route('products') }}">
+                                        <span class="nav-link-text">Products<span class="iconic-hover-line"></span></span>
+                                        <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
+                                    </a>
                                     <div class="mega-menu">
                                         <div class="row w-100 m-0">
                                             @foreach ($productModule as $main)
-                                                <div class="col-lg-3 col-md-4 mega-menu-item">
+                                                <div class="col-lg-3 col-md-6 mega-menu-item">
                                                     <div class="mega-menu-title-wrap">
+                                                        <span class="mega-menu-pill"></span>
                                                         <a href="{{ url($main->slug) }}" class="mega-menu-title">{{ $main->name }}</a>
                                                         @if($main->subCategories->count() > 0)
                                                             <div class="mega-menu-toggle"><i class="fas fa-chevron-down"></i></div>
@@ -73,18 +85,25 @@
                                                     </div>
                                                     @if($main->subCategories->count() > 0)
                                                     <ul class="mega-menu-list">
-                                                        @foreach ($main->subCategories as $sub)
+                                                        @foreach ($main->subCategories->take(12) as $sub)
                                                             <li>
-                                                                <a href="{{ url($sub->slug) }}" class="sub-cat-link">{{ $sub->name }}</a>
+                                                                <a href="{{ url($sub->slug) }}" class="sub-cat-link">
+                                                                    <span>{{ $sub->name }}</span>
+                                                                </a>
                                                                 @if($sub->childCategories->count() > 0)
                                                                     <ul class="mega-child-list">
-                                                                        @foreach ($sub->childCategories as $child)
+                                                                        @foreach ($sub->childCategories->take(6) as $child)
                                                                             <li><a href="{{ url($child->slug) }}" class="child-cat-link">{{ $child->name }}</a></li>
                                                                         @endforeach
                                                                     </ul>
                                                                 @endif
                                                             </li>
                                                         @endforeach
+                                                        @if($main->subCategories->count() > 12)
+                                                            <li>
+                                                                <a href="{{ url($main->slug) }}" class="mega-menu-more">View all ({{ $main->subCategories->count() }}) &rarr;</a>
+                                                            </li>
+                                                        @endif
                                                     </ul>
                                                     @endif
                                                 </div>
@@ -98,12 +117,16 @@
                                     $industryModule = App\Models\Category::where('module', 'Industry')->where('type', 'Main')->whereNull('deleted_at')->where('status', 'Active')->with(['industries' => function($q) { $q->whereNull('deleted_at')->where('status', 'Active'); }])->orderBy('sorting', 'asc')->get();
                                 @endphp
                                 <li class="menu-item has-mega-menu">
-                                    <a href="{{ route('industries') }}">Industries <i class="far fa-angle-down ms-1" style="font-size:12px;"></i></a>
+                                    <a href="{{ route('industries') }}">
+                                        <span class="nav-link-text">Industries<span class="iconic-hover-line"></span></span>
+                                        <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
+                                    </a>
                                     <div class="mega-menu">
                                         <div class="row w-100 m-0">
                                             @foreach ($industryModule as $main)
-                                                <div class="col-lg-3 col-md-4 mega-menu-item">
+                                                <div class="col-lg-3 col-md-6 mega-menu-item">
                                                     <div class="mega-menu-title-wrap">
+                                                        <span class="mega-menu-pill"></span>
                                                         <a href="{{ url($main->slug) }}" class="mega-menu-title">{{ $main->name }}</a>
                                                         @if($main->industries->count() > 0)
                                                             <div class="mega-menu-toggle"><i class="fas fa-chevron-down"></i></div>
@@ -111,11 +134,18 @@
                                                     </div>
                                                     @if($main->industries->count() > 0)
                                                     <ul class="mega-menu-list">
-                                                        @foreach ($main->industries as $industry)
+                                                        @foreach ($main->industries->take(12) as $industry)
                                                             <li>
-                                                                <a href="{{ url($industry->slug) }}" class="sub-cat-link">{{ $industry->title }}</a>
+                                                                <a href="{{ url($industry->slug) }}" class="sub-cat-link">
+                                                                    <span>{{ $industry->title }}</span>
+                                                                </a>
                                                             </li>
                                                         @endforeach
+                                                        @if($main->industries->count() > 12)
+                                                            <li>
+                                                                <a href="{{ url($main->slug) }}" class="mega-menu-more">View all ({{ $main->industries->count() }}) &rarr;</a>
+                                                            </li>
+                                                        @endif
                                                     </ul>
                                                     @endif
                                                 </div>
@@ -129,12 +159,16 @@
                                     $solutionModule = App\Models\Category::where('module', 'Solution')->where('type', 'Main')->whereNull('deleted_at')->where('status', 'Active')->with(['solutions' => function($q) { $q->whereNull('deleted_at')->where('status', 'Active'); }])->orderBy('sorting', 'asc')->get();
                                 @endphp
                                 <li class="menu-item has-mega-menu">
-                                    <a href="{{ route('solutions') }}">Solutions <i class="far fa-angle-down ms-1" style="font-size:12px;"></i></a>
+                                    <a href="{{ route('solutions') }}">
+                                        <span class="nav-link-text">Solutions<span class="iconic-hover-line"></span></span>
+                                        <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
+                                    </a>
                                     <div class="mega-menu">
                                         <div class="row w-100 m-0">
                                             @foreach ($solutionModule as $main)
-                                                <div class="col-lg-3 col-md-4 mega-menu-item">
+                                                <div class="col-lg-3 col-md-6 mega-menu-item">
                                                     <div class="mega-menu-title-wrap">
+                                                        <span class="mega-menu-pill"></span>
                                                         <a href="{{ url($main->slug) }}" class="mega-menu-title">{{ $main->name }}</a>
                                                         @if($main->solutions->count() > 0)
                                                             <div class="mega-menu-toggle"><i class="fas fa-chevron-down"></i></div>
@@ -142,11 +176,18 @@
                                                     </div>
                                                     @if($main->solutions->count() > 0)
                                                     <ul class="mega-menu-list">
-                                                        @foreach ($main->solutions as $solution)
+                                                        @foreach ($main->solutions->take(12) as $solution)
                                                             <li>
-                                                                <a href="{{ url($solution->slug) }}" class="sub-cat-link">{{ $solution->title }}</a>
+                                                                <a href="{{ url($solution->slug) }}" class="sub-cat-link">
+                                                                    <span>{{ $solution->title }}</span>
+                                                                </a>
                                                             </li>
                                                         @endforeach
+                                                        @if($main->solutions->count() > 12)
+                                                            <li>
+                                                                <a href="{{ url($main->slug) }}" class="mega-menu-more">View all ({{ $main->solutions->count() }}) &rarr;</a>
+                                                            </li>
+                                                        @endif
                                                     </ul>
                                                     @endif
                                                 </div>
@@ -160,13 +201,17 @@
                                     $resourceModule = App\Models\Category::where('module', 'Resource')->where('type', 'Main')->whereNull('deleted_at')->where('status', 'Active')->with(['blogs' => function($q) { $q->whereNull('deleted_at')->where('status', 'Active')->where('type', 'Blog'); }])->orderBy('sorting', 'asc')->get();
                                 @endphp
                                 <li class="menu-item has-mega-menu">
-                                    <a href="{{ route('resources') }}">Resources <i class="far fa-angle-down ms-1" style="font-size:12px;"></i></a>
+                                    <a href="{{ route('resources') }}">
+                                        <span class="nav-link-text">Resources<span class="iconic-hover-line"></span></span>
+                                        <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
+                                    </a>
                                     @if($resourceModule->count() > 0)
                                     <div class="mega-menu">
                                         <div class="row w-100 m-0">
                                             @foreach ($resourceModule as $main)
-                                                <div class="col-lg-3 col-md-4 mega-menu-item">
+                                                <div class="col-lg-3 col-md-6 mega-menu-item">
                                                     <div class="mega-menu-title-wrap">
+                                                        <span class="mega-menu-pill"></span>
                                                         <a href="{{ url($main->slug) }}" class="mega-menu-title">{{ $main->name }}</a>
                                                         @if($main->blogs->count() > 0)
                                                             <div class="mega-menu-toggle"><i class="fas fa-chevron-down"></i></div>
@@ -174,11 +219,18 @@
                                                     </div>
                                                     @if($main->blogs->count() > 0)
                                                     <ul class="mega-menu-list">
-                                                        @foreach ($main->blogs as $blog)
+                                                        @foreach ($main->blogs->take(12) as $blog)
                                                             <li>
-                                                                <a href="{{ url($blog->slug) }}" class="sub-cat-link">{{ $blog->title }}</a>
+                                                                <a href="{{ url($blog->slug) }}" class="sub-cat-link">
+                                                                    <span>{{ $blog->title }}</span>
+                                                                </a>
                                                             </li>
                                                         @endforeach
+                                                        @if($main->blogs->count() > 12)
+                                                            <li>
+                                                                <a href="{{ url($main->slug) }}" class="mega-menu-more">View all ({{ $main->blogs->count() }}) &rarr;</a>
+                                                            </li>
+                                                        @endif
                                                     </ul>
                                                     @endif
                                                 </div>
@@ -188,8 +240,16 @@
                                     @endif
                                 </li>
 
-                                <li class="menu-item"><a href="{{ route('gallery') }}">Gallery</a></li>
-                                <li class="menu-item"><a href="{{ route('ourBusiness') }}">Our Business</a></li>
+                                <li class="menu-item">
+                                    <a href="{{ route('gallery') }}">
+                                        <span class="nav-link-text">Gallery<span class="iconic-hover-line"></span></span>
+                                    </a>
+                                </li>
+                                <li class="menu-item">
+                                    <a href="{{ route('ourBusiness') }}">
+                                        <span class="nav-link-text">Our Business<span class="iconic-hover-line"></span></span>
+                                    </a>
+                                </li>
                             </ul>
                         </nav> <!--=== Theme Nav Button ===-->
 
@@ -207,13 +267,13 @@
                     <!--=== Header Nav Right ===-->
                     <div class="nav-right-item">
                         <div class="nav-action">
-
-                            @if(!empty($siteInfo->portfolio_url))
-                                <a href="{{ asset($siteInfo->portfolio_url) }}" target="_blank" class="theme-btn style-one d-none d-md-inline-block ms-3" style="padding: 10px 25px; line-height: 24px; font-size: 14px;">Portfolio</a>
-                            @else
-                                <a href="{{ route('aboutUs') }}" class="theme-btn style-one d-none d-md-inline-block ms-3" style="padding: 10px 25px; line-height: 24px; font-size: 14px;">Portfolio</a>
-                            @endif
-
+                            @php
+                                $portUrl = !empty($siteInfo->portfolio_url) ? asset($siteInfo->portfolio_url) : route('aboutUs');
+                            @endphp
+                            <a href="{{ $portUrl }}" target="_blank" class="iconic-portfolio-btn d-none d-md-inline-flex">
+                                <span>Portfolio</span>
+                                <i class="far fa-file-pdf ms-1"></i>
+                            </a>
                         </div>
                         <div class="navbar-toggler">
                             <span></span>
