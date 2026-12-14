@@ -48,22 +48,15 @@ class SiteInfo extends Model
 
     function getLogoAttribute($value)
     {
-        return (!is_null($value)) ? env("APP_URL") . '/public/storage/' . $value : "";
+        return storageFileUrl($value, 'frontend/images/favicon.png');
     }
     function getFaviconAttribute($value)
     {
-        return (!is_null($value)) ? env("APP_URL") . '/public/storage/' . $value : "";
+        return storageFileUrl($value, 'frontend/images/favicon.png');
     }
 
     function getPortfolioUrlAttribute($value)
     {
-        if (empty($value)) return "";
-        if (filter_var($value, FILTER_VALIDATE_URL)) {
-            return $value;
-        }
-        if (request()->getHost() == '127.0.0.1' || request()->getHost() == 'localhost') {
-            return asset('storage/' . $value);
-        }
-        return env("APP_URL") . '/public/storage/' . $value;
+        return storageFileUrl($value);
     }
 }

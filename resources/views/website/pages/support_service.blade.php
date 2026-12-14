@@ -46,7 +46,6 @@
                     <li>
                         <a href="{{ route('support') }}">Service &amp; Support</a>
                         <ul>
-                            <li><a href="{{ route('customer.loginPage') }}">Login</a></li>
                             <li><a href="{{ route('support.faq') }}">FAQ</a></li>
 
                             @php

@@ -102,13 +102,13 @@ class UnitController extends Controller
 
     public function create()
     {
-        return view('admins.Unit.create');
+        return view('admins.unit.create');
     }
 
     public function edit():View
     {
         $dataInfo=$this->repository->find(request()->id);
-        return view('admins.Unit.edit',compact('dataInfo'));
+        return view('admins.unit.edit',compact('dataInfo'));
     }
 
     public function update(UnitRequest $request) : JsonResponse

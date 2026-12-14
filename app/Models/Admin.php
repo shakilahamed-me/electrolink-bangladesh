@@ -52,7 +52,7 @@ class Admin extends Authenticatable
     }
     function getPhotoAttribute($value)
     {
-        return (!is_null($value)) ? env("APP_URL") . '/public/storage/' . $value : "";
+        return storageFileUrl($value);
     }
 
     public function setPasswordAttribute($value)

@@ -38,10 +38,6 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(base_path('routes/admin.php'));
 
             Route::middleware(['web', 'RemovePublicPath'])
-                ->prefix('customer')
-                ->group(base_path('routes/customer.php'));
-
-            Route::middleware(['web', 'RemovePublicPath'])
                 ->group(base_path('routes/web.php'));
         });
     }

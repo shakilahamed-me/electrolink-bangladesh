@@ -19,6 +19,6 @@ class Partner extends Model
 
     public function getLogoAttribute($value)
     {
-        return (!is_null($value)) ? config('app.url') . '/public/storage/' . $value : "";
+        return storageFileUrl($value);
     }
 }

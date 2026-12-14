@@ -202,31 +202,39 @@ function isActiveUrl($routeName)
     return request()->route()->getName() === $routeName;
 }
 
-function userPhoto()
-{
-    return env('APP_URL') . '/public/frontend/images/profile.jpg';
-}
 function imageNotFound()
 {
     return asset('/images/no-image.png');
 }
-function discountAvailable($stockInfo)
+
+/**
+ * Resolve a stored public-disk path into an accessible URL for local and subdirectory hosting.
+ */
+function storageFileUrl(?string $value, ?string $fallback = null): string
 {
-    if ($stockInfo->hasDiscount) {
-        $currentTimestamp = strtotime(now()); // Assuming you are using strtotime
-
-        $discountStartTimestamp = strtotime($stockInfo->discount_start_at);
-        $discountEndTimestamp = strtotime($stockInfo->discount_end_at);
-
-        return ($currentTimestamp >= $discountStartTimestamp && $currentTimestamp <= $discountEndTimestamp);
+    if (is_null($value) || $value === '') {
+        return '';
     }
 
-    return false;
-}
+    if (filter_var($value, FILTER_VALIDATE_URL)) {
+        return $value;
+    }
 
-function productCurrentPrice($stockInfo)
-{
-   return (($stockInfo->sell_rate ) - ((discountAvailable($stockInfo)) ? ( $stockInfo->discount) : 0));
+    $host = request() ? request()->getHost() : '';
+    if (in_array($host, ['127.0.0.1', 'localhost'], true) || app()->runningInConsole()) {
+        if (file_exists(public_path('storage/' . $value))) {
+            return asset('storage/' . $value);
+        }
+        if (file_exists(public_path($value))) {
+            return asset($value);
+        }
+        if ($fallback && file_exists(public_path($fallback))) {
+            return asset($fallback);
+        }
+        return asset('storage/' . $value);
+    }
+
+    return rtrim((string) config('app.url'), '/') . '/public/storage/' . ltrim($value, '/');
 }
 
 /**

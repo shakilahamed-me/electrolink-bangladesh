@@ -36,7 +36,7 @@ class Banner extends Model
 
     public function getBannerAttribute($value)
     {
-        return (!is_null($value)) ? config('app.url') . '/public/storage/' . $value : "";
+        return storageFileUrl($value);
     }
 
 }

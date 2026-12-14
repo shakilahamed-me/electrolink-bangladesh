@@ -71,34 +71,6 @@ trait SystemTrait
 
         SystemLog::create($data);
     }
-    public function storeSellerWorkLog($dataId, $referenceTable, $note)
-    {
-
-        $data = [
-            'data_id' => $dataId,
-            'user_id' => auth('seller')->user()->id,
-            'user_type' => 'Seller',
-            'reference_table' => $referenceTable,
-            'note' => $note,
-            'created_at' => currentTimeStamp(),
-        ];
-
-        SystemLog::create($data);
-    }
-    public function storeCustomerWorkLog($dataId, $referenceTable, $note)
-    {
-
-        $data = [
-            'data_id' => $dataId,
-            'user_id' => auth('customer')->user()->id,
-            'user_type' => 'Customer',
-            'reference_table' => $referenceTable,
-            'note' => $note,
-            'created_at' => currentTimeStamp(),
-        ];
-
-        SystemLog::create($data);
-    }
     public function storeSystemError($namespace, $controller, $function, $log)
     {
 

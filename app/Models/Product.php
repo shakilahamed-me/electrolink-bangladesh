@@ -4,8 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
-use Symfony\Component\Console\Descriptor\Descriptor;
 
 class Product extends Model
 {
@@ -84,12 +82,6 @@ class Product extends Model
         return $this->belongsTo(Brand::class, 'brand_id', 'id');
     }
 
-
-    public function purchaseDetails()
-    {
-        return $this->hasOne(PurchaseDetails::class, 'stock_id', 'id')->latestOfMany();
-    }
-
     public function unit()
     {
         return $this->belongsTo(Unit::class, 'unit_id');
@@ -97,17 +89,17 @@ class Product extends Model
 
     public function getThumbnailAttribute($value)
     {
-        return (!is_null($value)) ? config('app.url') . '/public/storage/' . $value : "";
+        return storageFileUrl($value);
     }
 
     public function getCatalogAttribute($value)
     {
-        return (!is_null($value)) ? config('app.url') . '/public/storage/' . $value : "";
+        return storageFileUrl($value);
     }
 
     public function getManualAttribute($value)
     {
-        return (!is_null($value)) ? config('app.url') . '/public/storage/' . $value : "";
+        return storageFileUrl($value);
     }
 
     public function setHasColorVarietyAttribute($value)
@@ -176,14 +168,6 @@ class Product extends Model
     public function productAttributes()
     {
         return $this->hasMany(ProductAttribute::class, 'product_id');
-    }
-
-    public function rating()
-    {
-        return $this->hasMany(ProductRating::class, 'product_id', 'id')
-            ->where('status', 'Active')
-            ->whereNull('deleted_at')
-            ->latest();
     }
 
     public function getCategoryNameAttribute()

@@ -67,7 +67,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'AuthCheck' => Middleware\AuthCheck::class,
         'AdminAuth' => Middleware\AdminAuth::class,
-        'CustomerAuth' => Middleware\CustomerAuth::class,
         'RemovePublicPath' => Middleware\RemovePublicPath::class,
     ];
 }

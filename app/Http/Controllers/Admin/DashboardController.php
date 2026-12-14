@@ -106,7 +106,7 @@ class DashboardController extends Controller
 
         // Upload function (reuse your existing imageUpload method)
         $url = $this->imageUpload($file, $folder);
-        $url = env('APP_URL').'/public/storage/'.$url;
+        $url = storageFileUrl($url);
 
         $CKEditorFuncNum = $request->input('CKEditorFuncNum');
         $msg = ucfirst($extension) . ' file successfully uploaded';

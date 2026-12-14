@@ -75,6 +75,6 @@ class Blog extends Model
 
     public function getImageAttribute($value)
     {
-        return (!is_null($value)) ? config('app.url') . '/public/storage/' . $value : "";
+        return storageFileUrl($value);
     }
 }

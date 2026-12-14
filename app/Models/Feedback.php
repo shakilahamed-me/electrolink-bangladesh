@@ -38,6 +38,6 @@ class Feedback extends Model
 
     public function getImageAttribute($value)
     {
-        return (!is_null($value)) ? env("APP_URL") . '/public/storage/' . $value : "";
+        return storageFileUrl($value);
     }
 }

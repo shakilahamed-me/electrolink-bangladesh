@@ -174,21 +174,11 @@ Route::group(['prefix' => 'ajax', 'as' => 'ajax.'], function () {
 
     Route::get('category/section', [WebsiteController::class, 'getCategorySection'])->name('category.section');
 
-    Route::get('brand/section', [WebsiteController::class, 'getBrandSection'])->name('brand.section');
-
     Route::get('slider/section', [WebsiteController::class, 'getSliderSection'])->name('slider.section');
-
-    Route::get('tending-product/section', [WebsiteController::class, 'getTendingProduct'])->name('tendingProduct.section');
 
     Route::get('random-product/section', [WebsiteController::class, 'getRandomProduct'])->name('randomProduct.section');
 
-    Route::get('child/categories', [WebsiteController::class, 'getChildCategories'])->name('child.categories');
-
     Route::get('/load/child/category', [WebsiteController::class, 'loadChildCategory'])->name('loadSubCategory');
-
-    Route::get('/add/to/white/list', [WebsiteController::class, 'addToWhiteList'])->name('addToWhiteList');
-
-    Route::get('/load/white/list', [WebsiteController::class, 'loadFavoriteList'])->name('loadFavoriteList');
 
     Route::get('/store/visitor/log', [WebsiteController::class, 'storeVisitLog'])->name('storeVisitLog');
 

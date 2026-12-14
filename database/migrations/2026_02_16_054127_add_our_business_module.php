@@ -13,11 +13,15 @@ return new class extends Migration
      */
     public function up()
     {
+        $parentId = \App\Models\Module::where('id', 22)
+            ->orWhere('name', 'WebSite')
+            ->value('id');
+
         \App\Models\Module::create([
             'name' => 'Our Business',
             'icon' => 'briefcase',
             'route' => 'admin.ourBusiness.index',
-            'parent_id' => 22,
+            'parent_id' => $parentId,
             'permission_name' => 'our-business',
             'sorting' => 2,
             'status' => 'Active',

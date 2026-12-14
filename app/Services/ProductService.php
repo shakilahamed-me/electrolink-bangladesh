@@ -5,7 +5,6 @@ namespace App\Services;
 use Carbon\Carbon;
 use App\Models\ProductImage;
 use App\Models\Product;
-// use App\Models\PurchaseDetails;
 
 class ProductService
 {
@@ -18,7 +17,7 @@ class ProductService
 
     public function mostViewProducts()
     {
-        $products = $this->model->with(['rating'])
+        $products = $this->model
              ->where('status', 'Active')
             ->orderBy('total_view', 'desc')
             ->get()
@@ -29,7 +28,7 @@ class ProductService
 
     public function randomProducts()
     {
-        $products = $this->model->with(['rating'])
+        $products = $this->model
             ->where('status', 'Active')
             ->inRandomOrder()
             ->get()
@@ -39,7 +38,7 @@ class ProductService
     }
     public function latestProduct()
     {
-        $products = $this->model->with(['rating'])
+        $products = $this->model
             ->where('status', 'Active')
             ->where('is_special', '!=', 1)
             ->orderBy('id','desc')
@@ -70,7 +69,6 @@ class ProductService
     {
         return $this->model
         ->with([
-            'rating',
             'descriptions',
             'features',
             'specifications',
@@ -97,7 +95,7 @@ class ProductService
 
     public function relatedProductsByProdyct($productInfo)
     {
-        return $this->model->with(['rating'])
+        return $this->model
             ->where('status', 'Active')
             ->where('sub_category_id', $productInfo->sub_category_id)
             ->get()
@@ -106,7 +104,7 @@ class ProductService
 
     public function productsByBrand($brandInfo)
     {
-        return $this->model->with(['rating'])
+        return $this->model
             ->where('status', 'Active')
             ->where('brand_id', $brandInfo->id ?? null)
             ->paginate(9);
@@ -114,7 +112,7 @@ class ProductService
 
     public function productsByCategory($categoryInfo)
     {
-        $query = $this->model->with(['rating'])->where('status', 'Active');
+        $query = $this->model->where('status', 'Active');
 
         if ($categoryInfo->type == 'Main')
             $query->where('category_id', $categoryInfo->id);
@@ -132,7 +130,7 @@ class ProductService
 
     public function searchProduct($searchText)
     {
-        $query = $this->model->with(['rating'])->where('status', 'Active');
+        $query = $this->model->where('status', 'Active');
 
         $query->where(function ($subQuery) use ($searchText) {
             $subQuery->where('name', 'like', '%' . $searchText . '%')
@@ -147,7 +145,7 @@ class ProductService
     }
     public function popularProducts()
     {
-        $query = $this->model->with(['rating'])
+        $query = $this->model
             ->where('status', 'Active')
             ->orderBy('total_view', 'desc');
 
@@ -158,7 +156,7 @@ class ProductService
 
     public function recentSoldItems()
     {
-        $query = $this->model->with(['rating'])
+        $query = $this->model
             ->where('status', 'Active')
             ->inRandomorder();
 
@@ -169,7 +167,7 @@ class ProductService
 
     public function newProducts()
     {
-        $query = $this->model->with(['rating', 'productAttributes'])
+        $query = $this->model->with(['productAttributes'])
             ->where('status', 'Active')
             ->where('is_special', 1)
             ->inRandomOrder();
@@ -180,7 +178,7 @@ class ProductService
     }
     public function offersProducts()
     {
-        $query = $this->model->with(['rating'])
+        $query = $this->model
             ->where('status', 'Active')
             ->where('has_discount', 1)
             ->inRandomOrder();

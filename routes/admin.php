@@ -2,12 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\BlogController;
-use App\Http\Controllers\Admin\ItemController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UnitController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\BrandController;
-use App\Http\Controllers\Admin\ColorController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\ModuleController;
@@ -15,7 +13,6 @@ use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\AboutUsController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\ServicesController;
 use App\Http\Controllers\Admin\HomeFaqController;
 use App\Http\Controllers\Admin\SiteInfoController;
@@ -25,7 +22,6 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\FeatureController;
 use App\Http\Controllers\Admin\FeedbackController;
-use App\Http\Controllers\Admin\KnowledgeController;
 use App\Http\Controllers\Admin\NewsEventController;
 use App\Http\Controllers\Admin\SystemLogController;
 use App\Http\Controllers\Admin\FooterMenuController;
@@ -33,9 +29,7 @@ use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\IndustriesController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\VisitorLogController;
-use App\Http\Controllers\Admin\ProductStockController;
 use App\Http\Controllers\Admin\SystemErrorLogController;
-use App\Http\Controllers\Admin\KnowledgeCenterController;
 use App\Http\Controllers\Admin\SolutionsController;
 use App\Http\Controllers\Admin\OurBusinessController;
 use App\Http\Controllers\Admin\PartnerController;
@@ -450,25 +444,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::delete('/{id}', [FeedbackController::class, 'destroy'])->name('delete');
     });
 
-    // for Customer
-    Route::group(['prefix' => 'customer', 'as' => 'customer.'], function () {
-
-        Route::get('/', [CustomerController::class, 'index'])->name('index');
-
-        Route::get('/status/change', [CustomerController::class, 'changeStatus'])->name('status.change');
-
-        Route::get('/{id}/edit', [CustomerController::class, 'edit'])->name('edit');
-
-        Route::post('/update', [CustomerController::class, 'update'])->name('update');
-
-        Route::post('/', [CustomerController::class, 'store'])->name('store');
-
-        Route::get('/create', [CustomerController::class, 'create'])->name('create');
-
-        Route::delete('/{id}', [CustomerController::class, 'destroy'])->name('delete');
-    });
-
-
     // for Products
     Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
 
@@ -484,10 +459,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
 
         Route::get('/create', [ProductController::class, 'create'])->name('create');
         Route::delete('/{id}', [ProductController::class, 'destroy'])->name('delete');
-
-        Route::get('/review', [ProductController::class, 'reviewList'])->name('reviewList');
-        Route::get('/review/status/change', [ProductController::class, 'reviewStatusChange'])->name('status.change.review');
-        Route::delete('/review/{id}', [ProductController::class, 'destroyReview'])->name('destroyReview');
     });
     Route::post('/admin/file-upload', [ProductController::class, 'upload'])->name('fileUpload');
     Route::delete('/product-image/delete/{id}', [ProductController::class, 'deleteImage']);

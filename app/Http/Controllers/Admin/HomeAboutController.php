@@ -70,7 +70,7 @@ class HomeAboutController extends Controller
             DB::rollBack();
             $this->storeSystemError('Admin', 'HomeAboutController', 'store', substr($err, 0, 1000));
             $message = "Server Errors Occur. Please Try Again.";
-            return response()->json($this->errorResponse($message, url()->back(), null), 200);
+            return response()->json($this->errorResponse($message, url()->previous(), null), 200);
         }
     }
 

@@ -45,6 +45,6 @@ class Slider extends Model
 
     public function getSliderAttribute($value)
     {
-        return (!is_null($value)) ? config('app.url') . '/public/storage/' . $value : "";
+        return storageFileUrl($value);
     }
 }

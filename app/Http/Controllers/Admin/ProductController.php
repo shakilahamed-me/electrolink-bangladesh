@@ -21,7 +21,6 @@ use App\Repositories\ProductRepository;
 use App\Repositories\CategoryRepository;
 use App\Http\Requests\ProductUpdateRequest;
 use App\Models\ProductImage;
-use App\Repositories\ProductRatingRepository;
 use App\Repositories\ProductVariationRepository;
 use App\Repositories\ProductAttributesRepository;
 use Illuminate\Routing\Controller as BaseController;
@@ -32,7 +31,7 @@ class ProductController extends BaseController
 
     protected $repository, $productService,
         $brandRepository, $unitRepository,
-        $categoryRepository, $productAttributesRepository, $productVariationRepository, $productRatingRepository;
+        $categoryRepository, $productAttributesRepository, $productVariationRepository;
 
     public function __construct(
         ProductRepository $repository,
@@ -41,7 +40,6 @@ class ProductController extends BaseController
         UnitRepository $unitRepository,
         ProductAttributesRepository $productAttributesRepository,
         ProductVariationRepository $productVariationRepository,
-        ProductRatingRepository $productRatingRepository,
         ProductService $productService
     ) {
         $this->repository = $repository;
@@ -50,7 +48,6 @@ class ProductController extends BaseController
         $this->unitRepository = $unitRepository;
         $this->productAttributesRepository = $productAttributesRepository;
         $this->productVariationRepository = $productVariationRepository;
-        $this->productRatingRepository = $productRatingRepository;
         $this->productService = $productService;
     }
     function index(): View
@@ -510,71 +507,6 @@ class ProductController extends BaseController
             $message = "Server Errors Occur.Please Try Again.";
             $url = null;
             return response()->json($this->errorResponse($message, $url, null), 200);
-        }
-    }
-
-    // product review function
-    public function reviewList()
-    {
-        $query = $this->productRatingRepository->list();
-
-        if (request()->filled('review'))
-            $query->where('product_ratings.review', 'like', '%' . request()->review . '%');
-
-        if (request()->filled('status'))
-            $query->where('product_ratings.status', request()->status);
-
-        $datas = $query->paginate(20);
-
-        return view('admins.review.index', compact('datas'));
-    }
-
-    public function reviewStatusChange()
-    {
-        DB::beginTransaction();
-        try {
-            $review = $this->productRatingRepository->find(request()->id);
-
-            if (!$review) {
-                return redirect()->back()->with('error', 'Review not found.');
-            }
-
-            $review->status = request()->status;
-            $review->save();
-
-            $label = request()->status == 'Active' ? 'Approved' : 'Revoked';
-            $message = 'Review ' . $label . ' Successfully';
-            $this->storeAdminWorkLog($review->id, 'Products', $message);
-            DB::commit();
-            return redirect()->back()->with('success', $message);
-        } catch (Exception $err) {
-            DB::rollBack();
-            $this->storeSystemError('Admin', 'ProductController', 'reviewStatusChange', substr($err->getMessage(), 0, 1000));
-            DB::commit();
-            return redirect()->back()->with('error', 'Server error. Please try again.');
-        }
-    }
-
-    public function destroyReview($id)
-    {
-        DB::beginTransaction();
-        try {
-            if ($this->productRatingRepository->delete($id)) {
-                $message = 'Product Review Deleted & Deactivated Successfully';
-                $this->storeAdminWorkLog($id, 'Products', $message);
-                $url = url()->previous();
-                DB::commit();
-                return response()->json($this->successResponse($message, $url, null), 200);
-            } else {
-                DB::rollBack();
-                $message = "Failed To Delete Product Review.";
-                return response()->json($this->warningResponse($message, null, null), 200);
-            }
-        } catch (Exception $err) {
-            DB::rollBack();
-            $this->storeSystemError('Admin', 'ProductController', 'destroyReview', substr($err->getMessage(), 0, 1000));
-            $message = "Server Errors Occur. Please Try Again.";
-            return response()->json($this->errorResponse($message, null, null), 200);
         }
     }
 }

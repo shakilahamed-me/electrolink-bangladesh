@@ -65,7 +65,7 @@ class OurBusinessController extends BaseController
             $this->storeSystemError('Admin','OurBusinessController','store',substr($err,0,1000));
             DB::commit();
             $message = "Server Errors Occur.Please Try Again.";
-            $url = url()->back();
+            $url = url()->previous();
 
             return response()->json($this->errorResponse($message, $url, null), 200);
         }
