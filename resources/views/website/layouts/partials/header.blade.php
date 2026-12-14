@@ -25,7 +25,7 @@
 @endphp
 
 
-<header class="header-area header-one transparent-header iconic-header-nav">
+<header class="header-area header-one iconic-header-nav">
     <div class="container-fluid iconic-container">
         <!--====  Header Navigation  ===-->
         <div class="header-navigation">

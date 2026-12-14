@@ -1,7 +1,8 @@
+@include('partials.global_font')
 <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-        font-family: 'Inter', Arial, sans-serif; background: linear-gradient(135deg, #bada55, #7cb342); }
+        font-family: var(--site-font); background: linear-gradient(135deg, #bada55, #7cb342); }
     .auth-card { width: 100%; max-width: 420px; background: #fff; border-radius: 10px; padding: 32px;
         box-shadow: 0 10px 30px rgba(0,0,0,.15); }
     h2 { margin: 0 0 8px; color: #2d2d2d; text-align: center; }

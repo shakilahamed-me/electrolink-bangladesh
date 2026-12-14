@@ -1,25 +1,9 @@
 @extends('admins.layouts.master')
 
-@section('title', 'Manage Our Business Content')
+@section('title', 'Our Business Page')
 
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header row">
-            <div class="content-header-left col-md-9 col-12 mb-2">
-                <div class="row breadcrumbs-top">
-                    <div class="col-12">
-                        <h2 class="content-header-title float-start mb-0">Our Business Management</h2>
-                        <div class="breadcrumb-wrapper">
-                            <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                                <li class="breadcrumb-item active">Our Business</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="content-body">
             <div class="row">
                 <div class="col-12">
@@ -51,13 +35,6 @@
                                 @csrf
                                 <input type="hidden" value="{{ $dataInfo->id ?? '' }}" name="id" />
                                 <input type="hidden" value="{{ request('type', 'Our Business') }}" name="type" />
-                                
-                                <div class="col-12 mb-3">
-                                    <div class="alert alert-info">
-                                        <i data-feather="info"></i>
-                                        <strong>Currently Editing:</strong> {{ request('type', 'Our Business') }} context
-                                    </div>
-                                </div>
 
                                 <div class="row">
                                     <div class="col-md-6 col-sm-12 form-group mb-2">
@@ -151,9 +128,6 @@
                     success: function(res) {
                         if (res.status === 'success') {
                             toastr.success(res.message);
-                            if (res.url) {
-                                setTimeout(() => window.location.href = res.url, 1000);
-                            }
                         } else {
                             toastr.warning(res.message);
                         }

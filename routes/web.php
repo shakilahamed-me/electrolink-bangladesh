@@ -21,71 +21,26 @@ use App\Http\Controllers\Website\ServiceRequestController;
 
 // for system clear
 
-Route::get('/system-clear', function () {
-    Artisan::call('cache:clear');
-    Artisan::call('route:clear');
-    Artisan::call('config:clear');
-    Artisan::call('view:clear');
-    Artisan::call('clear-compiled');
-    Artisan::call('optimize:clear');
-    Artisan::call('storage:link');
-    // Artisan::call('optimize');
-    session()->flush('message', 'System Updated Successfully.');
-    return redirect()->route('home')->header('X-LiteSpeed-Purge', '*');
-});
+Route::middleware('AdminAuth')->group(function () {
+    Route::get('/system-clear', function () {
+        Artisan::call('cache:clear');
+        Artisan::call('route:clear');
+        Artisan::call('config:clear');
+        Artisan::call('view:clear');
+        Artisan::call('clear-compiled');
+        Artisan::call('optimize:clear');
+        Artisan::call('storage:link');
+        session()->flush('message', 'System Updated Successfully.');
+        return redirect()->route('home')->header('X-LiteSpeed-Purge', '*');
+    });
 
-Route::get('/optimize', function () {
-    Artisan::call('optimize:clear');
-    Artisan::call('config:cache');
-    Artisan::call('route:cache');
-    Artisan::call('view:cache');
-    return "Application Optimized Successfully";
-});
-
-Route::get('/migrate', function () {
-    try {
-        Artisan::call('migrate', ['--force' => true]);
-        $output = Artisan::output();
-        return '<pre>Migration Successful!<br><br>' . $output . '</pre>';
-    } catch (\Exception $e) {
-        return '<pre>Migration Failed!<br><br>' . $e->getMessage() . '</pre>';
-    }
-});
-
-Route::get('/debug-info', function () {
-    $output = '<pre style="font-family:monospace; font-size:13px; background:#1a1a1a; color:#0f0; padding:20px;">';
-    $output .= '<b style="color:#ff0;">== Server Debug Info ==</b>' . PHP_EOL . PHP_EOL;
-
-    // PHP & Laravel version
-    $output .= '<b>PHP:</b> ' . PHP_VERSION . PHP_EOL;
-    $output .= '<b>Laravel:</b> ' . app()->version() . PHP_EOL;
-    $output .= '<b>APP_ENV:</b> ' . env('APP_ENV') . PHP_EOL;
-    $output .= '<b>APP_DEBUG:</b> ' . (env('APP_DEBUG') ? 'true' : 'false') . PHP_EOL . PHP_EOL;
-
-    // DB Connection
-    $output .= '<b>DB Connection Test:</b> ';
-    try {
-        \DB::connection()->getPdo();
-        $output .= '<span style="color:#0f0;">✓ Connected (' . env('DB_DATABASE') . ')</span>' . PHP_EOL;
-    } catch (\Exception $e) {
-        $output .= '<span style="color:red;">✗ FAILED: ' . $e->getMessage() . '</span>' . PHP_EOL;
-    }
-
-    // Storage link
-    $output .= '<b>Storage Link:</b> ' . (is_link(public_path('storage')) ? '<span style="color:#0f0;">✓ Exists</span>' : '<span style="color:red;">✗ Missing — run /system-clear</span>') . PHP_EOL;
-
-    // Last 30 lines of log
-    $logFile = storage_path('logs/laravel.log');
-    $output .= PHP_EOL . '<b style="color:#ff0;">== Last Error Log ==</b>' . PHP_EOL;
-    if (file_exists($logFile)) {
-        $lines = array_slice(file($logFile), -40);
-        $output .= htmlspecialchars(implode('', $lines));
-    } else {
-        $output .= 'No log file found.' . PHP_EOL;
-    }
-
-    $output .= '</pre>';
-    return $output;
+    Route::get('/optimize', function () {
+        Artisan::call('optimize:clear');
+        Artisan::call('config:cache');
+        Artisan::call('route:cache');
+        Artisan::call('view:cache');
+        return "Application Optimized Successfully";
+    });
 });
 
 Route::get('/search', [WebsiteController::class, 'globalSearch'])->name('global.search');
@@ -154,17 +109,13 @@ Route::get('/resources/{slug}', function ($slug) {
 
 Route::get('/our-business', [WebsiteController::class, 'ourBusiness'])->name('ourBusiness');
 
-Route::get('{slug}', [WebsiteController::class, 'handleDynamicSlug'])->name('dynamicUrl');
-
-// Route::get('search/{search}', [WebsiteController::class, 'searchProduct'])->name('productSearch');
-
-
-
-Route::post('/filter-products-by-category', [WebsiteController::class, 'productFilterByCategory'])->name('products.filter.by.category');
-
 // for support and service request
 Route::get('/request-service', [ServiceRequestController::class, 'requestForServices'])->name('requestForServices');
 Route::post('/request-service', [ServiceRequestController::class, 'store'])->name('requestForServices.store');
+
+Route::get('{slug}', [WebsiteController::class, 'handleDynamicSlug'])->name('dynamicUrl');
+
+Route::post('/filter-products-by-category', [WebsiteController::class, 'productFilterByCategory'])->name('products.filter.by.category');
 
 // for background calls start
 

@@ -7,8 +7,8 @@
 @section('content')
 
     <main><!--====== Start Page Banner ======-->
-        <section class="page-banner bg_cover"
-            style="background-image: url({{ $banner && $banner->banner ? asset($banner->banner) : asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+        @if($banner && $banner->banner)
+        <section class="page-banner bg_cover" style="background-image: url('{{ asset($banner->banner) }}');">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
@@ -25,13 +25,16 @@
                 </div>
             </div>
         </section>
+        @endif
         <!--====== End Page Banner ======-->
+        @if($siteInfo && ($siteInfo->phone || $siteInfo->email || $siteInfo->address))
         <!--====== Start Contact Info Section ======-->
         <section class="agricko-contact-info-sec pt-130">
             <div class="container">
                 <!-- Contact Info Wrapper -->
                 <div class="contact-info-wrapper">
                     <div class="row g-lg-0">
+                        @if($siteInfo->phone || $siteInfo->phone_optional)
                         <div class="col-lg-4 col-md-6 col-sm-12 column-border">
                             <!-- Agricko Contact Info Box -->
                             <div class="agricko-contact-info-box mb-5 mb-lg-0" data-aos="fade-up" data-aos-duration="1000">
@@ -40,13 +43,17 @@
                                 </div>
                                 <div class="content">
                                     <h5>Call This Number</h5>
-                                    <p><a href="tel:{{ $siteInfo->phone ?? '+8801986333311' }}">{{ $siteInfo->phone ?? '+8801986333311' }}</a></p>
+                                    @if($siteInfo->phone)
+                                    <p><a href="tel:{{ $siteInfo->phone }}">{{ $siteInfo->phone }}</a></p>
+                                    @endif
                                     @if($siteInfo->phone_optional)
                                     <p><a href="tel:{{ $siteInfo->phone_optional }}">{{ $siteInfo->phone_optional }}</a></p>
                                     @endif
                                 </div>
                             </div>
                         </div>
+                        @endif
+                        @if($siteInfo->email || $siteInfo->email_optional)
                         <div class="col-lg-4 col-md-6 col-sm-12 column-border">
                             <!-- Agricko Contact Info Box -->
                             <div class="agricko-contact-info-box mb-5 mb-lg-0" data-aos="fade-up" data-aos-duration="1200">
@@ -55,13 +62,17 @@
                                 </div>
                                 <div class="content">
                                     <h5>Email Address</h5>
-                                    <p><a href="mailto:{{ $siteInfo->email ?? 'info@uniqueprime.com.bd' }}">{{ $siteInfo->email ?? 'info@uniqueprime.com.bd' }}</a></p>
+                                    @if($siteInfo->email)
+                                    <p><a href="mailto:{{ $siteInfo->email }}">{{ $siteInfo->email }}</a></p>
+                                    @endif
                                     @if($siteInfo->email_optional)
                                     <p><a href="mailto:{{ $siteInfo->email_optional }}">{{ $siteInfo->email_optional }}</a></p>
                                     @endif
                                 </div>
                             </div>
                         </div>
+                        @endif
+                        @if($siteInfo->address)
                         <div class="col-lg-4 col-md-6 col-sm-12 column-border">
                             <!-- Agricko Contact Info Box -->
                             <div class="agricko-contact-info-box" data-aos="fade-up" data-aos-duration="1400">
@@ -70,15 +81,17 @@
                                 </div>
                                 <div class="content">
                                     <h5>Our Location</h5>
-                                    <p>{{ $siteInfo->address ?? 'Baishteki, Mirpur 13, Dhaka-1216, Dhaka, Bangladesh' }}</p>
+                                    <p>{{ $siteInfo->address }}</p>
                                 </div>
                             </div>
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>
         </section>
         <!--====== End Contact Info Section ======-->
+        @endif
         <!--====== Start Contact Section ======-->
         <section class="agricko-contact-sec pt-90 pb-130">
             <div class="container">
@@ -133,11 +146,13 @@
                                     <textarea name="inquiry_message" class="form_control" placeholder="Write message" rows="6" cols="5"></textarea>
                                 </div>
                             </div>
-                            <div class="g-recaptcha mb-3" data-sitekey="{{ env('RECAPTCHA_SITE_KEY') }}"></div>
+                            @if(config('services.recaptcha.site_key'))
+                            <div class="g-recaptcha mb-3" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
                             @if ($errors->has('captcha'))
                                 <span class="text-danger">{{ $errors->first('captcha') }}</span>
                             @endif
                             <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+                            @endif
 
                             <div class="col-lg-6">
                                 <div class="form-group">

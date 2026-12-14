@@ -9,7 +9,7 @@
 @push('style')
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [{
     "@type": "ListItem",
@@ -30,7 +30,7 @@
     <main>
         <!--====== Start Page Banner ======-->
         <section class="page-banner bg_cover"
-            style="background-image: url({{ $categoryInfo->image ? asset($categoryInfo->image) : asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+            @if($categoryInfo->image) style="background-image: url({{ asset($categoryInfo->image) }});" @endif>
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">

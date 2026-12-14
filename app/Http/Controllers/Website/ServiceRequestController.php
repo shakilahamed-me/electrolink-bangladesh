@@ -92,23 +92,22 @@ class ServiceRequestController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'full_name' => 'required|string|max:255',
             'phone' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'company' => 'nullable|string|max:255',
             'address' => 'nullable|string|max:255',
             'problem_details' => 'required|string|max:1000',
-            'problem_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'problem_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 
-        $data = $request->all();
-        $data['status'] = 'Inactive'; // Default status
+        $data['status'] = 'Inactive';
         if ($request->hasFile('problem_image')) {
-            $data['problem_image'] = $request->file('problem_image')->store('service-requests');
+            $data['problem_image'] = $request->file('problem_image')->store('service-requests', 'public');
         }
 
-        $serviceRequest = app('App\Repositories\ServiceRequestRepository')->create($data);
+        $this->repository->create($data);
 
         return redirect()->back()->with('success', 'Service request submitted successfully.');
     }

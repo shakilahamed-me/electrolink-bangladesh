@@ -58,7 +58,7 @@
 @push('schema')
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Events",
   "description": "{{ $eventItems[0]->meta_description ?? 'Check out our latest events and updates.' }}",

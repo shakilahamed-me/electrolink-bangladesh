@@ -379,48 +379,26 @@ class ProductController extends BaseController
 
     public function upload(Request $request)
     {
+        $request->validate([
+            'upload' => 'required|file|mimes:jpeg,png,jpg,gif,webp,pdf,doc,docx,xls,xlsx|max:5120',
+        ]);
+
         if ($request->hasFile('upload')) {
             $file = $request->file('upload');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/files'), $filename);
-
-            $url = asset('uploads/files/' . $filename);
+            $extension = strtolower($file->getClientOriginalExtension());
+            $baseName = \Illuminate\Support\Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'file';
+            $filename = $baseName . '-' . uniqid() . '.' . $extension;
+            $storedPath = $file->storeAs('files', $filename, 'public');
 
             return response()->json([
                 'uploaded' => 1,
                 'fileName' => $filename,
-                'url' => $url
+                'url' => storageFileUrl($storedPath),
             ]);
         }
 
-        return response()->json(['uploaded' => 0, 'error' => ['message' => 'File upload failed']]);
+        return response()->json(['uploaded' => 0, 'error' => ['message' => 'File upload failed']], 400);
     }
-
-
-    // public function destroy($id): JsonResponse
-    // {
-    //     DB::beginTransaction();
-    //     try {
-    //         if ($this->repository->delete($id)) {
-    //             $message = 'Product Deleted Successfully';
-    //             $this->storeAdminWorkLog($id, 'Products', $message);
-    //             $url = url()->previous();
-    //             DB::commit();
-    //             return response()->json($this->successResponse($message, $url, null), 200);
-    //         } else {
-    //             DB::rollBack();
-    //             $message = "Failed To Delete Product.";
-    //             return response()->json($this->warningResponse($message, null, null), 200);
-    //         }
-    //     } catch (Exception $err) {
-    //         DB::rollBack();
-    //         $this->storeSystemError('Admin', 'ProductController', 'destroy', substr($err, 0, 1000));
-    //         DB::commit();
-    //         $message = "Server Errors Occur.Please Try Again.";
-    //         $url = null;
-    //         return response()->json($this->errorResponse($message, $url, null), 200);
-    //     }
-    // }
 
     public function destroy($id): JsonResponse
     {

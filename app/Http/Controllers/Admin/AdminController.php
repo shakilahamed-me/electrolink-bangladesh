@@ -282,9 +282,8 @@ class AdminController extends BaseController
         $data = $request->validated();
         $dataInfo = $this->repository->update($data, auth('admin')->user()->id);
         $message = auth('admin')->user()->first_name . ' Successfully update your profile info';
-        $this->storeAdminWorkLog($dataInfo->id, 'banners', $message);
+        $this->storeAdminWorkLog($dataInfo->id, 'admins', $message);
         $url = url()->previous();
-        DB::commit();
         return response()->json($this->successResponse($message, $url, null), 200);
     }
 
@@ -316,16 +315,31 @@ class AdminController extends BaseController
 
     public function updateAvater(Request $request)
     {
-        $data = $request->all();
+        $request->validate([
+            'photo' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+        ]);
 
-        $data['photo'] = $this->imageUpload($request->photo, 'profile/admin');
-        $dataInfo = $this->repository->update($data, auth('admin')->user()->id);
+        $admin = auth('admin')->user();
+        if (!empty($admin->photo)) {
+            $this->fileDelete($admin->photo);
+        }
 
-        $message = auth('admin')->user()->first_name . ' Successfully update your profile picture';
-        $this->storeAdminWorkLog($dataInfo->id, 'banners', $message);
-        $url = url()->previous();
-        DB::commit();
-        return back();
-        return response()->json($this->successResponse($message, $url, null), 200);
+        $data = [
+            'photo' => $this->imageUpload($request->file('photo'), 'profile/admin'),
+        ];
+        $dataInfo = $this->repository->update($data, $admin->id);
+
+        $message = $admin->first_name . ' Successfully update your profile picture';
+        $this->storeAdminWorkLog($dataInfo->id, 'admins', $message);
+
+        if ($request->ajax() || $request->expectsJson()) {
+            return response()->json([
+                'status' => true,
+                'message' => $message,
+                'photo' => $dataInfo->photo,
+            ], 200);
+        }
+
+        return back()->with('message', $message);
     }
 }

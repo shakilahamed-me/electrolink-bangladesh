@@ -1,6 +1,16 @@
 @extends('admins.layouts.master')
 @section('title', 'Banners List')
 
+@section('navbar_search')
+    <form action="" method="get" class="navbar-search-form">
+        <input class="form-control custom-input" name="title" placeholder="Search by title..." value="{{ request()->title }}">
+        <button type="submit" class="btn btn-primary btn-sm">
+            <i data-feather="search" style="width: 14px; height: 14px;"></i>
+            <span>Search</span>
+        </button>
+    </form>
+@endsection
+
 @section('content')
 
     <div class="content-body">
@@ -16,24 +26,6 @@
             <!-- Basic Tables start -->
             <div class="row" id="basic-table">
                 <div class="col-12">
-                    <div class="card-body">
-                        <form action="" method="get" class="row">
-                            <div class="col-md-2 col-sm-6 form-group">
-                                <strong>Title:</strong>
-                                <input class="form-control custom-input" name="title" placeholder="Title"
-                                    value="{{ request()->title }}">
-                            </div>
-                            <div class="col-md-2 col-sm-6 form-group">
-                                <strong></strong><br>
-                                 <button type="submit"
-                                    class="btn btn-primary btn-round btn-sm d-flex align-items-center justify-content-center"
-                                    style="min-width: 100px; min-height:38px; gap: 8px;">
-                                    <i data-feather="search" style="width: 14px; height: 14px;"></i>
-                                    <span>Search</span>
-                                </button>
-                            </div>
-                        </form>
-                    </div>
                     <x-base-table :tableHeaders="$tableHeaders" :dataFields="$dataFields" :datas="$datas"></x-base-table>
                     <x-pagination :datas="$datas"></x-pagination>
                 </div>

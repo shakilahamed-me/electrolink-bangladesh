@@ -72,7 +72,7 @@
 @push('schema')
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "NewsArticle",
   "headline": "{{ $news->title }}",
   "datePublished": "{{ \Carbon\Carbon::parse($news->date)->toIso8601String() }}",

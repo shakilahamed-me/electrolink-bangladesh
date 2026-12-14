@@ -359,9 +359,9 @@
         }
     </script>
     <script>
-        const imagesInput = document.getElementById("images");
-        const imagesPreview = document.getElementById("imagesPreview");
-        let imageFiles = [];
+        var imagesInput = document.getElementById("images");
+        var imagesPreview = document.getElementById("imagesPreview");
+        var imageFiles = [];
 
         imagesInput.addEventListener("change", () => {
             const newFiles = Array.from(imagesInput.files);

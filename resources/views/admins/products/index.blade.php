@@ -1,6 +1,32 @@
 @extends('admins.layouts.master')
 @section('title', 'Product List')
 
+@section('navbar_search')
+    <form action="" method="get" class="navbar-search-form" id="searchForm">
+        <input class="form-control custom-input" name="name" placeholder="Search product..." value="{{ request()->name }}">
+        <select class="form-control custom-input no-select2" name="category_id">
+            <option value="">All Categories</option>
+            @foreach ($categories as $categoryKey => $category)
+                <option value="{{ $category->id }}" {{ $category->id == request()->category_id ? 'selected' : '' }}>
+                    {{ $category->name }}
+                </option>
+            @endforeach
+        </select>
+        <select class="form-control custom-input no-select2" name="brand_id">
+            <option value="">All Brands</option>
+            @foreach ($brands as $brandKey => $brand)
+                <option value="{{ $brand->id }}" {{ $brand->id == request()->brand_id ? 'selected' : '' }}>
+                    {{ $brand->name }}
+                </option>
+            @endforeach
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">
+            <i data-feather="search" style="width: 14px; height: 14px;"></i>
+            <span>Search</span>
+        </button>
+    </form>
+@endsection
+
 @section('content')
 
     <div class="content-body">
@@ -17,50 +43,6 @@
             <!-- Basic Tables start -->
             <div class="row" id="basic-table">
                 <div class="col-12">
-                    <div class="card-body">
-                        <form action="" method="get" class="row" id="searchForm">
-                            <div class="col-md-2 col-sm-6 form-group">
-                                <strong>Product Title:</strong>
-                                <input class="form-control custom-input" name="name" placeholder="name"
-                                    value="{{ request()->name }}">
-                            </div>
-                            <div class="col-md-2 col-sm-6 form-group">
-                                <strong>Main Category:</strong>
-                                <select name="category_id">
-                                    <option value="">-- Select Category --</option>
-                                    @foreach ($categories as $categoryKey => $category)
-                                        <option value="{{ $category->id }}"
-                                            {{ $category->id == request()->category_id ? 'selected' : '' }}>
-                                            {{ $category->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-md-2 col-sm-6 form-group">
-                                <strong>Brand:</strong>
-                                <select name="brand_id">
-                                    <option value="">-- Select Brand --</option>
-                                    @foreach ($brands as $brandKey => $brand)
-                                        <option value="{{ $brand->id }}"
-                                            {{ $brand->id == request()->brand_id ? 'selected' : '' }}>
-                                            {{ $brand->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="col-md-2 col-sm-6 form-group">
-                                <strong></strong><br>
-                                <button type="submit"
-                                    class="btn btn-primary btn-round btn-sm d-flex align-items-center justify-content-center"
-                                    style="min-width: 100px; min-height:38px; gap: 8px;">
-                                    <i data-feather="search" style="width: 14px; height: 14px;"></i>
-                                    <span>Search</span>
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-
                     <div id="table-container">
                         <x-base-table :tableHeaders="$tableHeaders" :dataFields="$dataFields" :datas="$datas"></x-base-table>
                         <x-pagination :datas="$datas"></x-pagination>
@@ -72,10 +54,10 @@
     </div>
 @endsection
 
-@push('script')
+@push('js')
 <script>
-    let timeout = null;
-    const searchForm = document.getElementById('searchForm');
+    var timeout = null;
+    var searchForm = document.getElementById('searchForm');
     
     function performSearch() {
         const url = new URL(window.location.origin + window.location.pathname);

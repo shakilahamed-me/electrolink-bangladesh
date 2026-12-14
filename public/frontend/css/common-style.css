@@ -43,8 +43,8 @@ Version: 1.0
   --text-color: #454545;
   --border-color: #DDDDDD;
   --rating-color: #FF9F1A;
-  --accent-font: "Handlee", cursive;
-  --body-font: "Plus Jakarta Sans", sans-serif;
+  --accent-font: var(--site-font, "Poppins", sans-serif);
+  --body-font: var(--site-font, "Poppins", sans-serif);
 }
 
 html {

@@ -2,15 +2,15 @@
 @section('title', 'Projects | Unique Prime Engineering Solutions')
 @section('description', 'Explore ongoing and completed engineering projects of Unique Prime Engineering Solutions including testing, calibration, and power solutions.')
 @section('keyword', 'Engineering Projects, Testing Projects, Power Solutions Bangladesh, Calibration Projects')
-@section('image', asset('frontend/images/innerpage/bg/page-banner.jpg'))
+@section('image', $siteInfo->logo ?? '')
 @section('url', url()->current())
 @section('canonical', url()->current())
 
 
 @section('content')
     <main><!--====== Start Page Banner ======-->
-       <section class="page-banner bg_cover"
-            style="background-image: url({{ $banner && $banner->banner ? asset($banner->banner) : asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+        @if($banner && $banner->banner)
+        <section class="page-banner bg_cover" style="background-image: url('{{ asset($banner->banner) }}');">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
@@ -27,6 +27,7 @@
                 </div>
             </div>
         </section>
+        @endif
         <!--====== End Page Banner ======-->
         <!--====== Start Project Section ======-->
         <section class="agricko-project-sec pt-130 pb-190">
@@ -68,7 +69,7 @@
 @push('schema')
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Projects - Unique Prime Engineering Solutions",
   "description": "A collection of successful engineering, testing, and calibration projects by Unique Prime Engineering Solutions.",

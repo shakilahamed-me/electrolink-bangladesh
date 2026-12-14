@@ -67,11 +67,33 @@ class BannerRepository implements BannerInterface
         return $dataInfo;
     }
 
-      public function activeList()
+    public function activeList()
     {
         return $this->model
             ->where('status', 'Active')
-            ->orderBy('created_at', 'desc') 
+            ->orderBy('id', 'desc')
             ->get();
+    }
+
+    public static function normalizeTargetUrl(?string $value): string
+    {
+        $value = trim((string) $value);
+        if ($value === '') {
+            return '';
+        }
+
+        $path = parse_url($value, PHP_URL_PATH);
+        $normalized = trim((string) ($path !== false && $path !== null ? $path : $value), '/');
+
+        return strtolower($normalized);
+    }
+
+    public function findByTarget(string $slug): ?Banner
+    {
+        $normalizedSlug = self::normalizeTargetUrl($slug);
+
+        return $this->activeList()->first(function ($banner) use ($normalizedSlug) {
+            return self::normalizeTargetUrl($banner->target_url) === $normalizedSlug;
+        });
     }
 }

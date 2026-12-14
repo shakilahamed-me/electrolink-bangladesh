@@ -15,6 +15,8 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ServicesController;
 use App\Http\Controllers\Admin\HomeFaqController;
+use App\Http\Controllers\Admin\HomeIndustryController;
+use App\Http\Controllers\Admin\HomeStatController;
 use App\Http\Controllers\Admin\SiteInfoController;
 use App\Http\Controllers\Admin\ContactUsController;
 use App\Http\Controllers\Admin\ContentController;
@@ -34,7 +36,6 @@ use App\Http\Controllers\Admin\SolutionsController;
 use App\Http\Controllers\Admin\OurBusinessController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\WhyItMatterController;
-use App\Http\Controllers\Admin\HomeAboutController;
 
 /*
 |--------------------------------------------------------------------------
@@ -49,13 +50,9 @@ use App\Http\Controllers\Admin\HomeAboutController;
 
 // Auth::routes();
 
-Route::get('/max8483/layout', function () {
-    return view('admins.layouts.sample');
-});
-
 Route::get('/', [LoginController::class, 'loginPage'])->name('adminLogin')->middleware('AuthCheck');
 Route::get('login', [LoginController::class, 'loginPage'])->name('admin.login')->middleware('AuthCheck');
-Route::post('login', [LoginController::class, 'loginAction'])->name('admin.loginAction')->middleware('AuthCheck');
+Route::post('login', [LoginController::class, 'loginAction'])->name('admin.loginAction')->middleware(['AuthCheck', 'throttle:10,1']);
 Route::get('logout', [LoginController::class, 'logout'])->name('admin.logout');
 
 Route::get('forgot-password', [\App\Http\Controllers\Admin\PasswordResetController::class, 'forgotForm'])->name('admin.password.forgot');
@@ -415,6 +412,12 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::delete('/{id}', [ServicesController::class, 'destroy'])->name('delete');
     });
 
+    // route for home industries
+    Route::resource('home-industries', HomeIndustryController::class);
+
+    // route for home stats
+    Route::resource('home-stats', HomeStatController::class);
+
     // route for home faqs
     Route::group(['prefix' => 'homeFaq', 'as' => 'homeFaq.'], function () {
         Route::get('/', [HomeFaqController::class, 'index'])->name('index');
@@ -487,20 +490,9 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
 
 
     //for About us
-    Route::group(['prefix' => 'about-us', 'as' => 'aboutUs.'],function (){
+    Route::group(['prefix' => 'about-us', 'as' => 'aboutUs.'], function () {
         Route::get('/', [AboutUsController::class, 'index'])->name('index');
         Route::post('/', [AboutUsController::class, 'store'])->name('store');
-
-        Route::get('/status/change', [AboutUsController::class, 'changeStatus'])->name('status.change');
-
-        Route::get('/{id}/edit', [AboutUsController::class, 'edit'])->name('edit');
-
-        Route::post('/update', [AboutUsController::class, 'update'])->name('update');
-
-
-        Route::get('/create', [AboutUsController::class, 'create'])->name('create');
-
-        Route::delete('/{id}', [AboutUsController::class, 'destroy'])->name('delete');
     });
 
     //for Our business
@@ -537,9 +529,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
     });
 
 
-    Route::group(['prefix' => 'dashboard', 'as' => 'dashboard.'], function () {
-        Route::get('/analytics', [DashboardController::class, 'analytics'])->name('analytics');
-    });
     // Industry Category Routes
     Route::prefix('industry/category/main')->name('industry.category.main.')->group(function () {
         Route::get('/', [CategoryController::class, 'indexIndustryMain'])->name('index');
@@ -622,13 +611,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::post('/', [PartnerController::class, 'store'])->name('store');
         Route::get('/create', [PartnerController::class, 'create'])->name('create');
         Route::delete('/{id}', [PartnerController::class, 'destroy'])->name('delete');
-    });
-
-    // for Home About
-    Route::group(['prefix' => 'home-about', 'as' => 'homeAbout.'], function () {
-        Route::get('/', [HomeAboutController::class, 'index'])->name('index');
-        Route::post('/', [HomeAboutController::class, 'store'])->name('store');
-        Route::delete('/delete-image/{id}', [HomeAboutController::class, 'deleteImage'])->name('deleteImage');
     });
 
 });

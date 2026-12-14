@@ -992,9 +992,9 @@
 
     {{-- multipul image preview  --}}
     <script>
-        const imagesInput = document.getElementById("images");
-        const previewContainer = document.getElementById("image_preview");
-        let imageFiles = [];
+        var imagesInput = document.getElementById("images");
+        var previewContainer = document.getElementById("image_preview");
+        var imageFiles = [];
 
         // imagesInput.addEventListener("change", function(e) {
         //     imageFiles = Array.from(imagesInput.files);

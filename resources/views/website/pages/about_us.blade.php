@@ -1,7 +1,7 @@
 @extends('website.layouts.master')
-@section('title', $whoWeAre->meta_title ?? 'About Unique Prime Engineering Solutions')
-@section('description', $whoWeAre->meta_description ?? 'Learn about Unique Prime Engineering Solutions, our vision, mission, and commitment to electrical testing, calibration, and maintenance in Bangladesh.')
-@section('keyword', $whoWeAre->meta_keywords ?? 'Unique Prime Engineering Solutions, electrical testing, calibration services, maintenance, engineering solutions')
+@section('title', !empty($whoWeAre->meta_title) ? $whoWeAre->meta_title : 'About Us | ' . ($siteInfo->name ?? 'Electrolink Bangladesh'))
+@section('description', !empty($whoWeAre->meta_description) ? $whoWeAre->meta_description : 'Learn about ' . ($siteInfo->name ?? 'Electrolink Bangladesh') . ', our vision, mission, and commitment to electrical testing, calibration, and maintenance in Bangladesh.')
+@section('keyword', !empty($whoWeAre->meta_keywords) ? $whoWeAre->meta_keywords : ($siteInfo->name ?? 'Electrolink Bangladesh') . ', electrical testing, calibration services, maintenance, engineering solutions')
 @section('image', imageNotFound())
 @section('url', url()->current())
 @section('canonical', url()->current())
@@ -10,223 +10,105 @@
 
     <main><!--====== Start Page Banner ======-->
 
-        <section class="page-banner bg_cover"
-            style="background-image: url({{ $banner && $banner->banner ? asset($banner->banner) : asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+        @if($banner && $banner->banner)
+        <section class="page-banner bg_cover" style="background-image: url('{{ asset($banner->banner) }}');">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
                         <div class="page-content text-center">
-                            <h1>{{ $whoWeAre->title ?? ($banner->title ?? 'About us') }}</h1>
+                            <h1>{{ $banner->title ?? ($whoWeAre->title ?? 'About us') }}</h1>
                             <ul>
                                 <li>
                                     <a href="{{ route('home') }}">Home</a>
                                 </li>
-                                <li>{{ $whoWeAre->title ?? ($banner->title ?? 'About us') }}</li>
+                                <li>{{ $banner->title ?? ($whoWeAre->title ?? 'About us') }}</li>
                             </ul>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+        @endif
         <!--====== End Page Banner ======-->
-        
+        @if($whoWeAre && ($whoWeAre->title || $whoWeAre->description || $whoWeAre->image))
         <!--====== Start Who We Are Section ======-->
-        <section class="about-details-section pt-100 pb-100">
+        <section class="about-who-sec">
             <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6">
-                        <div class="about-img-box mb-50" data-aos="fade-right" data-aos-duration="1000">
-                            <img src="{{ (isset($whoWeAre->image) && $whoWeAre->image) ? asset($whoWeAre->image) : asset('frontend/images/about.jpg') }}" alt="Who We Are" class="img-fluid rounded-4 shadow-lg">
-                            <div class="experience-box">
-                                <div class="shape-icon">
-                                    <i class="flaticon-leaves"></i>
-                                </div>
-                                <h3 class="title">Trust & Excellence</h3>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="about-content-box mb-50" data-aos="fade-left" data-aos-duration="1000">
-                            <div class="section-title mb-25">
-                                <span class="sub-title"><i class="flaticon-leaves"></i>{{ $whoWeAre->sub_title ?? 'Get to know us' }}</span>
-                                <h2>{{ $whoWeAre->title ?? 'Who We Are?' }}</h2>
-                            </div>
-                            <div class="cms-content">
-                                @if($whoWeAre && $whoWeAre->description)
+                <div class="about-who-card" data-aos="fade-up" data-aos-duration="900">
+                    <div class="row align-items-center g-4">
+                        <div class="{{ $whoWeAre->image ? 'col-lg-7' : 'col-lg-12' }}">
+                            @if($whoWeAre->sub_title)
+                                <span class="about-eyebrow">{{ $whoWeAre->sub_title }}</span>
+                            @endif
+                            @if($whoWeAre->title)
+                                <h2 class="about-who-title">{{ $whoWeAre->title }}</h2>
+                            @endif
+                            @if($whoWeAre->description)
+                                <div class="about-desc cms-content">
                                     {!! $whoWeAre->description !!}
-                                @else
-                                    <p>Unique Prime Engineering Solutions is a premier engineering service provider in Bangladesh, dedicated to delivering top-tier electrical testing, calibration, and industrial maintenance services. Our integrated approach combines advanced diagnostic tools, expert engineering, and modern technology to ensure the safety, efficiency, and reliability of your industrial systems.</p>
-                                @endif
+                                </div>
+                            @endif
+                        </div>
+                        @if($whoWeAre->image)
+                        <div class="col-lg-5">
+                            <div class="about-who-media">
+                                <img src="{{ asset($whoWeAre->image) }}" alt="{{ $whoWeAre->title ?? 'Who We Are' }}">
                             </div>
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>
         </section>
         <!--====== End Who We Are Section ======-->
+        @endif
 
-        <!--====== Start Mission Section ======-->
-        <section class="about-details-section pt-100 pb-100 bg-light">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 order-lg-2">
-                        <div class="about-img-box mb-50" data-aos="fade-left" data-aos-duration="1000">
-                            <img src="{{ (isset($mission->image) && $mission->image) ? asset($mission->image) : asset('frontend/images/innerpage/bg/page-banner.jpg') }}" alt="Our Mission" class="img-fluid rounded-4 shadow-lg">
-                        </div>
-                    </div>
-                    <div class="col-lg-6 order-lg-1">
-                        <div class="about-content-box mb-50" data-aos="fade-right" data-aos-duration="1000">
-                            <div class="section-title mb-25">
-                                <span class="sub-title"><i class="flaticon-leaves"></i>{{ $mission->sub_title ?? 'Our Purpose' }}</span>
-                                <h2>{{ $mission->title ?? 'Our Mission' }}</h2>
-                            </div>
-                            <div class="cms-content">
-                                @if($mission && $mission->description)
-                                    {!! $mission->description !!}
-                                @else
-                                    <p>Our mission is to empower industries by providing precise testing, accurate calibration, and reliable engineering solutions. We aim to enhance operational efficiency, ensure safety compliance, and deliver innovative technical support tailored to the unique needs of our clients in Bangladesh.</p>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--====== End Mission Section ======-->
+        @php
+            $mvvItems = collect([$mission ?? null, $vision ?? null, $values ?? null])->filter(function ($item) {
+                return $item && ($item->title || $item->description || $item->image);
+            })->values();
+        @endphp
 
-        <!--====== Start Vision Section ======-->
-        <section class="about-details-section pt-100 pb-100">
+        @if($mvvItems->count() > 0)
+        <!--====== Start Mission, Vision & Values Section ======-->
+        <section class="about-pillars-sec">
             <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6">
-                        <div class="about-img-box mb-50" data-aos="fade-right" data-aos-duration="1000">
-                            <img src="{{ (isset($vision->image) && $vision->image) ? asset($vision->image) : asset('frontend/images/vision.jpg') }}" alt="Our Vision" class="img-fluid rounded-4 shadow-lg">
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="about-content-box mb-50" data-aos="fade-left" data-aos-duration="1000">
-                            <div class="section-title mb-25">
-                                <span class="sub-title"><i class="flaticon-leaves"></i>{{ $vision->sub_title ?? 'Our Goal' }}</span>
-                                <h2>{{ $vision->title ?? 'Our Vision' }}</h2>
-                            </div>
-                            <div class="cms-content">
-                                @if($vision && $vision->description)
-                                    {!! $vision->description !!}
-                                @else
-                                    <p>To be the leading pioneer in engineering solutions in South Asia, setting a global benchmark for reliable testing, calibration, and industrial support.</p>
+                <div class="about-pillars-stack">
+                    @foreach($mvvItems as $index => $item)
+                        <div class="about-pillar-card" data-aos="fade-up" data-aos-duration="{{ 900 + $index * 100 }}">
+                            <div class="row align-items-center g-4">
+                                <div class="{{ $item->image ? 'col-lg-7' : 'col-lg-12' }} {{ $index % 2 === 1 ? 'order-lg-2' : '' }}">
+                                    <div class="about-pillar-meta">
+                                        <span class="about-pillar-num">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                        @if($item->sub_title)
+                                            <span class="about-eyebrow mb-0">{{ $item->sub_title }}</span>
+                                        @endif
+                                    </div>
+                                    @if($item->title)
+                                        <h3 class="about-pillar-title">{{ $item->title }}</h3>
+                                    @endif
+                                    @if($item->description)
+                                        <div class="about-desc cms-content">
+                                            {!! $item->description !!}
+                                        </div>
+                                    @endif
+                                </div>
+                                @if($item->image)
+                                    <div class="col-lg-5 {{ $index % 2 === 1 ? 'order-lg-1' : '' }}">
+                                        <div class="about-pillar-media">
+                                            <img src="{{ asset($item->image) }}" alt="{{ $item->title ?? 'About Section' }}">
+                                        </div>
+                                    </div>
                                 @endif
                             </div>
                         </div>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </section>
-        <!--====== End Vision Section ======-->
-        
-        <!--====== Start Values Section ======-->
-        <section class="about-details-section pt-100 pb-100 bg-light">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 order-lg-2">
-                        <div class="about-img-box mb-50" data-aos="fade-left" data-aos-duration="1000">
-                            <img src="{{ (isset($values->image) && $values->image) ? asset($values->image) : asset('frontend/images/about.jpg') }}" alt="Our Core Values" class="img-fluid rounded-4 shadow-lg">
-                        </div>
-                    </div>
-                    <div class="col-lg-6 order-lg-1">
-                        <div class="about-content-box mb-50" data-aos="fade-right" data-aos-duration="1000">
-                            <div class="section-title mb-25">
-                                <span class="sub-title"><i class="flaticon-leaves"></i>{{ $values->sub_title ?? 'What we believe in' }}</span>
-                                <h2>{{ $values->title ?? 'Our Core Values' }}</h2>
-                            </div>
-                            <div class="cms-content">
-                                @if($values && $values->description)
-                                    {!! $values->description !!}
-                                @else
-                                    <p>Our core values define who we are and guide every decision we make. We are committed to integrity, sustainability, innovation, and community empowerment in everything we do.</p>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--====== End Values Section ======-->
+        <!--====== End Mission, Vision & Values Section ======-->
+        @endif
 
     </main>
 @endsection
-
-@push('style')
-<style>
-    .about-details-section {
-        overflow: hidden;
-    }
-    .bg-light {
-        background-color: #f9fbf7 !important;
-    }
-    .about-img-box {
-        position: relative;
-    }
-    .about-img-box img {
-        width: 100%;
-        height: 400px;
-        object-fit: cover;
-    }
-    .experience-box {
-        position: absolute;
-        bottom: 30px;
-        right: 30px;
-        background: #08b4e5;
-        padding: 20px 30px;
-        border-radius: 10px;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    }
-    .experience-box .shape-icon {
-        font-size: 30px;
-        line-height: 1;
-    }
-    .experience-box .title {
-        font-size: 18px;
-        margin: 0;
-        color: #fff;
-        font-weight: 600;
-    }
-    
-    .section-title h2 {
-        font-size: 36px;
-        font-weight: 700;
-        margin-top: 10px;
-        color: #1a1a1a;
-    }
-    
-    /* CMS Content Styling */
-    .cms-content {
-        font-size: 16px;
-        line-height: 1.8;
-        color: #666;
-    }
-    .cms-content p {
-        margin-bottom: 20px;
-    }
-    .cms-content h3 {
-        color: #1a1a1a;
-        font-weight: 700;
-        margin-bottom: 20px;
-        margin-top: 30px;
-        font-size: 24px;
-    }
-    
-    @media (max-width: 991px) {
-        .about-img-box img {
-            height: 300px;
-        }
-        .section-title h2 {
-            font-size: 30px;
-        }
-    }
-</style>
-@endpush
 

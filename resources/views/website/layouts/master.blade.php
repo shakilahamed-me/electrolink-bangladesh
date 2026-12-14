@@ -57,7 +57,7 @@
     <!-- Schema Markup for Local Business -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
+      "@@context": "https://schema.org",
       "@type": "EngineeringBusiness",
       "name": "{{ env('APP_NAME') }}",
       "image": "{{ asset($siteInfo->logo) }}",
@@ -127,11 +127,13 @@
         }
     </script>
     
+@if(!empty($siteInfo->whatsapp_number))
     <!-- WhatsApp Floating Button -->
-<a href="https://wa.me/{{ $siteInfo->whatsapp_number ?? '8801986333311' }}" target="_blank" class="whatsapp-float">
+<a href="https://wa.me/{{ $siteInfo->whatsapp_number }}" target="_blank" class="whatsapp-float">
     <img src="https://cdn.simpleicons.org/whatsapp/ffffff" 
          alt="WhatsApp Chat" class="whatsapp-icon">
 </a>
+@endif
 
 <style>
 .whatsapp-float {

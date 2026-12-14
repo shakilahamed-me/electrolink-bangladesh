@@ -3,119 +3,77 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Repositories\DashboardRepository;
+use App\Models\Brand;
+use App\Models\ContactUs;
+use App\Models\Industry;
+use App\Models\Product;
+use App\Models\Service;
+use App\Models\Solution;
 use App\Traits\SystemTrait;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Illuminate\Http\JsonResponse;
 
 class DashboardController extends Controller
 {
     use SystemTrait;
-    protected $repository;
-    public function __construct(DashboardRepository $repository)
+
+    public function index(): View
     {
-        $this->repository = $repository;
-    }
-
-    function index() : View {
-
-        return view('admins.dashboard.index');
-
-    }
-
-    function analytics(Request $req) {
-
-        $ActiveCustomers = $this->dateFilter($this->repository->activeCustomers(), $req->start, $req->end);
-        $InactiveCustomers = $this->dateFilter($this->repository->inactiveCustomers(), $req->start, $req->end);
-        $Products = $this->dateFilter($this->repository->products(), $req->start, $req->end);
-
-        $data = [
-
-            'ActiveCustomers'   => $ActiveCustomers->count(),
-            'InactiveCustomers' => $InactiveCustomers->count(),
-            'Products'          => $Products->count(),
+        $stats = [
+            'products'   => Product::whereNull('deleted_at')->count(),
+            'industries' => Industry::count(),
+            'solutions'  => Solution::count(),
+            'services'   => Service::count(),
+            'brands'     => Brand::count(),
+            'inquiries'  => ContactUs::count(),
         ];
 
-        // dd($data);
-        return view('admins.dashboard.__dashboard_analytics', $data);
+        $recentProducts = Product::with(['category', 'subCategory', 'normalCategory'])
+            ->whereNull('deleted_at')
+            ->latest('id')
+            ->take(6)
+            ->get();
 
+        $recentInquiries = ContactUs::latest('id')
+            ->take(5)
+            ->get();
+
+        return view('admins.dashboard.index', compact('stats', 'recentProducts', 'recentInquiries'));
     }
-
-    private function dateFilter( $query, $start = null, $end = null){
-        if (isset($start)) {
-            $query->where('created_at', '>=', $start . ' 00:00:00');
-        }
-
-        if (isset($end)) {
-            $query->where('created_at', '<=', $end . ' 23:59:59');
-        }
-        return $query;
-    }
-
-    // public function imgUpload(Request $request)
-    // {
-    //     $request->validate([
-    //         'upload' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-    //     ],
-    //     [
-    //         'upload.required' => "An image file is required to process this request.",
-    //         'upload.image' => "uploaded file must be a valid image format.",
-    //         'upload.mimes' => "Supported Image Format are jpeg,png,gif,svg",
-    //         'upload.max' => "Image file can't be more than 2 MB.",
-    //     ]);
-
-
-    //     if($request->hasFile('upload')) {
-
-    //         $url=$this->imageUpload($request->file('upload'), 'images');
-    //         $url=env('APP_URL').'/public/storage/'.$url;
-    //         $CKEditorFuncNum = $request->input('CKEditorFuncNum');
-    //         $msg = 'Image successfully uploaded';
-    //         // $response = "<script>window.parent.CKEDITOR.tools.callFunction('', '$url', '$msg')</script>";
-    //         $response = "<script>window.parent.CKEDITOR.tools.callFunction($CKEditorFuncNum, '$url', '$msg')</script>";
-
-    //         @header('Content-type: text/html; charset=utf-8');
-
-    //         echo $response;
-
-    //         // return response()->json($url);
-    //     }
-    // }
-
 
     public function imgUpload(Request $request)
-{
-    // Validate file type: images + pdf + doc + docx + xls + xlsx
-    $request->validate([
-        'upload' => 'required|file|mimes:jpeg,png,jpg,gif,svg,pdf,doc,docx,xls,xlsx|max:5120', // max 5 MB
-    ],
-    [
-        'upload.required' => "A file is required to process this request.",
-        'upload.file' => "Uploaded file must be valid.",
-        'upload.mimes' => "Supported formats: jpeg, png, jpg, gif, svg, pdf, doc, docx, xls, xlsx",
-        'upload.max' => "File can't be more than 5 MB.",
-    ]);
+    {
+        $request->validate([
+            'upload' => 'required|file|mimes:jpeg,png,jpg,gif,webp,pdf,doc,docx,xls,xlsx|max:5120',
+        ], [
+            'upload.required' => 'A file is required to process this request.',
+            'upload.file' => 'Uploaded file must be valid.',
+            'upload.mimes' => 'Supported formats: jpeg, png, jpg, gif, webp, pdf, doc, docx, xls, xlsx',
+            'upload.max' => "File can't be more than 5 MB.",
+        ]);
 
-    if($request->hasFile('upload')) {
-        $file = $request->file('upload');
-        $extension = $file->getClientOriginalExtension();
+        if ($request->hasFile('upload')) {
+            $file = $request->file('upload');
+            $extension = strtolower($file->getClientOriginalExtension());
+            $folder = in_array($extension, ['jpeg', 'png', 'jpg', 'gif', 'webp'], true) ? 'images' : 'files';
 
-        // Folder for images or documents
-        $folder = in_array($extension, ['jpeg','png','jpg','gif','svg']) ? 'images' : 'files';
+            $storedPath = $folder === 'images'
+                ? $this->imageUpload($file, $folder)
+                : $this->pdfUpload($file, $folder);
 
-        // Upload function (reuse your existing imageUpload method)
-        $url = $this->imageUpload($file, $folder);
-        $url = storageFileUrl($url);
+            $url = storageFileUrl($storedPath);
+            $funcNum = (int) $request->input('CKEditorFuncNum');
+            $msg = ucfirst($extension) . ' file successfully uploaded';
 
-        $CKEditorFuncNum = $request->input('CKEditorFuncNum');
-        $msg = ucfirst($extension) . ' file successfully uploaded';
+            $script = '<script>window.parent.CKEDITOR.tools.callFunction('
+                . $funcNum . ', '
+                . json_encode($url) . ', '
+                . json_encode($msg)
+                . ');</script>';
 
-        // Return CKEditor compatible response
-        $response = "<script>window.parent.CKEDITOR.tools.callFunction($CKEditorFuncNum, '$url', '$msg')</script>";
-        @header('Content-type: text/html; charset=utf-8');
-        echo $response;
+            return response($script, 200)->header('Content-Type', 'text/html; charset=utf-8');
+        }
+
+        return response('', 400);
     }
-}
-
 }

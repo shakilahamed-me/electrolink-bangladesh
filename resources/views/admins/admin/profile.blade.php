@@ -85,7 +85,7 @@
                 <div class="col-xl-4 col-md-4 col-12">
                     <div class="card">
                         <div class="card-body text-center">
-                            <img src="{{ auth('admin')->user()->photo }}" class="mb-3 img-fluid" alt="User Avatar"
+                            <img id="profile-avatar-preview" src="{{ auth('admin')->user()->photo }}" class="mb-3 img-fluid" alt="User Avatar"
                                 onerror="this.onerror=null;this.src='https://thinksport.com.au/wp-content/uploads/2020/01/avatar-.jpg';">
                             <form id="profileAvater" action="{{ route('admin.profile.update.avater') }}" method="POST"
                                 enctype="multipart/form-data">
@@ -119,7 +119,30 @@
         });
 
         $("#upload").change(function() {
-            $("#profileAvater").submit();
+            var form = $("#profileAvater")[0];
+            if (!form || !this.files || !this.files[0]) return;
+            var formData = new FormData(form);
+            $.ajax({
+                type: 'POST',
+                url: $("#profileAvater").attr('action'),
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(res) {
+                    if (res.status) {
+                        successMessage(res.message);
+                        if (res.photo) {
+                            $('#profile-avatar-preview, .user-nav + .avatar img').attr('src', res.photo);
+                        }
+                    } else if (res.warningMessage) {
+                        warningMessage(res.warningMessage);
+                    }
+                },
+                error: function(xhr) {
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Failed to upload photo.';
+                    errorMessage(msg);
+                }
+            });
         });
     </script>
 @endpush

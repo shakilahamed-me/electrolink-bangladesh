@@ -69,7 +69,7 @@ class ContactUsController extends BaseController
                         'id' => $data->id,
                         'status' => ($data->status == 'Active') ? 'Inactive' : 'Active'
                     ]),
-                    'class' => getStatusChangeBtn($data->status) . ' btn-status_change',
+                    'class' => getStatusChangeBtn($data->status) . ' btn- status_change',
                     'icon' => getStatusChangeIcon($data->status),
                     'text' => null,
                     'title' => 'Status Change',

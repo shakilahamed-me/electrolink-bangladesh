@@ -110,6 +110,8 @@ class WebsiteController extends BaseController
 
         $featureList = $this->featureRepository->activeList()->where('type', 'Feature')->take(4);
         $matterList = $this->featureRepository->activeList()->where('type', 'Matters')->take(4);
+        $homeIndustryList = \App\Models\HomeIndustry::where('status', 'Active')->latest()->get();
+        $homeStatList = \App\Models\HomeStat::where('status', 'Active')->latest()->get();
         // dd($featureList, $matterList);
 
         $brandList = $this->brandRepository->activeList();
@@ -118,7 +120,7 @@ class WebsiteController extends BaseController
         // $latestSolutions = \App\Models\Category::where('module', 'Solution')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->take(6)->get();
         $servicesList = $this->serviceRepository->activeList()->take(6);
 
-        return view('website.pages.home', compact('sliderList', 'projectsList', 'featureList', 'matterList', 'gallerylist', 'activitesList', 'servicesList', 'feedbackList', 'bannerList', 'categoryList', 'brandList', 'faqList', 'partnerList'));
+        return view('website.pages.home', compact('sliderList', 'projectsList', 'featureList', 'matterList', 'homeIndustryList', 'homeStatList', 'gallerylist', 'activitesList', 'servicesList', 'feedbackList', 'bannerList', 'categoryList', 'brandList', 'faqList', 'partnerList'));
     }
 
 
@@ -133,9 +135,7 @@ class WebsiteController extends BaseController
                     ->where('status', 'Active')
                     ->orderBy('sorting')
                     ->get();
-        $banner = $this->bannerRepository->activeList()
-            ->where('target_url', 'products')
-            ->first();
+        $banner = $this->bannerRepository->findByTarget('products');
         
         $brands = \App\Models\Brand::where('status', 'Active')->orderBy('sorting')->get();
 
@@ -206,25 +206,6 @@ class WebsiteController extends BaseController
     {
         $randomProducts = $this->productService->randomProducts();
         return view('website.sections.random_product', compact('randomProducts'));
-    }
-
-    private function processDescriptions($productList, $type)
-    {
-        $count = 0;
-
-        foreach ($productList as $key => $productInfo) {
-            $fieldValue = $productInfo->{$type};
-
-            if ($this->storeDescription($productInfo->id, 'products', $fieldValue, $type)) {
-                echo "<h1 style='color:green;'>" . $productInfo->id . '=>' . $type . '=>' . $productInfo->title . "</h1>";
-            } else {
-                echo "<h1 style='color:red;'>" . $productInfo->id . '=>' . $type . '=>' . $productInfo->title . "</h1>";
-            }
-
-            $count++;
-        }
-
-        echo "Processed $count products for $type.<br>";
     }
 
     function loadChildCategory(): JsonResponse
@@ -423,16 +404,11 @@ class WebsiteController extends BaseController
     {
         $childCategoryIds = $request->input('normal_category_id', []);
 
-        $products = Product::with('productImage')   // relation load
-            ->select(
-                'products.*',
-                DB::raw('COALESCE(purchase_details.sell_rate, 0.00) as sell_rate')
-            )
-            ->leftJoin('purchase_details', 'purchase_details.stock_id', '=', 'products.id')
+        $products = Product::with('productImage')
             ->when(!empty($childCategoryIds), function ($q) use ($childCategoryIds) {
                 $q->whereIn('products.normal_category_id', $childCategoryIds);
             })
-            ->orderBy('sell_rate', 'asc')
+            ->latest()
             ->get();
 
         return response()->json(['data' => $products]);
@@ -460,9 +436,7 @@ class WebsiteController extends BaseController
 
     public function ourBusiness()
     {
-        $banner = $this->bannerRepository->activeList()
-            ->where('target_url', 'our-business')
-            ->first();
+        $banner = $this->bannerRepository->findByTarget('our-business');
             
         // Get Our Business content from database
         $aboutUsRepo = app(\App\Repositories\AboutUsRepository::class);
@@ -478,9 +452,7 @@ class WebsiteController extends BaseController
 
     public function industries(Request $request)
     {
-        $banner = $this->bannerRepository->activeList()
-            ->where('target_url', 'industries')
-            ->first();
+        $banner = $this->bannerRepository->findByTarget('industries');
         // Use 'activities' or create new view logic
         $activitesList = $this->blogRepository->blogList()->where('type', 'Blog');
         
@@ -504,9 +476,7 @@ class WebsiteController extends BaseController
 
     public function solutions(Request $request)
     {
-        $banner = $this->bannerRepository->activeList()
-            ->where('target_url', 'solutions') 
-            ->first();
+        $banner = $this->bannerRepository->findByTarget('solutions');
 
         // Similar logic for Solutions
         $categoryList = Category::where('module', 'Solution')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->get();
@@ -695,9 +665,7 @@ class WebsiteController extends BaseController
 
     public function resources(Request $request)
     {
-        $banner = $this->bannerRepository->activeList()
-            ->where('target_url', 'resources')
-            ->first();
+        $banner = $this->bannerRepository->findByTarget('resources');
 
         $categoryList = Category::where('module', 'Resource')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->get();
         // Fetch FAQs for Resource Module (Type Only)
@@ -719,9 +687,7 @@ class WebsiteController extends BaseController
 
     public function activities(Request $request)
     {
-        $banner = $this->bannerRepository->activeList()
-            ->where('target_url', 'activities')
-            ->first();
+        $banner = $this->bannerRepository->findByTarget('activities');
         $activitesList = $this->blogRepository->blogList()->where('is_activity', 1);
         return view('website.pages.blog', compact('activitesList', 'banner'));
     }
@@ -778,9 +744,7 @@ class WebsiteController extends BaseController
 
     public function services(Request $request)
     {
-        $banner = $this->bannerRepository->activeList()
-            ->where('target_url', 'services') // match target_url
-            ->first(); // only one banner
+        $banner = $this->bannerRepository->findByTarget('services');
         $servicesList = $this->serviceRepository->activeList();
         return view('website.pages.services', compact('servicesList', 'banner'));
     }
@@ -801,9 +765,7 @@ class WebsiteController extends BaseController
 
     public function projects()
     {
-        $banner = $this->bannerRepository->activeList()
-            ->where('target_url', 'projects') // match target_url
-            ->first(); // only one banner
+        $banner = $this->bannerRepository->findByTarget('projects');
         $projectList = $this->blogRepository->blogList()->where('type', 'Projects');
         return view('website.pages.project', compact('projectList', 'banner'));
     }
@@ -820,9 +782,7 @@ class WebsiteController extends BaseController
 
     public function gallery()
     {
-        $banner = $this->bannerRepository->activeList()
-            ->where('target_url', 'gallery') // match target_url
-            ->first(); // only one banner
+        $banner = $this->bannerRepository->findByTarget('gallery');
         $gallerylist = $this->galleryRepository->activeList();
 
         return view('website.pages.gallery', compact('gallerylist', 'banner'));

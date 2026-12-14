@@ -32,9 +32,22 @@
                                 @endif
                             </div>
                             <div class="col-md-4 col-sm-6 form-group">
-                                <strong>URL</strong>
+                                <strong>Page Slug / URL</strong>
                                 <input type="text" required class="form-control custom-input" name="target_url"
-                                    value="{{ $dataInfo->target_url }}" placeholder="Target URL" />
+                                    list="banner-target-pages" value="{{ $dataInfo->target_url }}" placeholder="e.g. about-us, products, contact" />
+                                <datalist id="banner-target-pages">
+                                    <option value="about-us">About Us Page</option>
+                                    <option value="our-business">Our Business Page</option>
+                                    <option value="products">Products Page</option>
+                                    <option value="industries">Industries Page</option>
+                                    <option value="solutions">Solutions Page</option>
+                                    <option value="resources">Resources Page</option>
+                                    <option value="activities">Activities Page</option>
+                                    <option value="services">Services Page</option>
+                                    <option value="projects">Projects Page</option>
+                                    <option value="gallery">Gallery Page</option>
+                                    <option value="contact">Contact Page</option>
+                                </datalist>
                                 @if ($errors->has('target_url'))
                                     <span class="error">{{ $errors->first('target_url') }}</span>
                                 @endif

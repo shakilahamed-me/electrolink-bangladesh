@@ -10,8 +10,7 @@
 
 <main>
     <!--====== Start Page Banner ======-->
-    <section class="page-banner bg_cover"
-        style="background-image: url({{ asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+    <section class="page-banner bg_cover">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
@@ -101,7 +100,7 @@
 @push('schema')
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "Project",
   "name": "Engineering Development Project",
   "description": "A successful engineering project focusing on advanced testing, calibration, and power solutions in Bangladesh.",

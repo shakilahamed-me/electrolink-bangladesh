@@ -51,7 +51,7 @@
             font-size: 14px;
             border: 1px solid #ccc;
             border-radius: 0;
-            font-family: Arial, sans-serif;
+            font-family: var(--site-font);
         }
 
         .quote-form input[type="file"] {
@@ -59,7 +59,7 @@
             padding: 10px 12px;
             margin-bottom: 12px;
             font-size: 14px;
-            font-family: Arial, sans-serif;
+            font-family: var(--site-font);
             border: 1px solid #ccc;
             border-radius: 0;
             background-color: #ffffff;

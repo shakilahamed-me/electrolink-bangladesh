@@ -9,8 +9,8 @@
 @section('content')
 
     <main><!--====== Start Page Banner ======-->
-          <section class="page-banner bg_cover"
-            style="background-image: url({{ $banner && $banner->banner ? asset($banner->banner) : asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+        @if($banner && $banner->banner)
+        <section class="page-banner bg_cover" style="background-image: url('{{ asset($banner->banner) }}');">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
@@ -27,6 +27,7 @@
                 </div>
             </div>
         </section>
+        @endif
 
         <!--====== End Page Banner ======-->
         <!--====== Start Blog Section ======-->
@@ -65,7 +66,7 @@
 @push('schema')
     <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Our Activities",
   "description": "Our ongoing engineering activities including testing, calibration, maintenance, and technical solutions.",

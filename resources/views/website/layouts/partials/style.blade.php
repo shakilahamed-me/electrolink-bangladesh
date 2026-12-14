@@ -1,10 +1,5 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://www.google-analytics.com">
-<link
-    href="https://fonts.googleapis.com/css2?family=Handlee&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap"
-    rel="stylesheet">
 <!--====== Flaticon css ======-->
 <link rel="stylesheet" href="{{ asset('frontend/fonts/flaticon/flaticon_agricko.css') }}" media="print" onload="this.media='all'">
 <!--====== FontAwesome css ======-->
@@ -34,6 +29,7 @@
 @if (!request()->routeIs('home'))
     <link rel="stylesheet" href="{{ asset('frontend/css/pages/innerpage.css?v=3') }}">
 @endif
-<link rel="stylesheet" href="{{ asset('frontend/css/custom.css?v=28') }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/custom.css') }}?v={{ filemtime(public_path('frontend/css/custom.css')) }}">
+@include('partials.global_font')
 
 <link href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" media="print" onload="this.media='all'" />

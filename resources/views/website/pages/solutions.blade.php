@@ -2,15 +2,15 @@
 @section('title', 'Solutions | Unique Prime Engineering solutions')
 @section('description', 'Explore Unique Prime Engineering solutions offer in  Bangladesh the advanced electrical testing calibration and maintenance services ensuring safety accuracy and reliable performance across industries.')
 @section('keyword', 'testing calibration, advanced electrical solutions, ensuring safety, Engineering Projects')
-@section('image', asset('frontend/images/innerpage/bg/page-banner.jpg'))
+@section('image', $siteInfo->logo ?? '')
 @section('url', url()->current())
 @section('canonical', url()->current())
 
 
 @section('content')
     <main><!--====== Start Page Banner ======-->
-       <section class="page-banner bg_cover"
-            style="background-image: url({{ $banner && $banner->banner ? asset($banner->banner) : asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+        @if($banner && $banner->banner)
+        <section class="page-banner bg_cover" style="background-image: url('{{ asset($banner->banner) }}');">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
@@ -27,6 +27,7 @@
                 </div>
             </div>
         </section>
+        @endif
         <!--====== End Page Banner ======-->
         <section class="agricko-service-sec pt-80 pb-100">
             <div class="container">
@@ -112,7 +113,7 @@
 @push('schema')
     <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Solutions",
   "description": "Explore Unique Prime Engineering solutions offer in  Bangladesh the advanced electrical testing calibration and maintenance services ensuring safety accuracy and reliable performance across industries.",

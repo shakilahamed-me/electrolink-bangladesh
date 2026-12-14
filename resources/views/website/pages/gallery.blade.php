@@ -2,15 +2,15 @@
 @section('title', 'Gallery | Unique Prime Engineering Solutions')
 @section('description', 'Explore the photo gallery of Unique Prime Engineering Solutions showcasing engineering, testing equipment, calibration tools, and solutions.')
 @section('keyword', 'Engineering Gallery, Testing Equipment Photos, Calibration Gallery, Unique Prime Gallery')
-@section('image', asset('frontend/images/innerpage/bg/page-banner.jpg'))
+@section('image', $siteInfo->logo ?? '')
 @section('url', url()->current())
 @section('canonical', url()->current())
 
 
 @section('content')
     <main><!--====== Start Page Banner ======-->
-         <section class="page-banner bg_cover"
-            style="background-image: url({{ $banner && $banner->banner ? asset($banner->banner) : asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+        @if($banner && $banner->banner)
+        <section class="page-banner bg_cover" style="background-image: url('{{ asset($banner->banner) }}');">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
@@ -27,6 +27,7 @@
                 </div>
             </div>
         </section>
+        @endif
         <!--====== End Page Banner ======-->
         <!--====== Start Gallery Grid Section ======-->
         <section class="gallery-grid-sec pt-100 pb-100">
@@ -51,7 +52,7 @@
 @push('schema')
     <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "ImageGallery",
   "name": "Project Gallery - Unique Prime Engineering Solutions",
   "description": "A visual showcase of engineering, testing, calibration, and power solutions by Unique Prime Engineering Solutions in Bangladesh.",

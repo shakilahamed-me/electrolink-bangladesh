@@ -22,9 +22,7 @@ class AboutUsController extends BaseController
 
     public function aboutUs():View
     {
-         $banner = $this->bannerRepository->activeList()
-        ->where('target_url', 'about-us')
-        ->first();
+        $banner = $this->bannerRepository->findByTarget('about-us');
         
         $whoWeAre = $this->repository->findByType('Who We Are');
         $mission = $this->repository->findByType('Mission');

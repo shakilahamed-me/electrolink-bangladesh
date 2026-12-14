@@ -2,7 +2,7 @@
 @section('title', $dataInfo->meta_title ?? 'Our Business | Unique Prime Engineerng Solutions')
 @section('description', $dataInfo->meta_description ?? 'Discover our integrated business model engineering solutions, testing, calibration, and sustainable electrical engineering solutions.')
 @section('keyword', $dataInfo->meta_keywords ?? 'engineering solutions business, sustainable engineering solutions, renewable energy')
-@section('image', (isset($dataInfo->image) && $dataInfo->image) ? asset($dataInfo->image) : asset('frontend/images/about.jpg'))
+@section('image', (isset($dataInfo->image) && $dataInfo->image) ? asset($dataInfo->image) : ($siteInfo->logo ?? ''))
 @section('url', url()->current())
 @section('canonical', url()->current())
 
@@ -10,8 +10,8 @@
 
     <main>
         <!--====== Start Page Banner ======-->
-        <section class="page-banner bg_cover"
-            style="background-image: url({{ $banner && $banner->banner ? asset($banner->banner) : asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+        @if($banner && $banner->banner)
+        <section class="page-banner bg_cover" style="background-image: url('{{ asset($banner->banner) }}');">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
@@ -26,40 +26,51 @@
                 </div>
             </div>
         </section>
+        @endif
         <!--====== End Page Banner ======-->
 
+        @if($dataInfo && ($dataInfo->sub_title || $dataInfo->description || $dataInfo->image))
         <!--====== Start Business Intro Section ======-->
         <section class="business-intro-section pt-100 pb-100">
             <div class="container">
                 <div class="row align-items-center">
+                    @if($dataInfo->image)
                     <div class="col-lg-6">
                         <div class="business-intro-img mb-50" data-aos="fade-right" data-aos-duration="1000">
-                            <img src="{{ (isset($dataInfo->image) && $dataInfo->image) ? asset($dataInfo->image) : asset('frontend/images/about.jpg') }}" alt="Our Business" class="img-fluid rounded-4 shadow-lg">
-                            <div class="experience-tag">
-                                <span>100% Sustainable</span>
-                            </div>
+                            <img src="{{ asset($dataInfo->image) }}" alt="{{ $dataInfo->title ?? 'Our Business' }}" class="img-fluid rounded-4 shadow-lg">
                         </div>
                     </div>
-                    <div class="col-lg-6">
+                    @endif
+                    <div class="{{ $dataInfo->image ? 'col-lg-6' : 'col-lg-12' }}">
                         <div class="business-intro-content mb-50" data-aos="fade-left" data-aos-duration="1000">
+                            @if($dataInfo->sub_title)
                             <div class="section-title mb-25">
-                                <span class="sub-title"><i class="fas fa-cogs"></i> Integrated Ecosystem</span>
-                                <h2>{{ $dataInfo->sub_title ?? 'Building Bangladesh\'s Electrical Engineering Soltuions' }}</h2>
+                                <h2>{{ $dataInfo->sub_title }}</h2>
                             </div>
+                            @endif
+                            @if($dataInfo->description)
                             <div class="cms-content">
-                                @if($dataInfo && $dataInfo->description)
-                                    {!! $dataInfo->description !!}
-                                @else
-                                    <p>We're pioneering a holistic approach that combines engineering solutions, testing, calibration, and power solutions to create a reliable and efficient model that benefits industries.</p>
-                                @endif
+                                {!! $dataInfo->description !!}
                             </div>
+                            @endif
                         </div>
                     </div>
                 </div>
             </div>
         </section>
         <!--====== End Business Intro Section ======-->
+        @endif
 
+        @php
+            $pillars = collect([
+                ['num' => '01', 'data' => $pillar1, 'reverse' => true],
+                ['num' => '02', 'data' => $pillar2, 'reverse' => false],
+                ['num' => '03', 'data' => $pillar3, 'reverse' => true],
+                ['num' => '04', 'data' => $pillar4, 'reverse' => false],
+            ])->filter(fn($p) => $p['data'] && ($p['data']->title || $p['data']->description || $p['data']->image));
+        @endphp
+
+        @if($pillars->count() > 0)
         <!--====== Start Business Pillars Section (Z-Pattern) ======-->
         <section class="business-pillars-section pt-100 pb-50 bg-light">
             <div class="container">
@@ -67,109 +78,42 @@
                     <div class="col-lg-8">
                         <div class="section-title text-center" data-aos="fade-up" data-aos-duration="1000">
                             <span class="sub-title"><i class="fas fa-cogs"></i> Our Business Pillars</span>
-                            <h2>Four Integrated Verticals Working in Harmony</h2>
+                            <h2>Our Business Verticals</h2>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pillar 1 -->
-                <div class="row align-items-center mb-100">
-                    <div class="col-lg-6 order-lg-2">
-                        <div class="pillar-img mb-50" data-aos="fade-left" data-aos-duration="1000">
-                            <img src="{{ (isset($pillar1->image) && $pillar1->image) ? asset($pillar1->image) : asset('frontend/images/about.jpg') }}" alt="Pillar 1" class="img-fluid rounded-4 shadow">
+                @foreach($pillars as $pillar)
+                @php $pData = $pillar['data']; @endphp
+                <div class="row align-items-center {{ !$loop->last ? 'mb-100' : 'mb-50' }}">
+                    @if($pData->image)
+                    <div class="col-lg-6 {{ $pillar['reverse'] ? 'order-lg-2' : '' }}">
+                        <div class="pillar-img mb-50" data-aos="{{ $pillar['reverse'] ? 'fade-left' : 'fade-right' }}" data-aos-duration="1000">
+                            <img src="{{ asset($pData->image) }}" alt="{{ $pData->title ?? 'Business Pillar' }}" class="img-fluid rounded-4 shadow">
                         </div>
                     </div>
-                    <div class="col-lg-6 order-lg-1">
-                        <div class="pillar-content mb-50" data-aos="fade-right" data-aos-duration="1000">
+                    @endif
+                    <div class="{{ $pData->image ? 'col-lg-6' : 'col-lg-12' }} {{ $pillar['reverse'] && $pData->image ? 'order-lg-1' : '' }}">
+                        <div class="pillar-content mb-50" data-aos="{{ $pillar['reverse'] ? 'fade-right' : 'fade-left' }}" data-aos-duration="1000">
                             <div class="pillar-header">
-                                <span class="pillar-num">01</span>
-                                <h3>{{ $pillar1->title ?? 'Testing & Calibration' }}</h3>
-                            </div>
-                            <div class="cms-content">
-                                @if($pillar1 && $pillar1->description)
-                                    {!! $pillar1->description !!}
-                                @else
-                                    <p>Delivering state-of-the-art testing and calibration services for precise and reliable electrical measurements across industries.</p>
+                                <span class="pillar-num">{{ $pillar['num'] }}</span>
+                                @if($pData->title)
+                                    <h3>{{ $pData->title }}</h3>
                                 @endif
                             </div>
+                            @if($pData->description)
+                            <div class="cms-content">
+                                {!! $pData->description !!}
+                            </div>
+                            @endif
                         </div>
                     </div>
                 </div>
-
-                <!-- Pillar 2 -->
-                <div class="row align-items-center mb-100">
-                    <div class="col-lg-6">
-                        <div class="pillar-img mb-50" data-aos="fade-right" data-aos-duration="1000">
-                            <img src="{{ (isset($pillar2->image) && $pillar2->image) ? asset($pillar2->image) : asset('frontend/images/vision.jpg') }}" alt="Pillar 2" class="img-fluid rounded-4 shadow">
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="pillar-content mb-50" data-aos="fade-left" data-aos-duration="1000">
-                            <div class="pillar-header">
-                                <span class="pillar-num">02</span>
-                                <h3>{{ $pillar2->title ?? 'Advanced Electrical Solutions' }}</h3>
-                            </div>
-                            <div class="cms-content">
-                                @if($pillar2 && $pillar2->description)
-                                    {!! $pillar2->description !!}
-                                @else
-                                    <p>Advanced electrical solutions ensuring reliability and precision for industrial growth.</p>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pillar 3 -->
-                <div class="row align-items-center mb-100">
-                    <div class="col-lg-6 order-lg-2">
-                        <div class="pillar-img mb-50" data-aos="fade-left" data-aos-duration="1000">
-                            <img src="{{ (isset($pillar3->image) && $pillar3->image) ? asset($pillar3->image) : asset('frontend/images/about.png') }}" alt="Pillar 3" class="img-fluid rounded-4 shadow">
-                        </div>
-                    </div>
-                    <div class="col-lg-6 order-lg-1">
-                        <div class="pillar-content mb-50" data-aos="fade-right" data-aos-duration="1000">
-                            <div class="pillar-header">
-                                <span class="pillar-num">03</span>
-                                <h3>{{ $pillar3->title ?? 'Maintenance & Support' }}</h3>
-                            </div>
-                            <div class="cms-content">
-                                @if($pillar3 && $pillar3->description)
-                                    {!! $pillar3->description !!}
-                                @else
-                                    <p>Comprehensive maintenance and troubleshooting support for industrial machinery and electrical grids.</p>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pillar 4 -->
-                <div class="row align-items-center mb-50">
-                    <div class="col-lg-6">
-                        <div class="pillar-img mb-50" data-aos="fade-right" data-aos-duration="1000">
-                            <img src="{{ (isset($pillar4->image) && $pillar4->image) ? asset($pillar4->image) : asset('frontend/images/vision.jpg') }}" alt="Pillar 4" class="img-fluid rounded-4 shadow">
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="pillar-content mb-50" data-aos="fade-left" data-aos-duration="1000">
-                            <div class="pillar-header">
-                                <span class="pillar-num">04</span>
-                                <h3>{{ $pillar4->title ?? 'Engineering Projects & Consultation' }}</h3>
-                            </div>
-                            <div class="cms-content">
-                                @if($pillar4 && $pillar4->description)
-                                    {!! $pillar4->description !!}
-                                @else
-                                    <p>Providing expert consultation and end-to-end execution for large-scale engineering and electrical projects.</p>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </section>
         <!--====== End Business Pillars Section ======-->
+        @endif
 
         <!--====== Start Impact Section ======-->
         <section class="impact-stats-section pt-100 pb-100 bg_cover" style="background-image: url({{ asset('frontend/images/home-one/bg/intro-bg.jpg') }});">

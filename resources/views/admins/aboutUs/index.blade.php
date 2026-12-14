@@ -1,17 +1,12 @@
 @extends('admins.layouts.master')
-@section('title', 'Content Management')
+@section('title', request('type') === 'Home About' ? 'Home About' : 'About Us Page')
 @section('content')
-    <div class="row mb-1">
-        <div class="col-8">
-            <h2 class="content-header-title float-left mb-0">Content Management</h2>
-        </div>
-    </div>
-
     <div class="content-body">
         <div class="row" id="basic-table">
             <div class="col-12">
                 <div class="card">
                     <div class="card-body">
+                        @if(request('type') !== 'Home About')
                         <!-- Tab Navigation -->
                         <ul class="nav nav-tabs mb-3" role="tablist">
                             <li class="nav-item">
@@ -39,6 +34,7 @@
                                 </a>
                             </li>
                         </ul>
+                        @endif
 
                         <!-- Content Form -->
                         <form class="row" id="ajax_form" action="{{ route('admin.aboutUs.store') }}" method="POST"
@@ -46,13 +42,6 @@
                             @csrf
                             <input type="hidden" value="{{ $dataInfo->id ?? '' }}" name="id" />
                             <input type="hidden" value="{{ request('type', 'Who We Are') }}" name="type" />
-                            
-                            <div class="col-12 mb-3">
-                                <div class="alert alert-info">
-                                    <i data-feather="info"></i>
-                                    <strong>Currently Editing:</strong> {{ request('type', 'Who We Are') }} Page Content
-                                </div>
-                            </div>
 
                             <div class="col-md-6 col-sm-12 form-group">
                                 <strong>Title</strong>

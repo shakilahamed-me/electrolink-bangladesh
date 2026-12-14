@@ -4,7 +4,13 @@
             <thead>
                 <tr>
                     @foreach ($tableHeaders as $key => $headTitle)
-                        <th class="text-center">{{ $headTitle }}</th>
+                        @php
+                            $isActionCol = strtolower(trim($headTitle)) === 'action';
+                            $headerClass = $loop->first
+                                ? 'text-left sl-col'
+                                : ($isActionCol ? 'text-right action-col' : 'text-center');
+                        @endphp
+                        <th class="{{ $headerClass }}">{{ $headTitle }}</th>
                     @endforeach
                 </tr>
             </thead>
@@ -12,7 +18,7 @@
                 @forelse($datas as $key=>$data)
 
                 <tr>
-                        <td class="text-center">{{ ++$key }}</td>
+                        <td class="text-left sl-col">{{ ++$key }}</td>
                         @foreach ($dataFields as $key1 => $dataField)
                             <td class="{{ $dataField['class'] ?? '' }}">
                                 @if (!empty($dataField['isImage']) && $dataField['isImage'])
@@ -46,7 +52,7 @@
                             </td>
                         @endforeach
                         @if ($data->hasRoute)
-                            <td class="text-center">
+                            <td class="text-right action-col">
                                 {{-- @foreach ($data->routes as $routeKey => $routeInfo)
                                     <a href="{{ $routeInfo['route'] ?? null }}"
                                         title="{{ $routeInfo['title'] ?? null }}"
@@ -119,7 +125,7 @@
                                     @endif
                                 </td>
                             @elseif($key1 == 0)
-                                <td class="text-center">{{ ++$key }}</td>
+                                <td class="text-left sl-col">{{ ++$key }}</td>
                             @elseif($key1 == count($tableHeaders) - 1)
                                 <td class="text-center">
                                 @if($data->hasRoute)

@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers\Website;
 
-use Mockery\Exception;
+use Exception;
+use App\Models\SiteInfo;
 use Illuminate\View\View;
 use App\Traits\SystemTrait;
 use Illuminate\Http\JsonResponse;
@@ -32,9 +33,7 @@ class ContactUsController extends BaseController
 
     public function contactUs(): View
     {
-        $banner = $this->bannerRepository->activeList()
-            ->where('target_url', 'contact') // match target_url
-            ->first(); // only one banner
+        $banner = $this->bannerRepository->findByTarget('contact');
         return view('website.pages.contact_us', compact('banner'));
     }
 
@@ -44,51 +43,51 @@ class ContactUsController extends BaseController
         DB::beginTransaction();
         try {
 
-         // ✅ reCAPTCHA validation
-            $recaptchaResponse = $request->input('g-recaptcha-response');
-            if (!$recaptchaResponse) {
-                return response()->json([
-                    'status'  => 'error',
-                    'message' => 'Please verify that you are not a robot.',
-                    'url'     => url()->previous()
-                ], 422);
-            }
+            // reCAPTCHA validation when configured
+            $recaptchaSecret = config('services.recaptcha.secret');
+            if (!empty($recaptchaSecret)) {
+                $recaptchaResponse = $request->input('g-recaptcha-response');
+                if (!$recaptchaResponse) {
+                    return response()->json([
+                        'status'  => 'error',
+                        'message' => 'Please verify that you are not a robot.',
+                        'url'     => url()->previous()
+                    ], 422);
+                }
 
-            $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-                'secret'   => env('RECAPTCHA_SECRET_KEY'),
-                'response' => $recaptchaResponse,
-                'remoteip' => $request->ip(),
-            ]);
+                $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                    'secret'   => $recaptchaSecret,
+                    'response' => $recaptchaResponse,
+                    'remoteip' => $request->ip(),
+                ]);
 
-            $body = $response->json();
-            if (!($body['success'] ?? false)) {
-                return response()->json([
-                    'status'  => 'error',
-                    'message' => 'reCAPTCHA verification failed!',
-                    'url'     => url()->previous()
-                ], 422);
+                $body = $response->json();
+                if (!($body['success'] ?? false)) {
+                    return response()->json([
+                        'status'  => 'error',
+                        'message' => 'reCAPTCHA verification failed!',
+                        'url'     => url()->previous()
+                    ], 422);
+                }
             }
 
             $data = $request->validated();
             $dataInfo = $this->repository->create($data);
             if ($dataInfo) {
+                $siteInfo = SiteInfo::first();
+                $adminEmail = $siteInfo?->email ?: config('mail.from.address');
+                $siteName = $siteInfo?->name ?: config('app.name');
 
-                /* -------------------------
-             * 1) ADMIN RECEIVES MAIL
-             * -------------------------
-             */
-                Mail::send('website.layouts.email.contact_admin', ['data' => $data], function ($message) {
-                    $message->to('info@uniqueprime.com.bd')
-                        ->subject('New Contact Inquiry Received');
-                });
+                if (!empty($adminEmail)) {
+                    Mail::send('website.layouts.email.contact_admin', ['data' => $data], function ($message) use ($adminEmail) {
+                        $message->to($adminEmail)
+                            ->subject('New Contact Inquiry Received');
+                    });
+                }
 
-                /* -------------------------
-             * 2) AUTO REPLY TO CUSTOMER
-             * -------------------------
-             */
-                Mail::send('website.layouts.email.contact_customer_reply', ['data' => $data], function ($message) use ($data) {
+                Mail::send('website.layouts.email.contact_customer_reply', ['data' => $data], function ($message) use ($data, $siteName) {
                     $message->to($data['contact_email'])
-                        ->subject('Thank you for contacting Unique Prime Engineering Solutions');
+                        ->subject('Thank you for contacting ' . $siteName);
                 });
 
 

@@ -9,8 +9,8 @@
 @section('content')
 
     <main><!--====== Start Page Banner ======-->
-          <section class="page-banner bg_cover"
-            style="background-image: url({{ $banner && $banner->banner ? asset($banner->banner) : asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+        @if($banner && $banner->banner)
+        <section class="page-banner bg_cover" style="background-image: url('{{ asset($banner->banner) }}');">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
@@ -27,6 +27,7 @@
                 </div>
             </div>
         </section>
+        @endif
 
         <!--====== End Page Banner ======-->
         <section class="agricko-service-sec pt-80 pb-100">
@@ -113,7 +114,7 @@
 @push('schema')
     <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Our Activities",
   "description": "Explore our industries activities including power plant, health & pharma, educations, cements, electrical testing, and calibration services.",

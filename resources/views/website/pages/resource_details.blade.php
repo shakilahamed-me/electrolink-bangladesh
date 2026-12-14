@@ -9,8 +9,7 @@
 @section('content')
 
     <main><!--====== Start Page Banner ======-->
-        <section class="page-banner bg_cover"
-            style="background-image: url({{ asset('frontend/images/innerpage/bg/page-banner.jpg') }});">
+        <section class="page-banner bg_cover">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
@@ -116,7 +115,7 @@
 @push('schema')
     <script type="application/ld+json">
 {
-    "@context": "http://schema.org",
+    "@@context": "http://schema.org",
     "@type": "BlogPosting",
     "headline": "{{ $blogInfo->title }}",
     "description": "{{ $blogInfo->meta_description }}",

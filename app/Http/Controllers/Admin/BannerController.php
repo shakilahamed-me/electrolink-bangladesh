@@ -75,6 +75,7 @@ class BannerController extends BaseController
         try {
 
             $data = $request->validated();
+            $data['target_url'] = BannerRepository::normalizeTargetUrl($data['target_url'] ?? '');
 
             if ($request->hasFile('banner'))
                 $data['banner']     = $this->imageUpload($request->file('banner'), 'banner');
@@ -132,6 +133,7 @@ class BannerController extends BaseController
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            $data['target_url'] = BannerRepository::normalizeTargetUrl($data['target_url'] ?? '');
             if ($request->hasFile('banner'))
                 $data['banner'] = $this->imageUpload($request->file('banner'), 'banner');
 

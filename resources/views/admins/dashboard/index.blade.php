@@ -1,445 +1,518 @@
 @extends('admins.layouts.master')
 @section('title', 'Dashboard')
 
+@section('content')
 @php
-    $totalProducts   = \App\Models\Product::whereNull('deleted_at')->count();
-    $totalCategories = \App\Models\Category::whereNull('deleted_at')->count();
-    $totalBrands     = \App\Models\Brand::count();
-    $totalBlogs      = \App\Models\Blog::whereNull('deleted_at')->count();
-    $totalFaqs       = \App\Models\Faq::count();
-    $totalSliders    = \App\Models\Slider::whereNull('deleted_at')->count();
-    $totalContacts   = \App\Models\ContactUs::count();
-    $totalPartners   = \App\Models\Partner::count();
+    $adminUser = auth('admin')->user();
+    $adminName = trim(($adminUser->first_name ?? '') . ' ' . ($adminUser->last_name ?? '')) ?: 'Admin';
 
-    $productCats  = \App\Models\Category::where('module','Product')->where('type','Main')->whereNull('deleted_at')->where('status','Active')->count();
-    $industryCats = \App\Models\Category::where('module','Industry')->where('type','Main')->whereNull('deleted_at')->where('status','Active')->count();
-    $solutionCats = \App\Models\Category::where('module','Solution')->where('type','Main')->whereNull('deleted_at')->where('status','Active')->count();
-    $resourceCats = \App\Models\Category::where('module','Resource')->where('type','Main')->whereNull('deleted_at')->where('status','Active')->count();
-    $subCats      = \App\Models\Category::where('type','Sub')->whereNull('deleted_at')->where('status','Active')->count();
-    $childCats    = \App\Models\Category::where('type','Child')->whereNull('deleted_at')->where('status','Active')->count();
+    $kpiCards = [
+        ['label' => 'Products',   'count' => $stats['products'],   'icon' => 'box',          'accent' => '#2563eb', 'bg' => '#eff6ff', 'url' => route('admin.product.index')],
+        ['label' => 'Industries', 'count' => $stats['industries'], 'icon' => 'layers',       'accent' => '#0891b2', 'bg' => '#ecfeff', 'url' => route('admin.industries.index')],
+        ['label' => 'Solutions',  'count' => $stats['solutions'],  'icon' => 'check-square', 'accent' => '#7c3aed', 'bg' => '#f5f3ff', 'url' => route('admin.solutions.index')],
+        ['label' => 'Services',   'count' => $stats['services'],   'icon' => 'server',       'accent' => '#059669', 'bg' => '#ecfdf5', 'url' => route('admin.service.index')],
+        ['label' => 'Brands',     'count' => $stats['brands'],     'icon' => 'award',        'accent' => '#d97706', 'bg' => '#fffbeb', 'url' => route('admin.brand.index')],
+        ['label' => 'Inquiries',  'count' => $stats['inquiries'],  'icon' => 'mail',         'accent' => '#dc2626', 'bg' => '#fef2f2', 'url' => route('admin.contactUs.index')],
+    ];
 
-    $recentProducts = \App\Models\Product::whereNull('deleted_at')->latest()->take(6)->get();
-    $recentBlogs    = \App\Models\Blog::whereNull('deleted_at')->latest()->take(5)->get();
-    $recentContacts = \App\Models\ContactUs::latest()->take(5)->get();
+    $quickLinks = [
+        ['label' => 'Hero Sliders',     'icon' => 'sliders',   'url' => route('admin.slider.index')],
+        ['label' => 'Why Choose Us',    'icon' => 'star',      'url' => route('admin.why-it-matter.index')],
+        ['label' => 'Partners',         'icon' => 'users',     'url' => route('admin.partner.index')],
+        ['label' => 'Gallery',          'icon' => 'image',     'url' => route('admin.gallery.index')],
+        ['label' => 'About Us',         'icon' => 'info',      'url' => route('admin.aboutUs.index')],
+        ['label' => 'Our Business',     'icon' => 'briefcase', 'url' => route('admin.ourBusiness.index')],
+        ['label' => 'Page Banners',     'icon' => 'layout',    'url' => route('admin.banner.index')],
+        ['label' => 'Site Settings',    'icon' => 'settings',  'url' => route('admin.siteInfo.index')],
+    ];
 @endphp
 
-@section('content')
-<div class="db-wrap">
-
-    {{-- Welcome Banner --}}
-    <div class="db-banner">
-        <div class="db-banner-left">
-            <h5 class="db-banner-title">Welcome back, {{ auth('admin')->user()->name ?? 'Admin' }} 👋</h5>
-            <p class="db-banner-sub">Here's your platform overview for today.</p>
+<div class="db-shell">
+    {{-- Header Welcome Card --}}
+    <div class="db-hero">
+        <div>
+            <div class="db-hero-kicker">
+                <i data-feather="calendar" style="width:13px;height:13px;"></i>
+                <span>{{ now()->format('l, d M Y') }}</span>
+            </div>
+            <h3 class="db-hero-title">Welcome back, {{ $adminName }}</h3>
+            <p class="db-hero-sub">Manage your products, solutions, website pages, and customer inquiries from one clean place.</p>
         </div>
-        <div class="db-banner-date">
-            <i class="far fa-calendar-alt"></i> {{ now()->format('D, d M Y') }}
+        <div class="db-hero-actions">
+            <a href="{{ route('admin.product.create') }}" class="btn btn-primary db-btn">
+                <i data-feather="plus" style="width:15px;height:15px;"></i> Add Product
+            </a>
+            <a href="{{ route('admin.contactUs.index') }}" class="btn btn-outline-secondary db-btn">
+                <i data-feather="mail" style="width:15px;height:15px;"></i> Inquiries
+            </a>
         </div>
     </div>
 
-    {{-- Stats Row --}}
-    <div class="row" style="margin: 0 -8px 24px;">
-        @php
-        $cards = [
-            ['label'=>'Products',   'val'=>$totalProducts,   'icon'=>'fa-box-open',        'clr'=>'#72a536','lite'=>'#eef5e6','url'=>route('admin.product.index')],
-            ['label'=>'Categories', 'val'=>$totalCategories, 'icon'=>'fa-tags',            'clr'=>'#3b82f6','lite'=>'#eff6ff','url'=>route('admin.category.main.index')],
-            ['label'=>'Brands',     'val'=>$totalBrands,     'icon'=>'fa-certificate',     'clr'=>'#f59e0b','lite'=>'#fffbeb','url'=>route('admin.brand.index')],
-            ['label'=>'Blogs',      'val'=>$totalBlogs,      'icon'=>'fa-newspaper',       'clr'=>'#8b5cf6','lite'=>'#f5f3ff','url'=>route('admin.blog.index')],
-            ['label'=>'FAQs',       'val'=>$totalFaqs,       'icon'=>'fa-question-circle', 'clr'=>'#ef4444','lite'=>'#fef2f2','url'=>route('admin.faq.index')],
-            ['label'=>'Sliders',    'val'=>$totalSliders,    'icon'=>'fa-images',          'clr'=>'#06b6d4','lite'=>'#ecfeff','url'=>route('admin.slider.index')],
-            ['label'=>'Contacts',   'val'=>$totalContacts,   'icon'=>'fa-envelope',        'clr'=>'#f97316','lite'=>'#fff7ed','url'=>'#'],
-            ['label'=>'Partners',   'val'=>$totalPartners,   'icon'=>'fa-handshake',       'clr'=>'#10b981','lite'=>'#ecfdf5','url'=>route('admin.partner.index')],
-        ];
-        @endphp
-
-        @foreach($cards as $c)
-        <div class="col-6 col-sm-6 col-md-3" style="padding: 0 8px; margin-bottom: 16px;">
-            <a href="{{ $c['url'] }}" class="db-stat-card">
-                <div class="db-stat-icon" style="background:{{ $c['lite'] }}; color:{{ $c['clr'] }};">
-                    <i class="fas {{ $c['icon'] }}"></i>
-                </div>
-                <div class="db-stat-body">
-                    <div class="db-stat-num" style="color:{{ $c['clr'] }};">{{ number_format($c['val']) }}</div>
-                    <div class="db-stat-lbl">{{ $c['label'] }}</div>
-                </div>
-                <div class="db-stat-arr" style="color:{{ $c['clr'] }};">
-                    <i class="fas fa-arrow-right"></i>
-                </div>
-            </a>
-        </div>
+    {{-- KPI Summary Grid --}}
+    <div class="row db-row">
+        @foreach ($kpiCards as $card)
+            <div class="col-6 col-md-4 col-xl-2 db-col">
+                <a href="{{ $card['url'] }}" class="db-kpi">
+                    <div class="db-kpi-top">
+                        <span class="db-kpi-icon" style="background: {{ $card['bg'] }}; color: {{ $card['accent'] }};">
+                            <i data-feather="{{ $card['icon'] }}"></i>
+                        </span>
+                        <i data-feather="arrow-up-right" class="db-kpi-arrow"></i>
+                    </div>
+                    <div class="db-kpi-num">{{ number_format($card['count']) }}</div>
+                    <div class="db-kpi-label">{{ $card['label'] }}</div>
+                </a>
+            </div>
         @endforeach
     </div>
 
-    {{-- Charts Row --}}
-    <div class="row" style="margin: 0 -8px 24px;">
-        <div class="col-md-7" style="padding: 0 8px; margin-bottom: 16px;">
-            <div class="db-card">
-                <div class="db-card-hd">
-                    <span><i class="fas fa-chart-bar" style="color:#72a536;"></i> Category Breakdown</span>
-                </div>
-                <div class="db-card-bd">
-                    <canvas id="catBarChart" style="max-height:230px;"></canvas>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-5" style="padding: 0 8px; margin-bottom: 16px;">
-            <div class="db-card">
-                <div class="db-card-hd">
-                    <span><i class="fas fa-chart-pie" style="color:#72a536;"></i> Content Mix</span>
-                </div>
-                <div class="db-card-bd" style="display:flex; align-items:center; justify-content:center;">
-                    <canvas id="contentDonut" style="max-height:230px;"></canvas>
-                </div>
+    {{-- Quick Links Strip --}}
+    <div class="db-panel mb-3">
+        <div class="db-quick-wrap">
+            <span class="db-quick-title">Quick Access</span>
+            <div class="db-quick-list">
+                @foreach ($quickLinks as $item)
+                    <a href="{{ $item['url'] }}" class="db-quick-chip">
+                        <i data-feather="{{ $item['icon'] }}" style="width:14px;height:14px;"></i>
+                        <span>{{ $item['label'] }}</span>
+                    </a>
+                @endforeach
             </div>
         </div>
     </div>
 
-    {{-- Tables Row --}}
-    <div class="row" style="margin: 0 -8px 24px;">
-        <div class="col-md-7" style="padding: 0 8px; margin-bottom: 16px;">
-            <div class="db-card">
-                <div class="db-card-hd">
-                    <span><i class="fas fa-box-open" style="color:#72a536;"></i> Recent Products</span>
-                    <a href="{{ route('admin.product.index') }}" class="db-link-all">View All <i class="fas fa-arrow-right"></i></a>
+    {{-- Recent Activity Grid --}}
+    <div class="row db-row">
+        {{-- Recent Products --}}
+        <div class="col-lg-7 db-col">
+            <div class="db-panel h-100">
+                <div class="db-panel-head">
+                    <div>
+                        <h5 class="db-panel-title">Recent Products</h5>
+                        <span class="db-panel-sub">Latest added catalog items</span>
+                    </div>
+                    <a href="{{ route('admin.product.index') }}" class="db-panel-link">View all</a>
                 </div>
-                <div class="db-card-bd" style="padding:0;">
-                    <table class="db-table">
+                <div class="table-responsive">
+                    <table class="db-clean-table">
                         <thead>
                             <tr>
                                 <th>Product</th>
+                                <th>Category</th>
                                 <th>Status</th>
+                                <th class="text-right">Action</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse($recentProducts as $product)
-                            <tr>
-                                <td>
-                                    <div style="display:flex; align-items:center; gap:10px;">
-                                        <img src="{{ asset($product->thumbnail) }}" alt="" class="db-thumb">
-                                        <span>{{ Str::limit($product->name, 35) }}</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <span class="db-badge" style="{{ $product->status == 'Active' ? 'background:#eef5e6;color:#72a536;' : 'background:#f5f5f5;color:#999;' }}">
-                                        {{ $product->status }}
-                                    </span>
-                                </td>
-                            </tr>
+                            @forelse ($recentProducts as $product)
+                                <tr>
+                                    <td>
+                                        <div class="db-prod-cell">
+                                            <img src="{{ $product->thumbnail ?: imageNotFound() }}"
+                                                 alt="{{ $product->name }}"
+                                                 class="db-prod-thumb"
+                                                 onerror="this.onerror=null;this.src='{{ imageNotFound() }}';">
+                                            <span class="db-prod-name">{{ Str::limit($product->name, 36) }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-muted">{{ Str::limit($product->categoryName ?: '—', 22) }}</td>
+                                    <td>
+                                        <span class="db-pill {{ $product->status === 'Active' ? 'is-active' : 'is-inactive' }}">
+                                            {{ $product->status ?? 'Active' }}
+                                        </span>
+                                    </td>
+                                    <td class="text-right">
+                                        <a href="{{ route('admin.product.edit', $product->id) }}" class="db-icon-btn" title="Edit">
+                                            <i data-feather="edit-2" style="width:14px;height:14px;"></i>
+                                        </a>
+                                    </td>
+                                </tr>
                             @empty
-                            <tr><td colspan="2" style="text-align:center;color:#aaa;padding:24px;">No products yet</td></tr>
+                                <tr>
+                                    <td colspan="4" class="db-empty">No products added yet.</td>
+                                </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
-        <div class="col-md-5" style="padding: 0 8px; margin-bottom: 16px;">
-            <div class="db-card">
-                <div class="db-card-hd">
-                    <span><i class="fas fa-envelope" style="color:#72a536;"></i> Recent Contacts</span>
-                </div>
-                <div class="db-card-bd" style="padding:0;">
-                    @forelse($recentContacts as $contact)
-                    <div class="db-contact-row">
-                        <div class="db-contact-av">{{ strtoupper(substr($contact->contact_name ?? 'U', 0, 1)) }}</div>
-                        <div style="flex:1; min-width:0;">
-                            <div class="db-contact-name">{{ Str::limit($contact->contact_name ?? '-', 18) }}</div>
-                            <div class="db-contact-email">{{ Str::limit($contact->contact_email ?? '-', 25) }}</div>
-                        </div>
-                        <div class="db-contact-dt">{{ $contact->created_at?->format('d M') }}</div>
+
+        {{-- Recent Inquiries --}}
+        <div class="col-lg-5 db-col">
+            <div class="db-panel h-100">
+                <div class="db-panel-head">
+                    <div>
+                        <h5 class="db-panel-title">Recent Inquiries</h5>
+                        <span class="db-panel-sub">Latest contact form submissions</span>
                     </div>
+                    <a href="{{ route('admin.contactUs.index') }}" class="db-panel-link">View all</a>
+                </div>
+                <div class="db-inquiry-list">
+                    @forelse ($recentInquiries as $inquiry)
+                        <div class="db-inquiry-item">
+                            <div class="db-inquiry-avatar">
+                                {{ strtoupper(substr($inquiry->contact_name ?? 'U', 0, 1)) }}
+                            </div>
+                            <div class="db-inquiry-body">
+                                <div class="db-inquiry-top">
+                                    <span class="db-inquiry-name">{{ Str::limit($inquiry->contact_name ?? 'Unknown', 24) }}</span>
+                                    <span class="db-inquiry-date">{{ $inquiry->created_at?->format('d M') ?? '' }}</span>
+                                </div>
+                                <div class="db-inquiry-meta">
+                                    {{ Str::limit($inquiry->contact_subject ?: ($inquiry->contact_email ?? '-'), 38) }}
+                                </div>
+                            </div>
+                        </div>
                     @empty
-                    <div style="text-align:center;color:#aaa;padding:24px;">No messages yet</div>
+                        <div class="db-empty">No inquiries received yet.</div>
                     @endforelse
                 </div>
             </div>
         </div>
     </div>
-
-    {{-- Recent Blogs --}}
-    <div class="row" style="margin: 0 -8px;">
-        <div class="col-12" style="padding: 0 8px;">
-            <div class="db-card">
-                <div class="db-card-hd">
-                    <span><i class="fas fa-newspaper" style="color:#72a536;"></i> Recent Blogs</span>
-                    <a href="{{ route('admin.blog.index') }}" class="db-link-all">View All <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="db-card-bd" style="padding:0;">
-                    <table class="db-table">
-                        <thead>
-                            <tr>
-                                <th>Blog</th>
-                                <th style="white-space:nowrap;">Published</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($recentBlogs as $blog)
-                            <tr>
-                                <td>
-                                    <div style="display:flex; align-items:center; gap:10px;">
-                                        <img src="{{ asset($blog->image) }}" alt="" class="db-thumb">
-                                        <span>{{ Str::limit($blog->title, 60) }}</span>
-                                    </div>
-                                </td>
-                                <td style="color:#999; font-size:12px; white-space:nowrap;">{{ $blog->created_at?->format('d M Y') }}</td>
-                            </tr>
-                            @empty
-                            <tr><td colspan="2" style="text-align:center;color:#aaa;padding:24px;">No blogs yet</td></tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-
 </div>
 @endsection
 
 @push('css')
-<!-- Chart.js loaded in head to ensure availability -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-/* === Core Layout === */
-.db-wrap {
-    padding: 20px 24px;
-    min-height: 100vh;
-    background: #f4f5f7;
+.db-shell {
+    padding: 4px 4px 16px;
 }
 
-/* === Welcome Banner === */
-.db-banner {
+/* Hero Card */
+.db-hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
-    background: linear-gradient(135deg, #1e3a1e 0%, #2d6b1b 55%, #72a536 100%);
-    border-radius: 12px;
-    padding: 22px 26px;
-    margin-bottom: 24px;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e6ebf1;
+    border-left: 4px solid var(--brand-primary, #F28E2C);
+    border-radius: 0;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
-.db-banner-title {
-    font-size: 18px;
+.db-hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+.db-hero-title {
+    font-size: 20px;
     font-weight: 700;
-    color: #fff;
+    color: #0f172a;
     margin: 0 0 4px;
 }
-.db-banner-sub {
+.db-hero-sub {
     font-size: 13px;
-    color: rgba(255,255,255,0.7);
+    color: #64748b;
     margin: 0;
 }
-.db-banner-date {
-    font-size: 13px;
-    color: rgba(255,255,255,0.85);
-    background: rgba(255,255,255,0.15);
-    padding: 7px 16px;
-    border-radius: 20px;
-    white-space: nowrap;
-}
-
-/* === Stat Card === */
-.db-stat-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: #fff;
-    border-radius: 10px;
-    padding: 16px 14px;
-    text-decoration: none !important;
-    border: 1px solid #eee;
-    box-shadow: 0 1px 5px rgba(0,0,0,0.06);
-    transition: all 0.25s;
-    position: relative;
-}
-.db-stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
-}
-.db-stat-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-}
-.db-stat-body { flex: 1; min-width: 0; }
-.db-stat-num {
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1;
-    margin-bottom: 3px;
-}
-.db-stat-lbl {
-    font-size: 11px;
-    color: #999;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-}
-.db-stat-arr {
-    font-size: 11px;
-    opacity: 0.5;
-    transition: all 0.25s;
-}
-.db-stat-card:hover .db-stat-arr {
-    opacity: 1;
-    transform: translateX(3px);
-}
-
-/* === Card === */
-.db-card {
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid #eee;
-    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
-    overflow: hidden;
-}
-.db-card-hd {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 18px;
-    border-bottom: 1px solid #f3f3f3;
-    font-size: 14px;
-    font-weight: 600;
-    color: #333;
-}
-.db-card-bd { padding: 16px 18px; }
-.db-link-all {
-    font-size: 12px;
-    font-weight: 600;
-    color: #72a536;
-    text-decoration: none;
-}
-.db-link-all:hover { color: #5a8a2a; text-decoration: none; }
-
-/* === Table === */
-.db-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-.db-table thead th {
-    font-size: 11px;
-    text-transform: uppercase;
-    color: #aaa;
-    font-weight: 600;
-    padding: 9px 16px;
-    background: #fafafa;
-    border-bottom: 1px solid #f0f0f0;
-    letter-spacing: 0.4px;
-}
-.db-table tbody td {
-    padding: 10px 16px;
-    font-size: 13px;
-    color: #444;
-    border-bottom: 1px solid #f8f8f8;
-    vertical-align: middle;
-}
-.db-table tbody tr:last-child td { border-bottom: none; }
-.db-table tbody tr:hover td { background: #f8fff3; }
-.db-thumb {
-    width: 36px;
-    height: 36px;
-    border-radius: 7px;
-    object-fit: cover;
-    border: 1px solid #eee;
-    flex-shrink: 0;
-}
-.db-badge {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 20px;
-    white-space: nowrap;
-}
-
-/* === Contact Rows === */
-.db-contact-row {
+.db-hero-actions {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 16px;
-    border-bottom: 1px solid #f8f8f8;
+    flex-wrap: wrap;
 }
-.db-contact-row:last-child { border-bottom: none; }
-.db-contact-row:hover { background: #f8fff3; }
-.db-contact-av {
-    width: 34px;
-    height: 34px;
+.db-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 9px 16px !important;
+}
+
+/* Grid helpers */
+.db-row {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+.db-col {
+    padding-left: 8px;
+    padding-right: 8px;
+    margin-bottom: 16px;
+}
+
+/* KPI Cards */
+.db-kpi {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #e6ebf1;
+    border-radius: 0;
+    padding: 16px;
+    text-decoration: none !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    height: 100%;
+}
+.db-kpi:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+.db-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.db-kpi-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.db-kpi-icon svg {
+    width: 18px;
+    height: 18px;
+}
+.db-kpi-arrow {
+    width: 15px;
+    height: 15px;
+    color: #94a3b8;
+    transition: transform 0.18s ease, color 0.18s ease;
+}
+.db-kpi:hover .db-kpi-arrow {
+    color: #334155;
+    transform: translate(2px, -2px);
+}
+.db-kpi-num {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+.db-kpi-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+/* Panels */
+.db-panel {
+    background: #ffffff;
+    border: 1px solid #e6ebf1;
+    border-radius: 0;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    overflow: hidden;
+}
+.db-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.db-panel-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0;
+}
+.db-panel-sub {
+    font-size: 12px;
+    color: #94a3b8;
+}
+.db-panel-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-primary, #F28E2C);
+    text-decoration: none;
+}
+.db-panel-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* Quick Access */
+.db-quick-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+}
+.db-quick-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    white-space: nowrap;
+}
+.db-quick-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.db-quick-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #334155 !important;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.db-quick-chip:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e40af !important;
+}
+
+/* Clean Table */
+.db-clean-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.db-clean-table thead th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    background: #f8fafc;
+    padding: 10px 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.db-clean-table tbody td {
+    padding: 11px 18px;
+    font-size: 13px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+.db-clean-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.db-clean-table tbody tr:hover td {
+    background: #f8fafc;
+}
+.db-prod-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.db-prod-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 0;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex-shrink: 0;
+}
+.db-prod-name {
+    font-weight: 500;
+    color: #0f172a;
+}
+.db-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 0;
+    font-size: 11px;
+    font-weight: 600;
+}
+.db-pill.is-active {
+    background: #ecfdf5;
+    color: #047857;
+}
+.db-pill.is-inactive {
+    background: #f1f5f9;
+    color: #64748b;
+}
+.db-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 0;
+    color: #475569 !important;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: all 0.15s ease;
+}
+.db-icon-btn:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff !important;
+}
+
+/* Inquiries */
+.db-inquiry-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.db-inquiry-item:last-child {
+    border-bottom: none;
+}
+.db-inquiry-avatar {
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #72a536, #4e7a25);
-    color: #fff;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 13px;
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
-    font-weight: 700;
     flex-shrink: 0;
 }
-.db-contact-name { font-size: 13px; font-weight: 600; color: #333; margin-bottom: 1px; }
-.db-contact-email { font-size: 11px; color: #aaa; }
-.db-contact-dt { font-size: 11px; color: #bbb; white-space: nowrap; margin-left: auto; }
+.db-inquiry-body {
+    flex: 1;
+    min-width: 0;
+}
+.db-inquiry-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.db-inquiry-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+}
+.db-inquiry-date {
+    font-size: 11px;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+.db-inquiry-meta {
+    font-size: 12px;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.db-empty {
+    text-align: center;
+    padding: 28px 16px;
+    color: #94a3b8;
+    font-size: 13px;
+}
 </style>
-@endpush
-
-@push('js')
-<script>
-window.onload = function() {
-    // Bar Chart
-    var barCtx = document.getElementById('catBarChart');
-    if (barCtx) {
-        new Chart(barCtx.getContext('2d'), {
-            type: 'bar',
-            data: {
-                labels: ['Products', 'Industries', 'Solutions', 'Resources', 'Sub Cats', 'Child Cats'],
-                datasets: [{
-                    label: 'Count',
-                    data: [{{ $productCats }}, {{ $industryCats }}, {{ $solutionCats }}, {{ $resourceCats }}, {{ $subCats }}, {{ $childCats }}],
-                    backgroundColor: ['rgba(114,165,54,.75)','rgba(59,130,246,.75)','rgba(245,158,11,.75)','rgba(139,92,246,.75)','rgba(6,182,212,.75)','rgba(239,68,68,.75)'],
-                    borderColor:     ['#72a536','#3b82f6','#f59e0b','#8b5cf6','#06b6d4','#ef4444'],
-                    borderWidth: 1,
-                    borderRadius: 6,
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: { legend: { display: false } },
-                scales: {
-                    y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#f5f5f5' } },
-                    x: { grid: { display: false } }
-                }
-            }
-        });
-    }
-
-    // Donut Chart
-    var donutCtx = document.getElementById('contentDonut');
-    if (donutCtx) {
-        new Chart(donutCtx.getContext('2d'), {
-            type: 'doughnut',
-            data: {
-                labels: ['Products', 'Blogs', 'Brands', 'FAQs'],
-                datasets: [{
-                    data: [{{ $totalProducts }}, {{ $totalBlogs }}, {{ $totalBrands }}, {{ $totalFaqs }}],
-                    backgroundColor: ['#72a536','#8b5cf6','#f59e0b','#ef4444'],
-                    borderColor: '#fff',
-                    borderWidth: 3,
-                    hoverOffset: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                cutout: '65%',
-                plugins: {
-                    legend: { position: 'bottom', labels: { padding: 14, usePointStyle: true, font: { size: 12 } } }
-                }
-            }
-        });
-    }
-};
-</script>
 @endpush

@@ -9,7 +9,7 @@
 @push('style')
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [{
     "@type": "ListItem",
@@ -99,7 +99,7 @@
 @push('schema')
     <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
+  "@@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Products",
   "description": "{{ $categoryInfo->meta_description ?? 'Explore our wide range of products.' }}",

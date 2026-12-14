@@ -16,7 +16,7 @@
             <div class="row" id="basic-table">
                 <div class="col-12">
                     <div class="card-body">
-                        <form action="{{ route('admin.admin.update') }}" method="POST" enctype="multipart/form-data">
+                        <form id="ajax_form" action="{{ route('admin.admin.update') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <input type="hidden" name="id" value="{{ $dataInfo->id }}">
                             <div class="row">
@@ -79,7 +79,7 @@
 
                             </div>
                             <div class="col-12 d-flex flex-row-reverse">
-                                <button type="submit" class="btn btn-primary">Update Admin</button>
+                                <button type="submit" id="save-btn" class="btn btn-primary">Update Admin</button>
                                 <a href="{{ route('admin.admin.index') }}" class="btn btn-secondary mr-1">Cancel</a>
                             </div>
                         </form>

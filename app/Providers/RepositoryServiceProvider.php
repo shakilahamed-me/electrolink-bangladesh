@@ -16,7 +16,6 @@ class RepositoryServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->bind(\App\Interfaces\HomeFaqInterface::class, \App\Repositories\HomeFaqRepository::class);
-        $this->app->bind(\App\Interfaces\HomeAboutInterface::class, \App\Repositories\HomeAboutRepository::class);
     }
 
     /**
