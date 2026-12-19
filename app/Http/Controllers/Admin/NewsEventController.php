@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\Admin;
 use App\Http\Requests\NewsEventRequest;
 use App\Repositories\NewsEventRepository;
 
@@ -91,7 +92,9 @@ class NewsEventController extends Controller
             if ($dataInfo && $this->storeDescription($dataInfo->id, 'newsevents', $request->description ?? '', 'newsevent')) {
                 $message = 'Newsevent Created Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'newsevents', $message);
-                $url = (auth('admin')->user()->can('newsevent-List')) ? route('admin.newsevent.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('newsevent-List')) ? route('admin.newsevent.index') : null;
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
             } else {
@@ -134,7 +137,9 @@ class NewsEventController extends Controller
             if ($dataInfo && $this->storeDescription($dataInfo->id, 'newsevents', $request->content ?? '', 'newsevent')) {
                 $message = 'newsevent Updated Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'newsevents', $message);
-                $url = (auth('admin')->user()->can('newsevent-List')) ? route('admin.newsevent.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('newsevent-List')) ? route('admin.newsevent.index') : null;
 
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);

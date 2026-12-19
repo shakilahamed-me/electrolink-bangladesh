@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use Illuminate\Routing\Controller as BaseController;
+use App\Models\Admin;
 use App\Repositories\FooterMenuRepository;
 use App\Http\Requests\FooterMenuRequest;
 use Illuminate\Http\JsonResponse;
@@ -86,7 +87,9 @@ class FooterMenuController extends BaseController
             {
                 $message = 'FooterMenu Created Successfully';
                 $this->storeAdminWorkLog($dataInfo->id,'footer_menus',$message);
-                $url = (auth('admin')->user()->can('FooterMenu-List')) ? route('admin.footerMenu.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('FooterMenu-List')) ? route('admin.footerMenu.index') : null;
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
             } else {
@@ -133,7 +136,9 @@ class FooterMenuController extends BaseController
            {
                $message = 'FooterMenu Updated Successfully';
                $this->storeAdminWorkLog($dataInfo->id,'footer_menus',$message);
-               $url = (auth('admin')->user()->can('FooterMenu-List')) ? route('admin.footerMenu.index') : null;
+               /** @var Admin|null $admin */
+               $admin = auth('admin')->user();
+               $url = ($admin && $admin->can('FooterMenu-List')) ? route('admin.footerMenu.index') : null;
                DB::commit();
                return response()->json($this->successResponse($message, $url, null), 200);
            } else {

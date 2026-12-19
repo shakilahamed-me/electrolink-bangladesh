@@ -2,13 +2,19 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Traits\SystemTrait;
+use Exception;
 use Illuminate\Routing\Controller as BaseController;
 use App\Repositories\PermissionRepository;
 use App\Http\Requests\PermissionRequest;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
 class PermissionController extends BaseController
 {
+    use SystemTrait;
+
+    protected $repository;
 
     public function __construct(PermissionRepository $repository)
     {

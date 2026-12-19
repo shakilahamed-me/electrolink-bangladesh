@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Traits\SystemTrait;
+use Exception;
 use Illuminate\Routing\Controller as BaseController;
 use App\Repositories\RoleRepository;
 use App\Http\Requests\RoleRequest;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
 class RoleController extends BaseController
 {
+    use SystemTrait;
 
     protected $repository;
     
@@ -39,9 +43,10 @@ class RoleController extends BaseController
         if(request()->filled('phone'))
             $query->whereLike('phone',request()->phone.'%');
 
+        /** @var \Illuminate\Pagination\LengthAwarePaginator $datas */
         $datas=$query->paginate(20);
 
-        $formatedDatas = $datas->map(function ($data) {
+        $formatedDatas = $datas->getCollection()->map(function ($data) {
             $data->hasRoute = true;
             $data->editUrl = route('admin.role.edit',['id'=>$data->id]);
             $data->statusChangeUrl = route('admin.role.status.change',['id'=>$data->id,'status'=>($data->status=='Active')?'Inactive':'Active']);

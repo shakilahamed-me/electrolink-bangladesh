@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Website;
 
+use Exception;
 use Illuminate\View\View;
 use App\Traits\SystemTrait;
 use Illuminate\Http\Request;

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use Illuminate\Routing\Controller as BaseController;
+use App\Models\Admin;
 use App\Repositories\ModuleRepository;
 use App\Http\Requests\ModuleRequest;
 use App\Repositories\PermissionRepository;
@@ -190,7 +191,9 @@ class ModuleController extends BaseController
 
                 DB::commit();
 
-                $url=(auth('admin')->user()->can('Module-List')) ? route('module.index'):null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url=($admin && $admin->can('Module-List')) ? route('module.index'):null;
 
                 return response()->json($this->successResponse($message,null,null),200);
             }

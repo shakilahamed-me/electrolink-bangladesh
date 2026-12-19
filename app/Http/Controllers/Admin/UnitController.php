@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin;
 use App\Http\Requests\UnitRequest;
 use App\Repositories\UnitRepository;
 use App\Traits\SystemTrait;
@@ -81,7 +82,9 @@ class UnitController extends Controller
             {
                 $message = 'Unit Created Successfully';
                 $this->storeAdminWorkLog($dataInfo->id,'footer_menus',$message);
-                $url = (auth('admin')->user()->can('Unit-List')) ? route('admin.unit.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('Unit-List')) ? route('admin.unit.index') : null;
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
             } else {
@@ -126,7 +129,9 @@ class UnitController extends Controller
            {
                $message = 'Unit Updated Successfully';
                $this->storeAdminWorkLog($dataInfo->id,'footer_menus',$message);
-               $url = (auth('admin')->user()->can('Unit-List')) ? route('admin.unit.index') : null;
+               /** @var Admin|null $admin */
+               $admin = auth('admin')->user();
+               $url = ($admin && $admin->can('Unit-List')) ? route('admin.unit.index') : null;
                DB::commit();
                return response()->json($this->successResponse($message, $url, null), 200);
            } else {

@@ -35,9 +35,10 @@ class PartnerController extends BaseController
         if(request()->filled('name'))
             $query->where('name','like',request()->name.'%');
 
+        /** @var \Illuminate\Pagination\LengthAwarePaginator $datas */
         $datas = $query->paginate(20);
 
-        $formatedDatas = $datas->map(function ($data) {
+        $formatedDatas = $datas->getCollection()->map(function ($data) {
             $data->hasRoute = true;
             $data->routes=[
                 [
