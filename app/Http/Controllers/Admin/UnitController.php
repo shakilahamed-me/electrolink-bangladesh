@@ -206,9 +206,4 @@ class UnitController extends Controller
             return response()->json($this->errorResponse($message, $url, null), 200);
         }
     }
-    function loadChildUnit() : JsonResponse {
-
-        $dataList=$this->repository->getChildCategories(request()->dataId);
-        return response()->json($dataList);
-    }
 }

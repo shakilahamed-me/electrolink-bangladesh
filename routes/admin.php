@@ -29,7 +29,6 @@ use App\Http\Controllers\Admin\SystemLogController;
 use App\Http\Controllers\Admin\FooterMenuController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\IndustriesController;
-use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\VisitorLogController;
 use App\Http\Controllers\Admin\SystemErrorLogController;
 use App\Http\Controllers\Admin\SolutionsController;
@@ -114,24 +113,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
     });
 
 
-
-    // for permission entry
-    Route::group(['prefix' => 'permission', 'as' => 'permission.'], function () {
-
-        Route::get('/', [PermissionController::class, 'index'])->name('index');
-
-        Route::get('/status/change', [PermissionController::class, 'changeStatus'])->name('status.change');
-
-        Route::get('/{id}/edit', [PermissionController::class, 'edit'])->name('edit');
-
-        Route::post('/update', [PermissionController::class, 'update'])->name('update');
-
-        Route::post('/', [PermissionController::class, 'store'])->name('store');
-
-        Route::get('/create', [PermissionController::class, 'create'])->name('create');
-
-        Route::delete('/{id}', [PermissionController::class, 'destroy'])->name('delete');
-    });
 
     // for admins
     Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {

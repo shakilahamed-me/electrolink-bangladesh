@@ -193,7 +193,7 @@ class ModuleController extends BaseController
 
                 /** @var Admin|null $admin */
                 $admin = auth('admin')->user();
-                $url=($admin && $admin->can('Module-List')) ? route('module.index'):null;
+                $url=($admin && $admin->can('Module-List')) ? route('admin.module.index'):null;
 
                 return response()->json($this->successResponse($message,null,null),200);
             }
