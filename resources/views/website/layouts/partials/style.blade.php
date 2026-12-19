@@ -3,7 +3,7 @@
 <!--====== Flaticon css ======-->
 <link rel="stylesheet" href="{{ asset('frontend/fonts/flaticon/flaticon_agricko.css') }}" media="print" onload="this.media='all'">
 <!--====== FontAwesome css ======-->
-<link rel="stylesheet" href="{{ asset('frontend/fonts/fontawesome/css/all.min.css') }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ asset('frontend/fonts/fontawesome/css/all.min.css') }}">
 <!--====== Bootstrap css ======-->
 <link rel="stylesheet" href="{{ asset('frontend/css/plugins/bootstrap.min.css') }}">
 <!--====== Slick-popup css ======-->
@@ -12,12 +12,7 @@
 <link rel="stylesheet" href="{{ asset('frontend/css/plugins/magnific-popup.css') }}" media="print" onload="this.media='all'">
 <!--====== Nice Select CSS ======-->
 <link rel="stylesheet" href="{{ asset('frontend/css/plugins/nice-select.css') }}" media="print" onload="this.media='all'">
-<!--====== AOS Animation ======-->
-<link rel="stylesheet" href="{{ asset('frontend/css/plugins/aos.css') }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('frontend/css/pages/home-two.css') }}" media="print" onload="this.media='all'">
-@if (!request()->routeIs('home'))
-    <link rel="stylesheet" href="{{ asset('frontend/css/pages/innerpage.css') }}">
-@endif
 <!--====== Spacing CSS  ======-->
 <link rel="stylesheet" href="{{ asset('frontend/css/spacings.css?v=3') }}">
 <!--====== Common Style css ======-->

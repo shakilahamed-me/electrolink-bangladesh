@@ -111,7 +111,7 @@
                             <label><strong>Portfolio PDF (Company Profile)</strong></label>
                             <input type="file" class="form-control" name="portfolio_url" accept=".pdf">
                             @if(!empty($dataInfo->portfolio_url))
-                                <small class="text-success">Current PDF uploaded. <a href="{{ asset($dataInfo->portfolio_url) }}" target="_blank">View</a></small>
+                                <small class="text-success">Current PDF uploaded. <a href="{{ $dataInfo->portfolio_url }}" target="_blank">View PDF</a></small>
                             @endif
                         </div>
 

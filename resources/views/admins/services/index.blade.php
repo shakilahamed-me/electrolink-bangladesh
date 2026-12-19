@@ -1,5 +1,15 @@
 @extends('admins.layouts.master')
-@section('title','Our Focus List')
+@section('title','Service List')
+
+@section('navbar_search')
+    <form action="{{ route('admin.service.index') }}" method="get" class="navbar-search-form">
+        <input class="form-control custom-input" name="title" placeholder="Search by title..." value="{{ request()->title }}">
+        <button type="submit" class="btn btn-primary btn-sm">
+            <i data-feather="search" style="width: 14px; height: 14px;"></i>
+            <span>Search</span>
+        </button>
+    </form>
+@endsection
 
 @section('content')
 

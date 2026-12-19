@@ -148,12 +148,6 @@ Version: 1.0
 		$('select').niceSelect();
 	}
 
-	//====== Aos 
-
-	AOS.init({
-		offset: 0
-	});
-
 	// Document Ready
 
 	$(function () {

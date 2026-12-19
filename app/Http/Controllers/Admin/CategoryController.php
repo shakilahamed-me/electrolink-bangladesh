@@ -8,7 +8,6 @@ use App\Traits\SystemTrait;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
-use App\Models\Faq;
 use Illuminate\Support\Str;
 use App\Http\Requests\CategoryRequest;
 use App\Repositories\CategoryRepository;
@@ -205,6 +204,8 @@ class CategoryController extends BaseController
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            $data['meta_title'] = $data['name'];
+            $data['status'] = $data['status'] ?? 'Active';
             if (empty($data['slug'])) {
                 $data['slug'] = \Illuminate\Support\Str::slug($data['name']);
             }
@@ -217,7 +218,6 @@ class CategoryController extends BaseController
             $dataInfo = $this->repository->create($data);
             
             if ($dataInfo) {
-                $this->saveFaqs($dataInfo, $request);
                 $message = 'Category Created Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'categories', $message);
 
@@ -228,11 +228,11 @@ class CategoryController extends BaseController
                 if($module == 'Resource') $prefix = 'admin.resource';
 
                 if ($request->type === 'Main') {
-                    $url = route($prefix . '.category.main.create');
+                    $url = session('category_index_url', route($prefix . '.category.main.index'));
                 } elseif ($request->type === 'Sub') {
-                    $url = route($prefix . '.category.sub.create');
+                    $url = session('category_index_url', route($prefix . '.category.sub.index'));
                 } elseif ($request->type === 'Child') {
-                    $url = route($prefix . '.category.child.create');
+                    $url = session('category_index_url', route($prefix . '.category.child.index'));
                 } else {
                     $url = url()->previous(); 
                 }
@@ -309,6 +309,8 @@ class CategoryController extends BaseController
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            $data['meta_title'] = $data['name'];
+            $data['status'] = $data['status'] ?? 'Active';
             if (isset($data['sorting']) && ($data['sorting'] === '' || is_null($data['sorting']))) {
                 $data['sorting'] = 0;
             }
@@ -319,7 +321,6 @@ class CategoryController extends BaseController
 
             $dataInfo = $this->repository->update($data, request()->id);
             if ($dataInfo) {
-                $this->saveFaqs($dataInfo, $request);
                 $message = 'Category Updated Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'categories', $message);
                 
@@ -547,6 +548,7 @@ class CategoryController extends BaseController
     public function editIndustrySub($id) { 
         $mainCategories = $this->repository->mainCategories('Industry');
         $dataInfo = $this->repository->find($id);
+        if (!$dataInfo) return redirect()->route('admin.industry.category.sub.index')->with('error', 'Sub Category not found.');
         return view('admins.category.sub.edit', compact('mainCategories', 'dataInfo'))->with('module', 'Industry')->with('routePrefix', 'admin.industry');
     }
 
@@ -584,6 +586,7 @@ class CategoryController extends BaseController
     }
     public function editIndustryChild($id) {
         $dataInfo = $this->repository->find($id);
+        if (!$dataInfo) return redirect()->route('admin.industry.category.child.index')->with('error', 'Child Category not found.');
         $parentSubCategory = $this->repository->find($dataInfo->parent_id);
         $mainCategoryId = $parentSubCategory ? $parentSubCategory->parent_id : null;
         $mainCategories = $this->repository->mainCategories('Industry');
@@ -631,6 +634,7 @@ class CategoryController extends BaseController
     public function editSolutionSub($id) { 
         $mainCategories = $this->repository->mainCategories('Solution');
         $dataInfo = $this->repository->find($id);
+        if (!$dataInfo) return redirect()->route('admin.solution.category.sub.index')->with('error', 'Sub Category not found.');
         return view('admins.category.sub.edit', compact('mainCategories', 'dataInfo'))->with('module', 'Solution')->with('routePrefix', 'admin.solution');
     }
 
@@ -668,6 +672,7 @@ class CategoryController extends BaseController
     }
     public function editSolutionChild($id) {
         $dataInfo = $this->repository->find($id);
+        if (!$dataInfo) return redirect()->route('admin.solution.category.child.index')->with('error', 'Child Category not found.');
         $parentSubCategory = $this->repository->find($dataInfo->parent_id);
         $mainCategoryId = $parentSubCategory ? $parentSubCategory->parent_id : null;
         $mainCategories = $this->repository->mainCategories('Solution');
@@ -723,6 +728,7 @@ class CategoryController extends BaseController
     public function editResourceSub($id) { 
         $mainCategories = $this->repository->mainCategories('Resource');
         $dataInfo = $this->repository->find($id);
+        if (!$dataInfo) return redirect()->route('admin.resource.category.sub.index')->with('error', 'Sub Category not found.');
         return view('admins.category.sub.edit', compact('mainCategories', 'dataInfo'))->with('module', 'Resource')->with('routePrefix', 'admin.resource');
     }
 
@@ -760,29 +766,11 @@ class CategoryController extends BaseController
     }
     public function editResourceChild($id) {
         $dataInfo = $this->repository->find($id);
+        if (!$dataInfo) return redirect()->route('admin.resource.category.child.index')->with('error', 'Child Category not found.');
         $parentSubCategory = $this->repository->find($dataInfo->parent_id);
         $mainCategoryId = $parentSubCategory ? $parentSubCategory->parent_id : null;
         $mainCategories = $this->repository->mainCategories('Resource');
         return view('admins.category.child.edit', compact('mainCategories', 'dataInfo', 'mainCategoryId'))->with('module', 'Resource')->with('routePrefix', 'admin.resource');
-    }
-
-    protected function saveFaqs($category, $request)
-    {
-        if ($request->has('faq_question')) {
-            $category->faqs()->delete();
-            foreach ($request->faq_question as $key => $question) {
-                if ($question && isset($request->faq_answer[$key])) {
-                    Faq::create([
-                        'category_id' => $category->id,
-                        'module' => $category->module ?? 'Product',
-                        'question' => $question,
-                        'answer' => $request->faq_answer[$key],
-                        'slug' => Str::slug($question),
-                        'status' => 'Active'
-                    ]);
-                }
-            }
-        }
     }
 }
 

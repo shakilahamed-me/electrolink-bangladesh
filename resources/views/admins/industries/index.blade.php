@@ -1,6 +1,24 @@
 @extends('admins.layouts.master')
 @section('title','Industry List')
 
+@section('navbar_search')
+    <form action="{{ route('admin.industries.index') }}" method="get" class="navbar-search-form">
+        <input class="form-control custom-input" name="title" placeholder="Search by title..." value="{{ request()->title }}">
+        <select class="form-control custom-input no-select2" name="category_id">
+            <option value="">All Categories</option>
+            @foreach ($categories as $category)
+                <option value="{{ $category->id }}" {{ request()->category_id == $category->id ? 'selected' : '' }}>
+                    {{ $category->name }}
+                </option>
+            @endforeach
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">
+            <i data-feather="search" style="width: 14px; height: 14px;"></i>
+            <span>Search</span>
+        </button>
+    </form>
+@endsection
+
 @section('content')
 
 <div class="content-body">

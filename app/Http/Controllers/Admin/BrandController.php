@@ -6,10 +6,11 @@ use App\Traits\SystemTrait;
 use Illuminate\Routing\Controller as BaseController;
 use App\Repositories\BrandRepository;
 use App\Http\Requests\BrandRequest;
+use App\Models\Admin;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
-use App\Models\Faq;
-use DB;
+use Exception;
+use Illuminate\Support\Facades\DB;
 class BrandController extends BaseController
 {
     use SystemTrait;
@@ -78,29 +79,19 @@ class BrandController extends BaseController
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            $data['meta_title'] = $data['name'];
+            $data['status'] = $data['status'] ?? 'Active';
             if ($request->hasFile('logo'))
                 $data['logo']     = $this->imageUpload($request->file('logo'), 'brand');
 
             $dataInfo = $this->repository->create($data);
 
             if ($dataInfo) {
-                // save faqs
-                if ($request->has('question')) {
-                    foreach ($request->question as $key => $question) {
-                        if ($question) {
-                            Faq::create([
-                                'brand_id' => $dataInfo->id,
-                                'module' => 'Brand',
-                                'question' => $question,
-                                'answer' => $request->answer[$key] ?? null,
-                            ]);
-                        }
-                    }
-                }
-
-                $message = 'Brand Updated Successfully';
+                $message = 'Brand Created Successfully';
                 $this->storeAdminWorkLog($dataInfo->id,'brands',$message);
-                $url = (auth('admin')->user()->can('Brand-List')) ? route('admin.brand.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('Brand-List')) ? route('admin.brand.index') : null;
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
             } else {
@@ -127,9 +118,8 @@ class BrandController extends BaseController
     public function edit():View
     {
         $dataInfo=$this->repository->find(request()->id);
-        $faqs = Faq::where('brand_id', request()->id)->get();
 
-        return view('admins.brand.edit',compact('dataInfo', 'faqs'));
+        return view('admins.brand.edit',compact('dataInfo'));
     }
     public function update(BrandRequest $request)
     {
@@ -137,6 +127,8 @@ class BrandController extends BaseController
         try {
 
             $data = $request->validated();
+            $data['meta_title'] = $data['name'];
+            $data['status'] = $data['status'] ?? 'Active';
 
             if ($request->hasFile('logo'))
                 $data['logo']     = $this->imageUpload($request->file('logo'), 'brand');
@@ -144,26 +136,13 @@ class BrandController extends BaseController
             $dataInfo = $this->repository->update($data,request()->id);
 
             if ($dataInfo) {
-
-                Faq::where('brand_id', request()->id)->delete();
-                if ($request->has('question')) {
-                    foreach ($request->question as $key => $question) {
-                        if ($question) {
-                            Faq::create([
-                                'brand_id' => request()->id,
-                                'module' => 'Brand',
-                                'question' => $question,
-                                'answer' => $request->answer[$key] ?? null,
-                            ]);
-                        }
-                    }
-                }
-
                 $message = 'Brand Updated Successfully';
 
                 $this->storeAdminWorkLog($dataInfo->id,'brands',$message);
 
-                $url = (auth('admin')->user()->can('Brand-List')) ? route('admin.brand.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('Brand-List')) ? route('admin.brand.index') : null;
 
                 DB::commit();
 

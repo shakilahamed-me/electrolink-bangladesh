@@ -8,8 +8,8 @@ use App\Repositories\AdminRepository;
 use App\Http\Requests\AdminRequest;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
-use Hash;
-use Auth;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 
 class LoginController extends BaseController
@@ -42,6 +42,7 @@ class LoginController extends BaseController
             if (Hash::check(request()->password, $userInfo->password)) {
 
                 Auth::guard('admin')->login($userInfo);
+                request()->session()->regenerate();
 
                 session()->flash('message', "Logged In Successfully");
 
@@ -75,8 +76,9 @@ class LoginController extends BaseController
 
         auth('admin')->logout();
 
-        session()->flush('message',"Successfully Logged Out.");
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
 
-        return redirect()->route('admin.login');
+        return redirect()->route('admin.login')->with('message', 'Successfully Logged Out.');
     }
 }

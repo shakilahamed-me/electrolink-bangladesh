@@ -26,21 +26,26 @@ class IndustriesController extends Controller
 
     public function index()
     {
-        $tableHeaders = ['Sl/No', 'Image', 'Title', 'Category', 'Status', 'Action'];
+        $tableHeaders = ['Sl/No', 'Image', 'Title', 'Main Category', 'Sub Category', 'Status', 'Action'];
         $dataFields = [
             ['fieldName' => 'image', 'class' => 'text-center', 'isImage' => true, 'height' => 30, 'width' => 30],
             ['fieldName' => 'title', 'class' => 'text-center'],
             ['fieldName' => 'category', 'class' => 'text-center', 'hasSubField' => true, 'subFieldName' => 'name'],
+            ['fieldName' => 'subCategory', 'class' => 'text-center', 'hasSubField' => true, 'subFieldName' => 'name'],
             ['fieldName' => 'status', 'class' => 'text-center'],
         ];
 
-        $query = $this->repository->list()->with('category');
+        $categories = $this->categoryRepository->mainCategories('Industry');
+        $query = $this->repository->list()->with(['category', 'subCategory']);
 
         if (request()->filled('title')) {
-            $query->where('title', 'like', request()->title . '%');
+            $query->where('title', 'like', '%' . request()->title . '%');
+        }
+        if (request()->filled('category_id')) {
+            $query->where('category_id', request()->category_id);
         }
 
-        $datas = $query->paginate(20);
+        $datas = $query->orderBy('sorting', 'asc')->orderBy('id', 'desc')->paginate(20);
 
         $formatedDatas = $datas->map(function ($data) {
             $data->hasRoute = true;
@@ -69,7 +74,9 @@ class IndustriesController extends Controller
             return $data;
         });
 
-        return view('admins.industries.index', compact('datas', 'tableHeaders', 'dataFields'));
+        $datas = regeneratePagination($formatedDatas, $datas->total(), $datas->perPage(), $datas->currentPage());
+
+        return view('admins.industries.index', compact('datas', 'tableHeaders', 'dataFields', 'categories'));
     }
 
     public function create()
@@ -83,6 +90,19 @@ class IndustriesController extends Controller
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            $data['status'] = $data['status'] ?? 'Active';
+            if (!isset($data['sorting']) || is_null($data['sorting']) || $data['sorting'] === '') {
+                $data['sorting'] = 0;
+            }
+            if (empty($data['slug'])) {
+                $data['slug'] = \Illuminate\Support\Str::slug($data['title']);
+            }
+            if (empty($data['meta_title'])) {
+                $data['meta_title'] = $data['title'];
+            }
+            if (empty($data['meta_description']) && !empty($data['description'])) {
+                $data['meta_description'] = \Illuminate\Support\Str::limit(trim(strip_tags($data['description'])), 160, '');
+            }
             if ($request->hasFile('image')) {
                 $data['image'] = $this->imageUpload($request->file('image'), 'images/industries');
             }
@@ -92,7 +112,7 @@ class IndustriesController extends Controller
             if ($dataInfo) {
                 $message = 'Industry Created Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'industries', $message);
-                $url = route('admin.industries.create');
+                $url = route('admin.industries.index');
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
             } else {
@@ -135,8 +155,28 @@ class IndustriesController extends Controller
         DB::beginTransaction();
         try {
             $data = $request->validated();
-            if ($request->hasFile('image'))
+            $oldInfo = $this->repository->find(request()->id);
+            if (!$oldInfo) {
+                DB::rollBack();
+                return response()->json($this->warningResponse('Industry not found.', route('admin.industries.index'), null), 200);
+            }
+            $data['status'] = $data['status'] ?? 'Active';
+            if (!isset($data['sorting']) || is_null($data['sorting']) || $data['sorting'] === '') {
+                $data['sorting'] = 0;
+            }
+            if (empty($data['slug'])) {
+                $data['slug'] = \Illuminate\Support\Str::slug($data['title']);
+            }
+            if (empty($data['meta_title'])) {
+                $data['meta_title'] = $data['title'];
+            }
+            if (empty($data['meta_description']) && !empty($data['description'])) {
+                $data['meta_description'] = \Illuminate\Support\Str::limit(trim(strip_tags($data['description'])), 160, '');
+            }
+            if ($request->hasFile('image')) {
+                $this->fileDelete($oldInfo->getRawOriginal('image'));
                 $data['image'] = $this->imageUpload($request->file('image'), 'images/industries');
+            }
 
             $dataInfo = $this->repository->update($data, request()->id);
 
@@ -165,6 +205,10 @@ class IndustriesController extends Controller
     {
         DB::beginTransaction();
         try {
+            $oldInfo = $this->repository->find($id);
+            if ($oldInfo) {
+                $this->fileDelete($oldInfo->getRawOriginal('image'));
+            }
             if ($this->repository->delete($id)) {
                 $message = 'Industry Deleted Successfully';
                 $this->storeAdminWorkLog($id, 'industries', $message);
@@ -200,7 +244,7 @@ class IndustriesController extends Controller
                 $message = 'Industry Status Changed Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'industries', $message);
                 DB::commit();
-                return response()->json($this->successResponse($message, null, null), 200);
+                return response()->json($this->successResponse($message, url()->previous(), null), 200);
             } else {
                 DB::rollBack();
                 return response()->json($this->warningResponse('Failed to change industry status.', null, null), 200);

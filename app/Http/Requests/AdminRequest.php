@@ -11,6 +11,11 @@ class AdminRequest extends FormRequest
      *
      * @return bool
      */
+    public function authorize()
+    {
+        return true;
+    }
+
     public function rules()
     {
         switch ($this->method()) {
@@ -20,9 +25,9 @@ class AdminRequest extends FormRequest
                    'last_name' => "required|string",
                    'email' => "required|email",
                    'phone' => "required|numeric",
-                   'photo' => "",
+                   'photo' => "nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048",
                    'role_id' => "nullable",
-                   'password' => "string|nullable",
+                   'password' => "required|string|min:8",
                    'address' => "string|nullable",
                 ];
                 break;
@@ -34,9 +39,9 @@ class AdminRequest extends FormRequest
                     'last_name' => "required|string",
                     'email' => "required|email",
                     'phone' => "required|numeric",
-                    'photo' => "",
+                    'photo' => "nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048",
                     'role_id' => "nullable",
-                    'password' => "string|nullable",
+                    'password' => "nullable|string|min:8",
                     'address' => "string|nullable",
                 ];
                 break;

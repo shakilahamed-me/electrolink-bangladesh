@@ -17,8 +17,8 @@
             'names' => [],
             'include_gallery' => true,
         ],
-        'About & Business Pages' => [
-            'routes' => ['admin.aboutUs.index', 'admin.ourBusiness.index'],
+        'About Page' => [
+            'routes' => ['admin.aboutUs.index'],
             'names' => [],
         ],
         'Products Page' => [
@@ -29,7 +29,7 @@
             'routes' => [],
             'names' => ['Industries', 'Solutions'],
         ],
-        'Resources & Services' => [
+        'Blog & Services' => [
             'routes' => ['admin.blog.index', 'admin.service.index', 'admin.faq.index'],
             'names' => [],
         ],

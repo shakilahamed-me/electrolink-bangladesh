@@ -24,24 +24,20 @@ class BlogController extends BaseController
     function index(): View
     {
 
-        $tableHeaders = ['Sl/No', 'Image', 'Title', 'Main Category', 'Segment', 'Type', 'Status', 'Action'];
+        $tableHeaders = ['Sl/No', 'Image', 'Title', 'Status', 'Action'];
 
         $dataFields = [
             ['fieldName' => 'image', 'class' => 'text-center', 'isImage' => true, 'height' => 30, 'width' => 30],
             ['fieldName' => 'title', 'class' => 'text-center'],
-            ['fieldName' => 'mainCategory', 'class' => 'text-center', 'hasSubField' => true, 'subFieldName' => 'name'],
-            ['fieldName' => 'segment', 'class' => 'text-center'],
-            ['fieldName' => 'type', 'class' => 'text-center'],
             ['fieldName' => 'status', 'class' => 'text-center'],
         ];
 
+        $query = $this->repository->list();
 
-        $query = $this->repository->list()->with(['mainCategory']);
+        if (request()->filled('title'))
+            $query->where('title', 'like', '%' . request()->title . '%');
 
-        if (request()->filled('name'))
-            $query->where('name', 'like', request()->name . '%');
-
-        $datas = $query->paginate(20);
+        $datas = $query->orderBy('id', 'desc')->paginate(20);
 
         $formatedDatas = $datas->map(function ($data) {
             $data->hasRoute = true;
@@ -70,7 +66,7 @@ class BlogController extends BaseController
             if ($data->type == 'Projects') {
                 $data->type = 'Other Activities';
             } elseif ($data->type == 'Blog') {
-                 $data->type = 'Resources'; // Also explicit for Blog
+                 $data->type = 'Blog';
             }
 
             return $data;
@@ -93,7 +89,20 @@ class BlogController extends BaseController
         DB::beginTransaction();
         try {
             $data = $request->validated();
-            $data['is_activity'] = $request->has('is_activity') ? 1 : 0;
+            $data['type'] = $data['type'] ?? 'Blog';
+            $data['status'] = $data['status'] ?? 'Active';
+            if (!isset($data['sorting']) || is_null($data['sorting']) || $data['sorting'] === '') {
+                $data['sorting'] = 1;
+            }
+            if (empty($data['slug'])) {
+                $data['slug'] = \Illuminate\Support\Str::slug($data['title']);
+            }
+            if (empty($data['meta_title'])) {
+                $data['meta_title'] = $data['title'];
+            }
+            if (empty($data['meta_description']) && !empty($request->content)) {
+                $data['meta_description'] = \Illuminate\Support\Str::limit(trim(strip_tags($request->content)), 160, '');
+            }
 
             if ($request->hasFile('image'))
                 $data['image']     = $this->imageUpload($request->file('image'), 'images/blog');
@@ -104,7 +113,7 @@ class BlogController extends BaseController
             if ($dataInfo && $this->storeDescription($dataInfo->id, 'blogs', $request->content ?? '', 'blog')) {
                 $message = 'Blog Created Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'blogs', $message);
-                $url = route('admin.blog.create');
+                $url = route('admin.blog.index');
                 // $url = (auth('admin')->user()->can('blog-List')) ? route('admin.blog.index') : null;
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
@@ -123,9 +132,12 @@ class BlogController extends BaseController
         }
     }
 
-    public function edit(): View
+    public function edit()
     {
         $dataInfo = $this->repository->find(request()->id);
+        if (!$dataInfo) {
+            return redirect()->route('admin.blog.index')->with('error', 'Blog not found.');
+        }
         $categoryRepo = app(\App\Repositories\CategoryRepository::class);
         $mainCategories = $categoryRepo->mainCategories('Resource');
         $subCategories = [];
@@ -141,10 +153,26 @@ class BlogController extends BaseController
         DB::beginTransaction();
         try {
             $data = $request->validated();
-            $data['is_activity'] = $request->has('is_activity') ? 1 : 0;
+            $data['type'] = $data['type'] ?? 'Blog';
+            $data['status'] = $data['status'] ?? 'Active';
+            if (!isset($data['sorting']) || is_null($data['sorting']) || $data['sorting'] === '') {
+                $data['sorting'] = 1;
+            }
+            if (empty($data['slug'])) {
+                $data['slug'] = \Illuminate\Support\Str::slug($data['title']);
+            }
+            if (empty($data['meta_title'])) {
+                $data['meta_title'] = $data['title'];
+            }
+            if (empty($data['meta_description']) && !empty($request->content)) {
+                $data['meta_description'] = \Illuminate\Support\Str::limit(trim(strip_tags($request->content)), 160, '');
+            }
 
             $blogOldInfo = $this->repository->find(request()->id);
-            // dd($data);
+            if (!$blogOldInfo) {
+                DB::rollBack();
+                return response()->json($this->warningResponse('Blog not found.', route('admin.blog.index'), null), 200);
+            }
             if ($request->hasFile('image')) {
                 $this->fileDelete($blogOldInfo->image);
                 $data['image'] = $this->imageUpload($request->file('image'), 'images/blog');
@@ -152,8 +180,7 @@ class BlogController extends BaseController
 
 
             $dataInfo = $this->repository->update($data, request()->id);
-            // dd($dataInfo);
-            $deletePreContent = $this->deleteDescription($dataInfo->id, 'blogs', 'blog');
+            $this->deleteDescription($dataInfo->id, 'blogs', 'blog');
 
             if ($dataInfo && $this->storeDescription($dataInfo->id, 'blogs', $request->content ?? '', 'blog')) {
                 $message = 'Blog Updated Successfully';
@@ -188,6 +215,7 @@ class BlogController extends BaseController
                 return response()->json($this->warningResponse("blog not found.", null, null), 200);
             }
             $this->fileDelete($blogOldInfo->image);
+            $this->deleteDescription($id, 'blogs', 'blog');
 
             if ($this->repository->delete($id)) {
                 $message = 'Blog Deleted Successfully';

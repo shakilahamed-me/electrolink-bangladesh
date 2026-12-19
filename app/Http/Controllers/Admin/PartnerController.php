@@ -8,7 +8,7 @@ use App\Repositories\PartnerRepository;
 use App\Http\Requests\PartnerRequest;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class PartnerController extends BaseController
 {

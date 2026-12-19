@@ -192,11 +192,36 @@ trait SystemTrait
             $filePath = substr($filePath, 7);
         }
 
-        $filePath = str_replace('/', DIRECTORY_SEPARATOR, $filePath);
+        $filePath = ltrim(str_replace('\\', '/', $filePath), '/');
+        if (str_contains($filePath, '..')) {
+            return false;
+        }
 
-        $realPath = public_path($filePath);
+        $candidatePaths = [
+            public_path($filePath),
+            storage_path('app/public/' . preg_replace('#^storage/#', '', $filePath)),
+        ];
 
-        if (File::exists($realPath)) {
+        $allowedBases = array_filter([
+            realpath(public_path()),
+            realpath(storage_path('app/public')),
+        ]);
+
+        foreach ($candidatePaths as $candidate) {
+            $realPath = realpath($candidate);
+            if ($realPath === false || !is_file($realPath)) {
+                continue;
+            }
+            $isInsideAllowed = false;
+            foreach ($allowedBases as $base) {
+                if (str_starts_with($realPath, $base . DIRECTORY_SEPARATOR)) {
+                    $isInsideAllowed = true;
+                    break;
+                }
+            }
+            if (!$isInsideAllowed) {
+                continue;
+            }
             try {
                 File::delete($realPath);
                 return true;

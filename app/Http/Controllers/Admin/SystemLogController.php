@@ -8,7 +8,7 @@ use App\Http\Requests\SystemLogRequest;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Schema;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class SystemLogController extends BaseController
 {

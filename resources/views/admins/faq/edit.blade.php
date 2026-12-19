@@ -24,7 +24,6 @@
                                 <label>Type</label>
                                 <select name="type" id="type" class="form-control">
                                     <option value="">--Select Type--</option>
-                                    <option value="Product" {{ (isset($module) && $module == 'Product') ? 'selected' : '' }}>Product</option>
                                     <option value="Industry" {{ (isset($module) && $module == 'Industry') ? 'selected' : '' }}>Industry</option>
                                     <option value="Solution" {{ (isset($module) && $module == 'Solution') ? 'selected' : '' }}>Solution</option>
                                     <option value="Resource" {{ (isset($module) && $module == 'Resource') ? 'selected' : '' }}>Resource</option>

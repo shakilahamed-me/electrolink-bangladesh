@@ -30,36 +30,29 @@
         @endif
 
         <!--====== End Page Banner ======-->
-        <section class="agricko-service-sec pt-80 pb-100">
+        <section class="pc-section">
             <div class="container">
-                <div class="row justify-content-center" id="load-more-container">
-                    @foreach ($categoryList as $index => $category)
-                        <div class="col-xl-4 col-md-6 col-sm-12 load-more-item" @if($index >= 9) style="display: none;" @endif>
-                            <!--=== Agricko Service Item ===-->
-                            <div class="agricko-service-item mb-40" data-aos="fade-up" data-aos-duration="1000">
-                                <div class="modern-card">
-                                    <div class="thumbnail-wrap">
-                                        <a href="{{ url($category->slug) }}">
-                                            <img src="{{ $category->image ? asset($category->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $category->name }}">
-                                        </a>
-                                    </div>
-                                    <div class="card-content">
-                                        <h3 class="card-title"><a href="{{ url($category->slug) }}">{{ $category->name }}</a></h3>
-                                        <a href="{{ url($category->slug) }}" class="view-more-btn">View More <i class="far fa-arrow-right"></i></a>
-                                    </div>
-                                </div>
+                @if($categoryList->count() > 0)
+                    <div class="row g-4" id="load-more-container">
+                        @foreach ($categoryList as $index => $category)
+                            @include('website.partials.product_category_card', ['category' => $category, 'index' => $index, 'actionLabel' => 'Explore Industry', 'cardClass' => 'bl-card'])
+                        @endforeach
+                    </div>
+
+                    @if(count($categoryList) > 12)
+                        <div class="row modern-load-more-container mt-30">
+                            <div class="col-lg-12 text-center">
+                                <button id="load-more-btn" class="modern-load-more-btn">
+                                    Load More <i class="fas fa-arrow-down"></i>
+                                </button>
                             </div>
                         </div>
-                    @endforeach
-                </div>
-
-                @if(count($categoryList) > 9)
-                    <div class="row modern-load-more-container mt-30">
-                        <div class="col-lg-12 text-center">
-                            <button id="load-more-btn" class="modern-load-more-btn">
-                                Load More <i class="fas fa-arrow-down"></i>
-                            </button>
-                        </div>
+                    @endif
+                @else
+                    <div class="gl-empty">
+                        <i class="far fa-industry"></i>
+                        <h3>No Industries Found</h3>
+                        <p>Industry categories will appear here once added.</p>
                     </div>
                 @endif
             </div>
@@ -70,7 +63,7 @@
                 <div class="container">
                     <div class="row justify-content-center">
                         <div class="col-lg-12">
-                            <div class="section-header text-center mb-5" data-aos="fade-up">
+                            <div class="section-header text-center mb-5">
                                 <div class="section-subtitle">
                                     <i class="fas fa-question-circle"></i> Got Questions?
                                 </div>
@@ -78,7 +71,7 @@
                                 <p class="section-description">Find answers to common questions about our industrial solutions and services.</p>
                             </div>
 
-                            <div class="faq-accordion" data-aos="fade-up" data-aos-duration="800">
+                            <div class="faq-accordion">
                                 <div class="row">
                                     @foreach ($faqs as $index => $faq)
                                         <div class="col-lg-6 mb-3">
@@ -141,18 +134,18 @@
   }
 }
 </script>
+@endpush
 @push('js')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Load More Logic
             const loadMoreBtn = document.getElementById('load-more-btn');
-            if(loadMoreBtn) {
+            if (loadMoreBtn) {
                 loadMoreBtn.addEventListener('click', function() {
                     const hiddenItems = document.querySelectorAll('.load-more-item[style*="display: none"]');
                     hiddenItems.forEach(item => {
-                        item.style.display = 'block';
+                        item.style.display = '';
                     });
-                    this.parentElement.parentElement.style.display = 'none'; // Hide the load more button row
+                    this.parentElement.parentElement.style.display = 'none';
                 });
             }
 

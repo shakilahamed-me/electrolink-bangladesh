@@ -21,7 +21,6 @@
         ['label' => 'Partners',         'icon' => 'users',     'url' => route('admin.partner.index')],
         ['label' => 'Gallery',          'icon' => 'image',     'url' => route('admin.gallery.index')],
         ['label' => 'About Us',         'icon' => 'info',      'url' => route('admin.aboutUs.index')],
-        ['label' => 'Our Business',     'icon' => 'briefcase', 'url' => route('admin.ourBusiness.index')],
         ['label' => 'Page Banners',     'icon' => 'layout',    'url' => route('admin.banner.index')],
         ['label' => 'Site Settings',    'icon' => 'settings',  'url' => route('admin.siteInfo.index')],
     ];

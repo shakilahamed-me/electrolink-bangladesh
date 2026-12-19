@@ -7,8 +7,10 @@ use App\Repositories\SliderRepository;
 use App\Http\Requests\SliderRequest;
 use Illuminate\Http\JsonResponse;
 use App\Traits\SystemTrait;
+use App\Models\Admin;
+use Exception;
 use Illuminate\View\View;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class SliderController extends BaseController
 {
@@ -152,7 +154,9 @@ class SliderController extends BaseController
 
                 $this->storeAdminWorkLog($dataInfo->id,'sliders',$message);
 
-                $url = (auth('admin')->user()->can('Slider-List')) ? route('admin.slider.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('Slider-List')) ? route('admin.slider.index') : null;
 
                 DB::commit();
 

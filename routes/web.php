@@ -60,9 +60,9 @@ Route::get('sitemap.xml', [WebsiteController::class, 'sitemap'])->name('sitemap'
 Route::get('sitemap/{page}.xml', [WebsiteController::class, 'sitemapPage'])->name('sitemap.page');
 
 Route::get('products', [WebsiteController::class, 'products'])->name('products');
+Route::get('products/catalog', [WebsiteController::class, 'productCatalog'])->name('products.catalog');
 Route::get('brands', [WebsiteController::class, 'brands'])->name('brands');
 Route::get('brands/{slug}', [WebsiteController::class, 'brandDetails'])->name('brand.details');
-// Route::get('products/{slug}', [WebsiteController::class, 'dynamicUrl'])->name('dynamicUrl');
 
 Route::get('download', [WebsiteController::class, 'download'])->name('download');
 
@@ -101,13 +101,14 @@ Route::get('activities/{slug}', function ($slug) {
 Route::get('/solutions', [WebsiteController::class, 'solutions'])->name('solutions');
 // Route::get('/projects/{slug}', [WebsiteController::class, 'projectsDetails'])->name('projects.details');
 
-Route::get('/resources', [WebsiteController::class, 'resources'])->name('resources');
+Route::get('/blog', [WebsiteController::class, 'resources'])->name('resources');
+Route::get('/resources', function () {
+    return redirect()->route('resources', [], 301);
+});
 // Redirect /resources/{slug} to /{slug} to avoid duplicate URLs (SEO fix)
 Route::get('/resources/{slug}', function ($slug) {
     return redirect('/' . $slug, 301);
 })->name('resource.details');
-
-Route::get('/our-business', [WebsiteController::class, 'ourBusiness'])->name('ourBusiness');
 
 // for support and service request
 Route::get('/request-service', [ServiceRequestController::class, 'requestForServices'])->name('requestForServices');

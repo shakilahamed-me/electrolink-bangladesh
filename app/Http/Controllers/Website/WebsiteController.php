@@ -128,7 +128,10 @@ class WebsiteController extends BaseController
     public function products()
     {
         $productList = $this->productService->latestProduct();
-        $categoryList = $this->categoryRepository->mainCategories();
+        [$categoryList] = $this->filterCategoriesWithProducts(
+            $this->categoryRepository->mainCategories(),
+            $this->categoryRepository->subCategories()
+        );
         // Fetch FAQs for Product Module (Type Only)
         $faqs = \App\Models\Faq::where('module', 'Product')
                     ->whereNull('category_id') // Ensure it's not linked to a specific category
@@ -150,17 +153,103 @@ class WebsiteController extends BaseController
 
 
 
+    private function getCatalogSidebarData(): array
+    {
+        $activeProducts = Product::where('status', 'Active')
+            ->get(['category_id', 'sub_category_id', 'brand_id']);
+
+        $catCounts = [];
+        $brandCounts = [];
+
+        foreach ($activeProducts as $prod) {
+            if ($prod->category_id) {
+                $catCounts[$prod->category_id] = ($catCounts[$prod->category_id] ?? 0) + 1;
+            }
+            if ($prod->brand_id) {
+                $brandCounts[$prod->brand_id] = ($brandCounts[$prod->brand_id] ?? 0) + 1;
+            }
+        }
+
+        $filterCategories = Category::whereNull('deleted_at')
+            ->where('module', 'Product')
+            ->where('type', 'Main')
+            ->where('status', 'Active')
+            ->orderBy('sorting', 'asc')
+            ->orderBy('id', 'asc')
+            ->get()
+            ->map(function ($cat) use ($catCounts) {
+                $cat->product_count = $catCounts[$cat->id] ?? 0;
+                return $cat;
+            })
+            ->filter(fn($cat) => $cat->product_count > 0)
+            ->values();
+
+        $filterBrands = Brand::where('status', 'Active')
+            ->orderBy('sorting', 'asc')
+            ->orderBy('id', 'asc')
+            ->get()
+            ->map(function ($brand) use ($brandCounts) {
+                $brand->product_count = $brandCounts[$brand->id] ?? 0;
+                return $brand;
+            })
+            ->filter(fn($brand) => $brand->product_count > 0)
+            ->values();
+
+        return [$filterCategories, $filterBrands];
+    }
+
+    public function productCatalog(Request $request): View
+    {
+        $selectedCategoryIds = array_values(array_filter(array_map('intval', (array) $request->input('categories', []))));
+        $selectedBrandIds = array_values(array_filter(array_map('intval', (array) $request->input('brands', []))));
+
+        $query = Product::where('status', 'Active')->latest('id');
+
+        if (!empty($selectedCategoryIds)) {
+            $query->where(function ($q) use ($selectedCategoryIds) {
+                $q->whereIn('category_id', $selectedCategoryIds)
+                  ->orWhereIn('sub_category_id', $selectedCategoryIds)
+                  ->orWhereIn('normal_category_id', $selectedCategoryIds);
+            });
+        }
+
+        if (!empty($selectedBrandIds)) {
+            $query->whereIn('brand_id', $selectedBrandIds);
+        }
+
+        $items = $query->paginate(12)->withQueryString();
+        [$filterCategories, $filterBrands] = $this->getCatalogSidebarData();
+
+        return view('website.pages.product_catalog', compact(
+            'items',
+            'filterCategories',
+            'filterBrands',
+            'selectedCategoryIds',
+            'selectedBrandIds'
+        ));
+    }
+
     public function brandDetails($slug)
     {
         $brand = \App\Models\Brand::where('slug', $slug)->firstOrFail();
         $products = \App\Models\Product::where('brand_id', $brand->id)
                                     ->where('status', 'Active')
-                                    ->latest()
-                                    ->get();
-        // Here we just limit to load 9 initially using blade later
+                                    ->latest('id')
+                                    ->paginate(12);
         $faqs = \App\Models\Faq::where('brand_id', $brand->id)->orderBy('sorting')->get();
+        [$filterCategories, $filterBrands] = $this->getCatalogSidebarData();
+        $selectedCategoryIds = [];
+        $selectedBrandIds = [$brand->id];
 
-        return view('website.pages.brand_details', compact('brand', 'products', 'faqs'));
+        return view('website.pages.brand_details', compact(
+            'brand',
+            'products',
+            'faqs',
+            'filterCategories',
+            'filterBrands',
+            'selectedCategoryIds',
+            'selectedBrandIds'
+        ));
     }
 
     public function productDetails(): View
@@ -266,7 +355,6 @@ class WebsiteController extends BaseController
                     ['url' => route('industries'), 'changefreq' => 'weekly', 'priority' => 0.9],
                     ['url' => route('solutions'), 'changefreq' => 'weekly', 'priority' => 0.9],
                     ['url' => route('resources'), 'changefreq' => 'weekly', 'priority' => 0.8],
-                    ['url' => route('ourBusiness'), 'changefreq' => 'monthly', 'priority' => 0.7],
                     ['url' => route('activities'), 'changefreq' => 'weekly', 'priority' => 0.7],
                 ];
 
@@ -384,13 +472,66 @@ class WebsiteController extends BaseController
         return response()->view('sitemaps.pages', compact('pages'))->header('Content-Type', 'text/xml');
     }
 
+    private function filterCategoriesWithProducts($mainCategories, $subCategories): array
+    {
+        $activeProducts = Product::where('status', 'Active')
+            ->get(['id', 'category_id', 'sub_category_id']);
+
+        $activeCategoryIds = $activeProducts->pluck('category_id')->filter()->unique();
+        $activeSubCategoryIds = $activeProducts->pluck('sub_category_id')->filter()->unique();
+
+        $subProductSets = [];
+        foreach ($activeProducts as $prod) {
+            if ($prod->sub_category_id) {
+                $subProductSets[$prod->sub_category_id][$prod->id] = true;
+            }
+        }
+
+        $filteredSubCategories = $subCategories->filter(function ($subCat) use ($activeSubCategoryIds) {
+            return $activeSubCategoryIds->contains($subCat->id);
+        })->map(function ($subCat) use ($subProductSets) {
+            $subCat->products_count = isset($subProductSets[$subCat->id]) ? count($subProductSets[$subCat->id]) : 0;
+            return $subCat;
+        })->values();
+
+        $subParentMap = $filteredSubCategories->pluck('parent_id', 'id');
+        $mainProductSets = [];
+        foreach ($activeProducts as $prod) {
+            if ($prod->category_id) {
+                $mainProductSets[$prod->category_id][$prod->id] = true;
+            }
+            if ($prod->sub_category_id && isset($subParentMap[$prod->sub_category_id])) {
+                $parentId = $subParentMap[$prod->sub_category_id];
+                if ($parentId) {
+                    $mainProductSets[$parentId][$prod->id] = true;
+                }
+            }
+        }
+
+        $parentIdsWithProducts = $filteredSubCategories->pluck('parent_id')
+            ->merge($activeCategoryIds)
+            ->filter()
+            ->unique();
+
+        $filteredMainCategories = $mainCategories->filter(function ($mainCat) use ($parentIdsWithProducts) {
+            return $parentIdsWithProducts->contains($mainCat->id);
+        })->map(function ($mainCat) use ($mainProductSets) {
+            $mainCat->products_count = isset($mainProductSets[$mainCat->id]) ? count($mainProductSets[$mainCat->id]) : 0;
+            return $mainCat;
+        })->values();
+
+        return [$filteredMainCategories, $filteredSubCategories];
+    }
+
     public function searchProduct()
     {
         try {
 
             $products = $this->productService->searchProduct(request()->search);
-            $mainCategories = $this->categoryRepository->mainCategories();
-            $subCategories = $this->categoryRepository->subCategories();
+            [$mainCategories, $subCategories] = $this->filterCategoriesWithProducts(
+                $this->categoryRepository->mainCategories(),
+                $this->categoryRepository->subCategories()
+            );
             return view('website.pages.product_search', compact('products', 'mainCategories', 'subCategories'));
         } catch (Exception $err) {
 
@@ -434,39 +575,32 @@ class WebsiteController extends BaseController
 
 
 
-    public function ourBusiness()
+    private function attachCategoryShortText($categories, string $relation)
     {
-        $banner = $this->bannerRepository->findByTarget('our-business');
-            
-        // Get Our Business content from database
-        $aboutUsRepo = app(\App\Repositories\AboutUsRepository::class);
-        $dataInfo = $aboutUsRepo->findByType('Our Business');
-        
-        $pillar1 = $aboutUsRepo->findByType('Pillar 1');
-        $pillar2 = $aboutUsRepo->findByType('Pillar 2');
-        $pillar3 = $aboutUsRepo->findByType('Pillar 3');
-        $pillar4 = $aboutUsRepo->findByType('Pillar 4');
-        
-        return view('website.pages.our_business', compact('banner', 'dataInfo', 'pillar1', 'pillar2', 'pillar3', 'pillar4'));
+        return $categories->map(function ($cat) use ($relation) {
+            $firstItem = $cat->{$relation}->first();
+            $raw = $cat->description ?: ($cat->meta_description ?: ($cat->tagline ?: ($firstItem->description ?? ($firstItem->meta_description ?? ''))));
+            $clean = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $raw))));
+            $cat->short_text = \Illuminate\Support\Str::limit($clean, 90);
+            return $cat;
+        });
     }
 
     public function industries(Request $request)
     {
         $banner = $this->bannerRepository->findByTarget('industries');
-        // Use 'activities' or create new view logic
-        $activitesList = $this->blogRepository->blogList()->where('type', 'Blog');
-        
-        // For now, reuse blog view but ideally should be industries view
-        // The user said: "industries instead of activities ... keep same design"
-        // So we can reuse the design of 'activities' which was loading 'website.pages.blog'
-        // But data source should be Industries categories perhaps? 
-        // User: "when click then show all products list main category then show sub category..."
-        // This implies the Industries page should list Main Categories of Industry module?
-        
-        $categoryList = Category::where('module', 'Industry')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->get();
-        // Fetch FAQs for Industry Module (Type Only)
+        $categoryList = Category::where('module', 'Industry')
+            ->where('type', 'Main')
+            ->where('status', 'Active')
+            ->with(['industries' => function ($q) {
+                $q->where('status', 'Active')->orderBy('sorting')->orderBy('id');
+            }])
+            ->orderBy('sorting')
+            ->get();
+        $categoryList = $this->attachCategoryShortText($categoryList, 'industries');
+
         $faqs = \App\Models\Faq::where('module', 'Industry')
-                    ->whereNull('category_id') // Ensure it's not linked to a specific category
+                    ->whereNull('category_id')
                     ->where('status', 'Active')
                     ->orderBy('sorting')
                     ->get();
@@ -478,11 +612,18 @@ class WebsiteController extends BaseController
     {
         $banner = $this->bannerRepository->findByTarget('solutions');
 
-        // Similar logic for Solutions
-        $categoryList = Category::where('module', 'Solution')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->get();
-        // Fetch FAQs for Solution Module (Type Only)
+        $categoryList = Category::where('module', 'Solution')
+            ->where('type', 'Main')
+            ->where('status', 'Active')
+            ->with(['solutions' => function ($q) {
+                $q->where('status', 'Active')->orderBy('sorting')->orderBy('id');
+            }])
+            ->orderBy('sorting')
+            ->get();
+        $categoryList = $this->attachCategoryShortText($categoryList, 'solutions');
+
         $faqs = \App\Models\Faq::where('module', 'Solution')
-                    ->whereNull('category_id') // Ensure it's not linked to a specific category
+                    ->whereNull('category_id')
                     ->where('status', 'Active')
                     ->orderBy('sorting')
                     ->get();
@@ -508,6 +649,10 @@ class WebsiteController extends BaseController
                 // Common data for sidebars/menus
                 $mainCategories = $this->categoryRepository->mainCategories($categoryInfo->module);
                 $subCategories = $this->categoryRepository->subCategories($categoryInfo->module);
+                if ($categoryInfo->module === 'Product') {
+                    [$mainCategories, $subCategories] = $this->filterCategoriesWithProducts($mainCategories, $subCategories);
+                    [$filterCategories, $filterBrands] = $this->getCatalogSidebarData();
+                }
                 $latestProducts = $this->productService->latestProduct();
 
                 $module = $categoryInfo->module;
@@ -522,7 +667,7 @@ class WebsiteController extends BaseController
                         $subCategory = $categoryInfo->parent;
                         $childCategoryList = $this->categoryRepository->getChildCategoriesByParentId($subCategory->id ?? null);
 
-                        return view('website.pages.category_wise_products', compact('categoryInfo', 'items', 'latestProducts', 'mainCategories', 'subCategories', 'subCategory', 'childCategoryList', 'module'));
+                        return view('website.pages.category_wise_products', compact('categoryInfo', 'items', 'latestProducts', 'mainCategories', 'subCategories', 'subCategory', 'childCategoryList', 'module', 'filterCategories', 'filterBrands'));
                     }
 
                 } elseif ($level == 'Sub') {
@@ -537,8 +682,16 @@ class WebsiteController extends BaseController
                         $items = \App\Models\Blog::where('sub_category_id', $categoryInfo->id)->where('status', 'Active')->paginate(9);
                         return view('website.pages.resource_wise_items', compact('categoryInfo', 'items', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
                     } else {
-                        // For Products, check if child categories exist
-                        $categoriesToDisplay = $this->categoryRepository->getChildCategories($categoryInfo->id);
+                        // For Products, check if child categories with products exist
+                        $categoriesToDisplay = $this->categoryRepository->getChildCategories($categoryInfo->id)
+                            ->map(function ($cat) {
+                                $cat->products_count = $this->productService->productsByCategory($cat)->count();
+                                return $cat;
+                            })
+                            ->filter(function ($cat) {
+                                return $cat->products_count > 0;
+                            })
+                            ->values();
                         
                         // If no child categories, show products directly
                         if ($categoriesToDisplay->isEmpty()) {
@@ -546,7 +699,7 @@ class WebsiteController extends BaseController
                             foreach ($items as $p) {
                                 $p->productImage = $this->productService->getProductImages($p->id);
                             }
-                            return view('website.pages.category_wise_products', compact('categoryInfo', 'items', 'latestProducts', 'mainCategories', 'subCategories', 'module'));
+                            return view('website.pages.category_wise_products', compact('categoryInfo', 'items', 'latestProducts', 'mainCategories', 'subCategories', 'module', 'filterCategories', 'filterBrands'));
                         }
                         
                         // Otherwise show child categories
@@ -563,7 +716,22 @@ class WebsiteController extends BaseController
                         $items = \App\Models\Blog::where('category_id', $categoryInfo->id)->where('type', 'Blog')->where('status', 'Active')->paginate(9);
                         return view('website.pages.resource_wise_items', compact('categoryInfo', 'items', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
                     } else {
-                        $categoriesToDisplay = $this->categoryRepository->getChildCategories($categoryInfo->id);
+                        $categoriesToDisplay = $this->categoryRepository->getChildCategories($categoryInfo->id)
+                            ->map(function ($cat) {
+                                $cat->products_count = $this->productService->productsByCategory($cat)->count();
+                                return $cat;
+                            })
+                            ->filter(function ($cat) {
+                                return $cat->products_count > 0;
+                            })
+                            ->values();
+                        if ($categoriesToDisplay->isEmpty()) {
+                            $items = $this->productService->productsByCategory($categoryInfo);
+                            foreach ($items as $p) {
+                                $p->productImage = $this->productService->getProductImages($p->id);
+                            }
+                            return view('website.pages.category_wise_products', compact('categoryInfo', 'items', 'latestProducts', 'mainCategories', 'subCategories', 'module', 'filterCategories', 'filterBrands'));
+                        }
                         return view('website.pages.main_category_view', compact('categoryInfo', 'categoriesToDisplay', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
                     }
                 }
@@ -668,6 +836,12 @@ class WebsiteController extends BaseController
         $banner = $this->bannerRepository->findByTarget('resources');
 
         $categoryList = Category::where('module', 'Resource')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->get();
+        $blogs = \App\Models\Blog::where('type', 'Blog')
+            ->where('status', 'Active')
+            ->with('contents')
+            ->orderBy('sorting', 'asc')
+            ->latest('id')
+            ->paginate(12);
         // Fetch FAQs for Resource Module (Type Only)
         $faqs = \App\Models\Faq::where('module', 'Resource')
                     ->whereNull('category_id') // Ensure it's not linked to a specific category
@@ -675,7 +849,7 @@ class WebsiteController extends BaseController
                     ->orderBy('sorting')
                     ->get();
 
-        return view('website.pages.resources', compact('categoryList', 'banner', 'faqs'));
+        return view('website.pages.resources', compact('categoryList', 'blogs', 'banner', 'faqs'));
     }
 
     public function resourceDetails($slug)

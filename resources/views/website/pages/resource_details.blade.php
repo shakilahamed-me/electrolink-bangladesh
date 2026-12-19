@@ -1,134 +1,150 @@
 @extends('website.layouts.master')
-@section('title', $blogInfo->title)
-@section('description', $blogInfo->meta_description ?? 'Read about ' . ($blogInfo->title ?? 'our resource') . ' at Unique Prime Engineering Solutions.')
+@section('title', $blogInfo->meta_title ?? $blogInfo->title)
+@section('description', $blogInfo->meta_description ?? 'Read about ' . ($blogInfo->title ?? 'our resource') . ' at Electrolink Bangladesh.')
 @section('keyword', $blogInfo->meta_keywords ?? ($blogInfo->title ?? 'Resource') . ', engineering knowledge, technical support')
-@section('image', asset($blogInfo->image))
+@section('image', $blogInfo->image ? asset($blogInfo->image) : imageNotFound())
 @section('url', url()->current())
 @section('canonical', url()->current())
 
 @section('content')
+@php
+    $waRaw = !empty($siteInfo->whatsapp_number) ? $siteInfo->whatsapp_number : ($siteInfo->phone ?? '');
+    $waDigits = preg_replace('/\D+/', '', $waRaw);
+    if (str_starts_with($waDigits, '0') && strlen($waDigits) === 11) {
+        $waDigits = '88' . $waDigits;
+    }
+    $waMessage = urlencode("Hi, I'm interested in {$blogInfo->title}. Can you share more details?");
+@endphp
 
-    <main><!--====== Start Page Banner ======-->
-        <section class="page-banner bg_cover">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-10">
-                        <!-- Page Content -->
-                        <div class="page-content text-center">
-                            <h1>Resources</h1>
-                            <ul>
-                                <li>
-                                    <a href="{{ route('home') }}">
-                                        Home </a>
-                                </li>
-                                <li>
-                                    {{ $blogInfo->title }} </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--====== End Page Banner ======-->
-        <!--====== Start Blog Details Section ======-->
-        <section class="blog-details-sec pt-50 pb-150">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8">
-                        <!-- Blog Details Wrapper -->
-                        <div class="blog-details-wrapper">
-                            <!--=== Blog Post Main ===-->
-                            <div class="blog-post-main mb-70">
-                                <div class="blog-post-item">
-                                    <div class="post-thumbnail">
-                                        <img src="{{ asset($blogInfo->image) }}" alt="Post Thumbnail">
-                                    </div>
-                                    <div class="post-content" data-aos="fade-up" data-aos-duration="800">
-
-                                        <h3 class="title">{{ $blogInfo->title }}</h3>
-                                        @foreach ($blogInfo->contents as $content)
-                                            {!! $content->details_segment !!}
-                                        @endforeach
-
-                                    </div>
-                                </div>
-
+<main class="id-page-wrap">
+    <!--====== Start Resource Details Section ======-->
+    <section class="id-main-sec">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <!-- Left Main Article -->
+                <div class="col-lg-8">
+                    <article class="id-article-card">
+                        @if(!empty($blogInfo->mainCategory) || !empty($blogInfo->subCategory) || !empty($blogInfo->segment))
+                            <div class="pd-meta-pills mb-3">
+                                @if(!empty($blogInfo->mainCategory))
+                                    <span class="pd-pill">Category: <strong>{{ $blogInfo->mainCategory->name }}</strong></span>
+                                @endif
+                                @if(!empty($blogInfo->subCategory))
+                                    <span class="pd-pill">Sub Category: <strong>{{ $blogInfo->subCategory->name }}</strong></span>
+                                @endif
+                                @if(!empty($blogInfo->segment))
+                                    <span class="pd-pill">{{ $blogInfo->segment }}</span>
+                                @endif
                             </div>
-                            <!--=== Comments ===-->
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
+                        @endif
 
-                        <!--=== Sidebar Widget ===-->
-                        <div class="sidebar-widget sidebar-post-widget mb-40" data-aos="fade-up" data-aos-duration="1000">
-                            <h3 class="widget-title">Recent Resources</h3>
-                            <div class="widget-content">
-                                <ul class="recent-post-list" id="sidebar-load-more-container">
+                        <h1 class="id-title">{{ $blogInfo->title }}</h1>
+
+                        @if(!empty($blogInfo->image))
+                            <div class="id-hero-img">
+                                <img src="{{ asset($blogInfo->image) }}" alt="{{ $blogInfo->title }}">
+                            </div>
+                        @endif
+
+                        @if($blogInfo->contents && $blogInfo->contents->count() > 0)
+                            <div class="id-description cms-content">
+                                @foreach ($blogInfo->contents as $content)
+                                    {!! $content->details_segment !!}
+                                @endforeach
+                            </div>
+                        @endif
+                    </article>
+                </div>
+
+                <!-- Right Sticky Sidebar -->
+                <div class="col-lg-4">
+                    <aside class="id-sidebar">
+                        @if(isset($resourceList) && $resourceList->count() > 0)
+                            <div class="id-side-card mb-4">
+                                <div class="id-side-head">
+                                    <span class="id-side-dot"></span>
+                                    <h3 class="id-side-title">Recent Blogs</h3>
+                                </div>
+                                <ul class="id-side-list" id="id-sidebar-list">
                                     @foreach ($resourceList as $index => $resource)
-                                    <li class="post-thumbnail-content sidebar-load-more-item" @if($index >= 5) style="display: none;" @endif>
-                                        <img src="{{ asset($resource->image) }}" alt="post thumb">
-                                        <div class="post-title-date">
-                                            <h4><a href="{{ url($resource->slug) }}">{{ $resource->title }}</a></h4>
-                                        </div>
-                                    </li>
+                                        <li class="id-side-item {{ $index >= 8 ? 'id-side-hidden' : '' }}" @if($index >= 8) style="display: none;" @endif>
+                                            <a href="{{ url($resource->slug) }}"
+                                               class="id-side-link {{ $resource->id === $blogInfo->id ? 'is-active' : '' }}">
+                                                <span>{{ $resource->title }}</span>
+                                                <i class="fas fa-arrow-right"></i>
+                                            </a>
+                                        </li>
                                     @endforeach
                                 </ul>
-                                @if(count($resourceList) > 5)
-                                    <div class="text-center mt-20 sidebar-load-more-container">
-                                        <button id="sidebar-load-more-btn" class="modern-load-more-btn" style="padding: 8px 20px; font-size: 14px;">
-                                            Load More <i class="fas fa-arrow-down"></i>
-                                        </button>
-                                    </div>
+                                @if($resourceList->count() > 8)
+                                    <button type="button" id="id-side-more-btn" class="id-side-more-btn">
+                                        <span>Show All ({{ $resourceList->count() }})</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                @endif
+                            </div>
+                        @endif
+
+                        <div class="id-cta-card">
+                            <span class="id-cta-eyebrow">Technical Support</span>
+                            <h3 class="id-cta-title">Have Questions About This Topic?</h3>
+                            <p class="id-cta-text">Connect with our engineers for guidance, equipment selection, or testing inquiries.</p>
+                            <div class="id-cta-actions">
+                                @if(!empty($waDigits))
+                                    <a href="https://wa.me/{{ $waDigits }}?text={{ $waMessage }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="id-cta-wa">
+                                        <i class="fab fa-whatsapp"></i>
+                                        <span>Chat on WhatsApp</span>
+                                    </a>
+                                @endif
+                                @if(!empty($siteInfo->phone))
+                                    <a href="tel:{{ $siteInfo->phone }}" class="id-cta-call">
+                                        <i class="fas fa-phone-alt"></i>
+                                        <span>Call: {{ $siteInfo->phone }}</span>
+                                    </a>
                                 @endif
                             </div>
                         </div>
-
-                    </div>
+                    </aside>
                 </div>
             </div>
-            </div>
-        </section><!--====== End Blog Details Section ======-->
-    </main>
+        </div>
+    </section>
+    <!--====== End Resource Details Section ======-->
+</main>
 @endsection
 
 @push('js')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Load More Logic for Sidebar
-        const sidebarLoadMoreBtn = document.getElementById('sidebar-load-more-btn');
-        if(sidebarLoadMoreBtn) {
-            sidebarLoadMoreBtn.addEventListener('click', function() {
-                const hiddenItems = document.querySelectorAll('.sidebar-load-more-item[style*="display: none"]');
-                hiddenItems.forEach(item => {
-                    // Using flex because the original class .post-thumbnail-content might be flex, but block/list-item works as well.
-                    item.style.display = 'flex'; 
+        var btn = document.getElementById('id-side-more-btn');
+        if (btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.id-side-hidden').forEach(function(item) {
+                    item.style.display = 'block';
                 });
-                this.parentElement.style.display = 'none'; // Hide the load more button row
+                btn.style.display = 'none';
             });
         }
     });
 </script>
 @endpush
 
-
-
 @push('schema')
-    <script type="application/ld+json">
+<script type="application/ld+json">
 {
     "@@context": "http://schema.org",
     "@type": "BlogPosting",
     "headline": "{{ $blogInfo->title }}",
-    "description": "{{ $blogInfo->meta_description }}",
-    "image": "{{ asset($blogInfo->image) }}",
+    "description": "{{ $blogInfo->meta_description ?? $blogInfo->title }}",
+    "image": "{{ $blogInfo->image ? asset($blogInfo->image) : imageNotFound() }}",
     "url": "{{ url()->current() }}",
     "datePublished": "{{ $blogInfo->created_at }}",
     "publisher": {
         "@type": "Organization",
-        "name": "{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions' }}",
-        "logo": {
-            "@type": "ImageObject",
-            "url": "{{ $siteInfo->logo ?? '' }}"
-        }
+        "name": "{{ $siteInfo->name ?? 'Electrolink Bangladesh' }}"
     }
 }
 </script>

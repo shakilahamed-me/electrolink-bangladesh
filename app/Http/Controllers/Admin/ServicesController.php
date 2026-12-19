@@ -26,24 +26,21 @@ class ServicesController extends Controller
 
     public function index()
     {
-        $tableHeaders = ['Sl/No', 'Image', 'Title', 'Type', 'Meta Title', 'Meta Keywords', 'Meta Description', 'Status', 'Action'];
+        $tableHeaders = ['Sl/No', 'Image', 'Title', 'Status', 'Action'];
 
         $dataFields = [
             ['fieldName' => 'image', 'class' => 'text-center', 'isImage' => true, 'height' => 30, 'width' => 30],
             ['fieldName' => 'title', 'class' => 'text-center'],
-            ['fieldName' => 'meta_title', 'class' => 'text-center'],
-            ['fieldName' => 'meta_keywords', 'class' => 'text-center'],
-            ['fieldName' => 'meta_description', 'class' => 'text-center'],
             ['fieldName' => 'status', 'class' => 'text-center'],
         ];
 
         $query = $this->repository->list();
 
-        if (request()->filled('name')) {
-            $query->where('name', 'like', request()->name . '%');
+        if (request()->filled('title')) {
+            $query->where('title', 'like', '%' . request()->title . '%');
         }
 
-        $datas = $query->paginate(20);
+        $datas = $query->orderBy('id', 'desc')->paginate(20);
 
         $formatedDatas = $datas->map(function ($data) {
             $data->hasRoute = true;
@@ -72,7 +69,9 @@ class ServicesController extends Controller
             return $data;
         });
 
-        return view('admins.services.index', compact('datas', 'tableHeaders', 'dataFields', 'formatedDatas'));
+        $datas = regeneratePagination($formatedDatas, $datas->total(), $datas->perPage(), $datas->currentPage());
+
+        return view('admins.services.index', compact('datas', 'tableHeaders', 'dataFields'));
     }
     public function create()
     {
@@ -84,19 +83,26 @@ class ServicesController extends Controller
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            if (empty($data['slug']) && !empty($data['title'])) {
+                $data['slug'] = \Illuminate\Support\Str::slug($data['title']);
+            }
+            if (empty($data['meta_title']) && !empty($data['title'])) {
+                $data['meta_title'] = $data['title'];
+            }
+            if (empty($data['meta_description']) && !empty($request->content)) {
+                $data['meta_description'] = \Illuminate\Support\Str::limit(trim(strip_tags($request->content)), 160, '');
+            }
 
             if ($request->hasFile('image')){
-
                 $data['image'] = $this->imageUpload($request->file('image'), 'images/services');
             }
 
             $dataInfo = $this->repository->create($data);
 
             if ($dataInfo && $this->storeDescription($dataInfo->id, 'services', $request->content ?? '', 'service')) {
-                $message = 'Focus Area Created Successfully';
+                $message = 'Service Created Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'services', $message);
-                $url = route('admin.service.create');
-                // $url = (auth('admin')->user()->can('services-List')) ? route('admin.service.index') : null;
+                $url = route('admin.service.index');
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
             } else {
@@ -128,18 +134,31 @@ class ServicesController extends Controller
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            $oldInfo = $this->repository->find(request()->id);
+            if (!$oldInfo) {
+                DB::rollBack();
+                return response()->json($this->warningResponse('Service not found.', route('admin.service.index'), null), 200);
+            }
+            if (empty($data['slug']) && !empty($data['title'])) {
+                $data['slug'] = \Illuminate\Support\Str::slug($data['title']);
+            }
+            if (empty($data['meta_title']) && !empty($data['title'])) {
+                $data['meta_title'] = $data['title'];
+            }
+            if (empty($data['meta_description']) && !empty($request->content)) {
+                $data['meta_description'] = \Illuminate\Support\Str::limit(trim(strip_tags($request->content)), 160, '');
+            }
 
-            // dd($data);
-            if ($request->hasFile('image'))
+            if ($request->hasFile('image')) {
+                $this->fileDelete($oldInfo->image);
                 $data['image'] = $this->imageUpload($request->file('image'), 'images/services');
-
+            }
 
             $dataInfo = $this->repository->update($data,request()->id);
-            // dd($dataInfo);
-            $deletePreContent = $this->deleteDescription($dataInfo->id,'services','service');
+            $this->deleteDescription($dataInfo->id,'services','service');
 
             if ($dataInfo && $this->storeDescription($dataInfo->id,'services',$request->content??'','service')) {
-                $message = 'Focus Area Updated Successfully';
+                $message = 'Service Updated Successfully';
                 $this->storeAdminWorkLog($dataInfo->id,'services',$message);
 
                 $url = route('admin.service.index');
@@ -166,6 +185,11 @@ class ServicesController extends Controller
     {
         DB::beginTransaction();
         try {
+            $oldInfo = $this->repository->find($id);
+            if ($oldInfo) {
+                $this->fileDelete($oldInfo->image);
+            }
+            $this->deleteDescription($id, 'services', 'service');
             if ($this->repository->delete($id))
             {
                 $message = 'Service Deleted Successfully';
@@ -204,7 +228,7 @@ class ServicesController extends Controller
                 $message = 'Service Status Changed Successfully';
                 $this->storeAdminWorkLog($dataInfo->id, 'services', $message);
                 DB::commit();
-                return response()->json($this->successResponse($message, null, null), 200);
+                return response()->json($this->successResponse($message, url()->previous(), null), 200);
             } else {
                 DB::rollBack();
                 return response()->json($this->warningResponse('Failed to change service status.', null, null), 200);

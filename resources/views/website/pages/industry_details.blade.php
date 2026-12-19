@@ -2,75 +2,111 @@
 @section('title', $industry->meta_title ?? $industry->title)
 @section('description', $industry->meta_description ?? $industry->title)
 @section('keyword', $industry->title)
-@section('image', asset($industry->image))
+@section('image', industryImage($industry->image))
 @section('url', url()->current())
 @section('canonical', url()->current())
 
 @section('content')
+@php
+    $waRaw = !empty($siteInfo->whatsapp_number) ? $siteInfo->whatsapp_number : ($siteInfo->phone ?? '');
+    $waDigits = preg_replace('/\D+/', '', $waRaw);
+    if (str_starts_with($waDigits, '0') && strlen($waDigits) === 11) {
+        $waDigits = '88' . $waDigits;
+    }
+    $waMessage = urlencode("Hi, I'm interested in solutions for {$industry->title}. Can you share more details?");
+@endphp
 
-<main>
-    <!--====== Start Page Banner ======-->
-    <section class="page-banner bg_cover">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="page-content text-center">
-                        <h1>{{ $industry->title }}</h1>
-                        <ul>
-                            <li><a href="{{ route('home') }}">Home</a></li>
-                            <li>Industries</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--====== End Page Banner ======-->
-
+<main class="id-page-wrap">
     <!--====== Start Industry Details Section ======-->
-    <section class="service-details-sec pt-80 pb-100">
+    <section class="id-main-sec">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-xl-8 col-lg-10">
-                    <!--==== Service Details Wrapper ===-->
-                    <div class="service-details-wrapper">
-                        <div class="service-item" data-aos="fade-up" data-aos-duration="1000">
-                            <div class="thumbnail">
+            <div class="row g-4 align-items-start">
+                <!-- Left Main Article -->
+                <div class="col-lg-8">
+                    <article class="id-article-card">
+                        @if(!empty($industry->category) || !empty($industry->subCategory))
+                            <div class="pd-meta-pills mb-3">
+                                @if(!empty($industry->category))
+                                    <span class="pd-pill">Industry Sector: <strong>{{ $industry->category->name }}</strong></span>
+                                @endif
+                                @if(!empty($industry->subCategory))
+                                    <span class="pd-pill">Sub Sector: <strong>{{ $industry->subCategory->name }}</strong></span>
+                                @endif
+                            </div>
+                        @endif
+
+                        <h1 class="id-title">{{ $industry->title }}</h1>
+
+                        @if(!empty($industry->image))
+                            <div class="id-hero-img">
                                 <img src="{{ industryImage($industry->image) }}" alt="{{ $industry->title }}">
                             </div>
-                            <div class="service-content">
-                                <h3 class="title">{{ $industry->title }}</h3>
+                        @endif
 
+                        @if(!empty($industry->description))
+                            <div class="id-description cms-content">
                                 {!! $industry->description !!}
                             </div>
-                        </div>
-                    </div>
+                        @else
+                            <div class="id-description cms-content">
+                                <p>Comprehensive electrical testing, calibration, and power engineering solutions tailored for {{ $industry->title }}.</p>
+                            </div>
+                        @endif
+                    </article>
                 </div>
-                <div class="col-xl-4 col-lg-10">
-                    <!--===  Sidebar Widget Area  ===-->
-                    <div class="sidebar-widget-area">
-                        <!--===  Sidebar Widget  ===-->
-                        <div class="sidebar-widget sidebar-categories-widget mb-30" data-aos="fade-up"
-                            data-aos-duration="800">
-                            <h3 class="widget-title">All Industries</h3>
-                            <div class="widget-content">
-                                <ul id="sidebar-load-more-container">
+
+                <!-- Right Sticky Sidebar -->
+                <div class="col-lg-4">
+                    <aside class="id-sidebar">
+                        @if(isset($industriesList) && $industriesList->count() > 0)
+                            <div class="id-side-card mb-4">
+                                <div class="id-side-head">
+                                    <span class="id-side-dot"></span>
+                                    <h3 class="id-side-title">All Industries</h3>
+                                </div>
+                                <ul class="id-side-list" id="id-sidebar-list">
                                     @foreach ($industriesList as $index => $industryItem)
-                                        <li class="sidebar-load-more-item" @if($index >= 5) style="display: none;" @endif>
-                                            <a href="{{ url($industryItem->slug) }}">{{ $industryItem->title }}<i class="far fa-long-arrow-right"></i></a>
+                                        <li class="id-side-item {{ $index >= 8 ? 'id-side-hidden' : '' }}" @if($index >= 8) style="display: none;" @endif>
+                                            <a href="{{ url($industryItem->slug) }}"
+                                               class="id-side-link {{ $industryItem->id === $industry->id ? 'is-active' : '' }}">
+                                                <span>{{ $industryItem->title }}</span>
+                                                <i class="fas fa-arrow-right"></i>
+                                            </a>
                                         </li>
                                     @endforeach
                                 </ul>
-                                @if(count($industriesList) > 5)
-                                    <div class="text-center mt-20 sidebar-load-more-container">
-                                        <button id="sidebar-load-more-btn" class="modern-load-more-btn" style="padding: 8px 20px; font-size: 14px;">
-                                            Load More <i class="fas fa-arrow-down"></i>
-                                        </button>
-                                    </div>
+                                @if($industriesList->count() > 8)
+                                    <button type="button" id="id-side-more-btn" class="id-side-more-btn">
+                                        <span>Show All ({{ $industriesList->count() }})</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                @endif
+                            </div>
+                        @endif
+
+                        <div class="id-cta-card">
+                            <span class="id-cta-eyebrow">Engineering Support</span>
+                            <h3 class="id-cta-title">Need Solutions for {{ $industry->title }}?</h3>
+                            <p class="id-cta-text">Get expert consultation and special pricing for testing &amp; industrial equipment.</p>
+                            <div class="id-cta-actions">
+                                @if(!empty($waDigits))
+                                    <a href="https://wa.me/{{ $waDigits }}?text={{ $waMessage }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="id-cta-wa">
+                                        <i class="fab fa-whatsapp"></i>
+                                        <span>Chat on WhatsApp</span>
+                                    </a>
+                                @endif
+                                @if(!empty($siteInfo->phone))
+                                    <a href="tel:{{ $siteInfo->phone }}" class="id-cta-call">
+                                        <i class="fas fa-phone-alt"></i>
+                                        <span>Call: {{ $siteInfo->phone }}</span>
+                                    </a>
                                 @endif
                             </div>
                         </div>
-                    </div>
+                    </aside>
                 </div>
             </div>
         </div>
@@ -82,15 +118,13 @@
 @push('js')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Load More Logic for Sidebar
-        const sidebarLoadMoreBtn = document.getElementById('sidebar-load-more-btn');
-        if(sidebarLoadMoreBtn) {
-            sidebarLoadMoreBtn.addEventListener('click', function() {
-                const hiddenItems = document.querySelectorAll('.sidebar-load-more-item[style*="display: none"]');
-                hiddenItems.forEach(item => {
-                    item.style.display = 'list-item'; 
+        var btn = document.getElementById('id-side-more-btn');
+        if (btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.id-side-hidden').forEach(function(item) {
+                    item.style.display = 'block';
                 });
-                this.parentElement.style.display = 'none'; // Hide the load more button row
+                btn.style.display = 'none';
             });
         }
     });
@@ -104,12 +138,12 @@
     "@type": "Article",
     "headline": "{{ $industry->title }}",
     "description": "{{ $industry->meta_description ?? $industry->title }}",
-    "image": "{{ asset($industry->image) }}",
+    "image": "{{ industryImage($industry->image) }}",
     "url": "{{ url()->current() }}",
     "datePublished": "{{ $industry->created_at }}",
     "publisher": {
         "@type": "Organization",
-        "name": "Unique Prime Engineering Solutions"
+        "name": "{{ $siteInfo->name ?? 'Electrolink Bangladesh' }}"
     }
 }
 </script>

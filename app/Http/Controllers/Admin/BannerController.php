@@ -7,8 +7,10 @@ use App\Repositories\BannerRepository;
 use App\Http\Requests\BannerRequest;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
+use App\Models\Admin;
 use App\Traits\SystemTrait;
-use DB;
+use Exception;
+use Illuminate\Support\Facades\DB;
 
 class BannerController extends BaseController
 {
@@ -88,7 +90,9 @@ class BannerController extends BaseController
 
                 $this->storeAdminWorkLog($dataInfo->id,'banners',$message);
 
-                $url = (auth('admin')->user()->can('Banner-List')) ? route('admin.banner.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('Banner-List')) ? route('admin.banner.index') : null;
 
                 DB::commit();
 
@@ -145,7 +149,9 @@ class BannerController extends BaseController
             {
                 $message = 'Banner Updated Successfully';
                 $this->storeAdminWorkLog($dataInfo->id,'banners',$message);
-                $url = (auth('admin')->user()->can('Banner-List')) ? route('admin.banner.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('Banner-List')) ? route('admin.banner.index') : null;
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
             } else {

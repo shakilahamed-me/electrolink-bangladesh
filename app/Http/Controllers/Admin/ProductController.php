@@ -53,14 +53,13 @@ class ProductController extends BaseController
     function index(): View
     {
 
-        $tableHeaders = ['Sl/No', 'Image', 'Product Title', 'Category', 'Sub Category', 'Child Category', 'Status', 'Action'];
+        $tableHeaders = ['Sl/No', 'Image', 'Product Title', 'Category', 'Sub Category', 'Status', 'Action'];
 
         $dataFields = [
             ['fieldName' => 'thumbnail', 'class' => 'text-center', 'isImage' => true, 'height' => 30, 'width' => 30],
             ['fieldName' => 'name', 'class' => 'text-center'],
             ['fieldName' => 'category', 'class' => 'text-center', 'hasSubField' => true, 'subFieldName' => 'name'],
             ['fieldName' => 'subCategory', 'class' => 'text-center', 'hasSubField' => true, 'subFieldName' => 'name'],
-            ['fieldName' => 'normalCategory', 'class' => 'text-center', 'hasSubField' => true, 'subFieldName' => 'name'],
             ['fieldName' => 'status', 'class' => 'text-center'],
         ];
 
@@ -151,6 +150,14 @@ class ProductController extends BaseController
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            $data['meta_title'] = $data['name'];
+            $data['meta_description'] = \Illuminate\Support\Str::limit(strip_tags($data['short_description'] ?? $data['name']), 160);
+            $data['discount'] = $data['discount'] ?? 0;
+            $data['has_discount'] = $data['has_discount'] ?? 0;
+            $data['is_special'] = $data['is_special'] ?? 0;
+            if (empty($data['slug'])) {
+                $data['slug'] = \Illuminate\Support\Str::slug($data['name']);
+            }
 
             if ($request->hasFile('thumbnail')) {
                 $data['thumbnail']      = $this->imageUpload($request->file('thumbnail'), 'product');
@@ -252,6 +259,14 @@ class ProductController extends BaseController
         DB::beginTransaction();
         try {
             $data = $request->validated();
+            $data['meta_title'] = $data['name'];
+            $data['meta_description'] = \Illuminate\Support\Str::limit(strip_tags($data['short_description'] ?? $data['name']), 160);
+            $data['discount'] = $data['discount'] ?? 0;
+            $data['has_discount'] = $data['has_discount'] ?? 0;
+            $data['is_special'] = $data['is_special'] ?? 0;
+            if (empty($data['slug'])) {
+                $data['slug'] = \Illuminate\Support\Str::slug($data['name']);
+            }
 
             // if ($request->hasFile('thumbnailNew')) {
             //     $data['thumbnail'] = $this->imageUpload($request->file('thumbnailNew'), 'product');
@@ -449,9 +464,8 @@ class ProductController extends BaseController
         }
 
         // remove from folder
-        if (file_exists(public_path($image->image))) {
-            unlink(public_path($image->image));
-        }
+        $rawPath = $image->getRawOriginal('image') ?: $image->image;
+        $this->fileDelete($rawPath);
 
         // remove from DB
         $image->delete();

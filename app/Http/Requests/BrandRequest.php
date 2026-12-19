@@ -32,14 +32,15 @@ class BrandRequest extends FormRequest
         switch ($this->method()) {
             case 'POST':
                 return [
-                    'name' => 'nullable|string',
+                    'name' => 'required|string',
                     'subtitle' => 'nullable|string|max:500',
-                    'logo' => 'nullable',
+                    'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
                     'slug' => ['nullable', 'string', $slugRule],
                     'meta_title' => 'nullable|string|max:500',
                     'meta_keywords' => 'nullable|string|max:500',
                     'meta_description' => 'nullable|string|max:1000',
                     'sorting' => 'nullable|integer',
+                    'status' => 'nullable|in:Active,Inactive',
                     'question' => 'nullable|array',
                     'question.*' => 'nullable|string',
                     'answer' => 'nullable|array',
@@ -50,14 +51,15 @@ class BrandRequest extends FormRequest
             case 'PATCH':
             case 'PUT':
                 return [
-                    'name' => 'nullable|string',
+                    'name' => 'required|string',
                     'subtitle' => 'nullable|string|max:500',
-                    'logo' => 'nullable',
+                    'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
                     'slug' => ['nullable', 'string', $slugRule],
                     'meta_title' => 'nullable|string|max:500',
                     'meta_keywords' => 'nullable|string|max:500',
                     'meta_description' => 'nullable|string|max:1000',
                     'sorting' => 'nullable|integer',
+                    'status' => 'nullable|in:Active,Inactive',
                     'question' => 'nullable|array',
                     'question.*' => 'nullable|string',
                     'answer' => 'nullable|array',

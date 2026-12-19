@@ -37,7 +37,6 @@
                                     list="banner-target-pages" value="{{ $dataInfo->target_url }}" placeholder="e.g. about-us, products, contact" />
                                 <datalist id="banner-target-pages">
                                     <option value="about-us">About Us Page</option>
-                                    <option value="our-business">Our Business Page</option>
                                     <option value="products">Products Page</option>
                                     <option value="industries">Industries Page</option>
                                     <option value="solutions">Solutions Page</option>

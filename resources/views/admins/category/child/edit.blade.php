@@ -105,42 +105,6 @@
                                     placeholder="Description">{!! $dataInfo->description !!}</textarea>
                             </div>
 
-                            <div class="col-md-12 mt-2">
-                                <div class="card border">
-                                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                                        <h4 class="mb-0">Frequently Asked Questions (FAQs)</h4>
-                                        <button type="button" class="btn btn-sm btn-success add-faq">
-                                            <i data-feather="plus"></i> Add FAQ
-                                        </button>
-                                    </div>
-                                    <div class="card-body">
-                                        <div id="faq-container">
-                                            @foreach($dataInfo->faqs as $faq)
-                                                <div class="faq-item border p-2 mb-2">
-                                                    <div class="row">
-                                                        <div class="col-md-11">
-                                                            <div class="form-group">
-                                                                <label>Question</label>
-                                                                <input type="text" name="faq_question[]" class="form-control" value="{{ $faq->question }}" placeholder="Enter Question">
-                                                            </div>
-                                                            <div class="form-group mb-0">
-                                                                <label>Answer</label>
-                                                                <textarea name="faq_answer[]" class="form-control" rows="3" placeholder="Enter Answer">{{ $faq->answer }}</textarea>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-1 d-flex align-items-center justify-content-center">
-                                                            <button type="button" class="btn btn-sm btn-danger remove-faq">
-                                                                <i data-feather="trash"></i>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
                             <div class="col-12 d-flex flex-row-reverse mt-2">
                                 <button class="btn btn-primary btn-icon" id="save-btn" type="submit">
                                     <i data-feather='save'></i> Update

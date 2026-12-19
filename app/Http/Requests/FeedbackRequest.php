@@ -28,7 +28,7 @@ class FeedbackRequest extends FormRequest
             case 'POST':
                 return [
                     'name' => 'nullable|string',
-                    'image' => 'nullable',
+                    'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
                     'designation' => 'nullable|string|max:500',
                     'comment' => 'nullable|string|max:1000',
                     'sorting' => 'nullable|integer',
@@ -39,7 +39,7 @@ class FeedbackRequest extends FormRequest
             case 'PUT':
                 return [
                     'name' => 'nullable|string',
-                    'image' => 'nullable',
+                    'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
                     'designation' => 'nullable|string|max:500',
                     'comment' => 'nullable|string|max:1000',
                     'sorting' => 'nullable|integer',

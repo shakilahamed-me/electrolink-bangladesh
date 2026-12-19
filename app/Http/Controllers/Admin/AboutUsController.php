@@ -6,9 +6,11 @@ use Illuminate\Routing\Controller as BaseController;
 use App\Repositories\AboutUsRepository;
 use App\Http\Requests\AboutUsRequest;
 use Illuminate\Http\JsonResponse;
+use App\Models\Admin;
 use App\Traits\SystemTrait;
+use Exception;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
-use DB;
 
 class AboutUsController extends BaseController
 {
@@ -51,7 +53,9 @@ class AboutUsController extends BaseController
             if ($dataInfo) {
                 $message = 'About Us '.(($dataInfo->wasChanged())?'Updated':'Created').' Successfully';
                 $this->storeAdminWorkLog($dataInfo->id,'about_us',$message);
-                $url = (auth('admin')->user()->can('about-us')) ? route('admin.aboutUs.index', ['type' => $dataInfo->type]) : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('about-us')) ? route('admin.aboutUs.index', ['type' => $dataInfo->type]) : null;
                 DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
 

@@ -1,9 +1,8 @@
 {
   "schema_version": "v1",
-  "name_for_model": "unique_prime",
-  "name_for_human": "Unique Prime",
-  "description_for_model": "Website for Unique Prime Engineering Solutions",
-  "description_for_human": "Provides engineering solutions",
-  "contact_email": "info@uniqueprime.com.bd",
+  "name_for_model": "electrolink_bangladesh",
+  "name_for_human": "Electrolink Bangladesh",
+  "description_for_model": "Website for Electrolink Bangladesh Power & Engineering Solutions",
+  "description_for_human": "Provides electrical testing equipment and industrial engineering solutions",
   "endpoints": []
 }

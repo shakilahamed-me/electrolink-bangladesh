@@ -1,5 +1,6 @@
 @php
-    $resources = App\Models\Blog::where('type', 'Blog')->where('status', 'Active')->latest()->take(3)->get();
+    $resources = App\Models\Blog::whereNull('deleted_at')->where('type', 'Blog')->where('status', 'Active')->latest()->take(3)->get();
+    $hasBlogs = $resources->count() > 0;
 @endphp
 
 
@@ -8,7 +9,7 @@
         <!--=== Footer Widget area ===-->
         <div class="footer-widget-area pt-60 pb-30">
             <div class="row">
-                <div class="col-lg-4 col-md-6 col-sm-12 order-1">
+                <div class="{{ $hasBlogs ? 'col-lg-3 col-md-6 col-sm-12' : 'col-lg-4 col-md-6 col-sm-12' }}">
                     <!--=== Footer Widget ===-->
                     <div class="footer-widget footer-about-widget mb-40">
                         <div class="widget-content">
@@ -29,84 +30,36 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-8 col-md-12 order-xl-2 order-2">
-                    <div class="row">
-                        <div class="col-md-5">
-                            <!--=== Footer Widget ===-->
-                            <div class="footer-widget footer-nav-widget mb-40">
-                                <h4 class="widget-title">Our Link</h4>
-                                <div class="widget-content">
-                                    <ul class="widget-nav">
-                                        <li><a href="{{ route('aboutUs') }}">About</a></li>
-                                        <li><a href="{{ route('ourBusiness') }}">Our Business</a></li>
-                                        <li><a href="{{ route('products') }}">Products</a></li>
-                                        <li><a href="{{ route('solutions') }}">Solutions</a></li>
-                                        <li><a href="{{ route('industries') }}">Industries</a></li>
-                                        <li><a href="{{ route('contactUs') }}">Contact us</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <!--=== Footer Widget ===-->
-                            <div class="footer-widget footer-contact-info-widget mb-40">
-                                <h4 class="widget-title">Address</h4>
-                                <div class="widget-content">
-                                    @if(!empty($siteInfo->address))
-                                    <div class="agricko-info-box mb-25">
-                                        <div class="icon">
-                                            <i class="far fa-map-marker-alt"></i>
-                                        </div>
-                                        <div class="content">
-                                            <span class="title">Location</span>
-                                            <p>{{ $siteInfo->address }}</p>
-                                        </div>
-                                    </div>
-                                    @endif
-                                    @if(!empty($siteInfo->email))
-                                    <div class="agricko-info-box mb-25">
-                                        <div class="icon">
-                                            <i class="far fa-envelope"></i>
-                                        </div>
-                                        <div class="content">
-                                            <span class="title">Email</span>
-                                            <p><a href="mailto:{{ $siteInfo->email }}">{{ $siteInfo->email }}</a></p>
-                                        </div>
-                                    </div>
-                                    @endif
-                                    @if(!empty($siteInfo->phone))
-                                    <div class="agricko-info-box mb-25">
-                                        <div class="icon">
-                                            <i class="far fa-phone-alt"></i>
-                                        </div>
-                                        <div class="content">
-                                            <span class="title">Phone</span>
-                                            <p><a href="tel:{{ $siteInfo->phone }}">{{ $siteInfo->phone }}</a></p>
-                                        </div>
-                                    </div>
-                                    @endif
-                                </div>
-                            </div>
+                <div class="{{ $hasBlogs ? 'col-lg-2 col-md-6 col-sm-12' : 'col-lg-3 col-md-6 col-sm-12' }}">
+                    <!--=== Footer Widget ===-->
+                    <div class="footer-widget footer-nav-widget mb-40">
+                        <h4 class="widget-title">Our Link</h4>
+                        <div class="widget-content">
+                            <ul class="widget-nav">
+                                <li><a href="{{ route('aboutUs') }}">About</a></li>
+                                <li><a href="{{ route('products') }}">Products</a></li>
+                                <li><a href="{{ route('solutions') }}">Solutions</a></li>
+                                <li><a href="{{ route('industries') }}">Industries</a></li>
+                                <li><a href="{{ route('contactUs') }}">Contact us</a></li>
+                            </ul>
                         </div>
                     </div>
                 </div>
-                @if($resources->count() > 0)
-                <div class="col-xl-3 col-md-6 order-2 order-xl-3">
+                @if($hasBlogs)
+                <div class="col-lg-3 col-md-6 col-sm-12">
                     <!--=== Footer Widget ===-->
                     <div class="footer-widget footer-recent-post-widget mb-40">
-                        <h4 class="widget-title">Recent Resources</h4>
+                        <h4 class="widget-title">Recent Blogs</h4>
                         <div class="widget-content">
                             @foreach ($resources as $res)
                                 <div class="recent-post-item">
                                     @if($res->image)
                                     <div class="thumbnail">
-                                        <img src="{{ asset($res->image) }}" alt="{{ $res->title }}">
+                                        <img src="{{ asset($res->image) }}" alt="{{ $res->title }}" loading="lazy">
                                     </div>
                                     @endif
                                     <div class="content">
-                                        <h6><a
-                                                href="{{ url($res->slug) }}">{{ $res->title }}</a>
-                                        </h6>
+                                        <h6><a href="{{ url($res->slug) }}">{{ $res->title }}</a></h6>
                                     </div>
                                 </div>
                             @endforeach
@@ -114,6 +67,47 @@
                     </div>
                 </div>
                 @endif
+                <div class="{{ $hasBlogs ? 'col-lg-4 col-md-6 col-sm-12' : 'col-lg-5 col-md-12 col-sm-12' }}">
+                    <!--=== Footer Widget ===-->
+                    <div class="footer-widget footer-contact-info-widget mb-40">
+                        <h4 class="widget-title">Address</h4>
+                        <div class="widget-content">
+                            @if(!empty($siteInfo->address))
+                            <div class="agricko-info-box mb-25">
+                                <div class="icon">
+                                    <i class="far fa-map-marker-alt"></i>
+                                </div>
+                                <div class="content">
+                                    <span class="title">Location</span>
+                                    <p>{{ $siteInfo->address }}</p>
+                                </div>
+                            </div>
+                            @endif
+                            @if(!empty($siteInfo->email))
+                            <div class="agricko-info-box mb-25">
+                                <div class="icon">
+                                    <i class="far fa-envelope"></i>
+                                </div>
+                                <div class="content">
+                                    <span class="title">Email</span>
+                                    <p><a href="mailto:{{ $siteInfo->email }}">{{ $siteInfo->email }}</a></p>
+                                </div>
+                            </div>
+                            @endif
+                            @if(!empty($siteInfo->phone))
+                            <div class="agricko-info-box mb-25">
+                                <div class="icon">
+                                    <i class="far fa-phone-alt"></i>
+                                </div>
+                                <div class="content">
+                                    <span class="title">Phone</span>
+                                    <p><a href="tel:{{ $siteInfo->phone }}">{{ $siteInfo->phone }}</a></p>
+                                </div>
+                            </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

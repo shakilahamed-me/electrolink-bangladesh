@@ -7,12 +7,14 @@ use App\Repositories\AdminRepository;
 use App\Http\Requests\AdminRequest;
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Repositories\RoleRepository;
+use App\Models\Admin;
 use App\Traits\SystemTrait;
 use Exception;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class AdminController extends BaseController
 {
@@ -121,7 +123,12 @@ class AdminController extends BaseController
             if ($request->hasFile('photo'))
                 $data['photo'] = $this->imageUpload($request->file('photo'), 'admins');
 
-            $data['password'] = ($request->filled('password')) ? bcrypt($request->password) : '';
+            if ($request->filled('password')) {
+                // Admin model's setPasswordAttribute hashes the value
+                $data['password'] = $request->password;
+            } else {
+                unset($data['password']);
+            }
 
             $dataInfo = $this->repository->create($data);
 
@@ -131,7 +138,9 @@ class AdminController extends BaseController
 
                 $this->storeAdminWorkLog($dataInfo->id, 'admins', $message);
 
-                $url = (auth('admin')->user()->can('Admin-List')) ? route('admin.admin.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('Admin-List')) ? route('admin.admin.index') : null;
 
                 DB::commit();
 
@@ -184,7 +193,9 @@ class AdminController extends BaseController
 
                 $this->storeAdminWorkLog($dataInfo->id, 'admins', $message);
 
-                $url = (auth('admin')->user()->can('Admin-List')) ? route('admin.admin.index') : null;
+                /** @var Admin|null $admin */
+                $admin = auth('admin')->user();
+                $url = ($admin && $admin->can('Admin-List')) ? route('admin.admin.index') : null;
 
                 DB::commit();
 
@@ -215,6 +226,10 @@ class AdminController extends BaseController
 
     public function destroy($id): JsonResponse
     {
+        if ((int) $id === (int) auth('admin')->id()) {
+            return response()->json($this->warningResponse('You cannot delete your own active account.', null, null), 200);
+        }
+
         DB::beginTransaction();
         try {
             if ($this->repository->delete($id)) {
@@ -300,9 +315,10 @@ class AdminController extends BaseController
             'password' => 'required|min:8|confirmed',
         ]);
 
+        /** @var Admin|null $admin */
         $admin = auth('admin')->user();
 
-        if (!\Illuminate\Support\Facades\Hash::check($request->current_password, $admin->password)) {
+        if (!$admin || !Hash::check($request->current_password, $admin->password)) {
             return response()->json(['status' => false, 'warningMessage' => 'Current password is incorrect.'], 200);
         }
 
@@ -319,6 +335,7 @@ class AdminController extends BaseController
             'photo' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
+        /** @var Admin|null $admin */
         $admin = auth('admin')->user();
         if (!empty($admin->photo)) {
             $this->fileDelete($admin->photo);

@@ -33,17 +33,18 @@ class CategoryRequest extends FormRequest
             case 'POST':
                 return [
                     'parent_id' => "nullable",
-                    'image' => "image",
+                    'image' => "nullable|image",
                     'name' => "required|string",
                     'type' => "required",
                     'slug' => ['nullable', 'string', $slugRule],
                     'meta_keywords' => "nullable|string",
-                    'meta_description' => "required|string",
+                    'meta_description' => "nullable|string",
                     'meta_title' => "nullable|string",
                     'tagline' => "nullable|string",
                     'description' => "nullable|string",
                     'module' => "nullable|string",
                     'sorting' => "nullable|integer",
+                    'status' => "nullable|in:Active,Inactive",
                     'faq_question' => "nullable|array",
                     'faq_answer' => "nullable|array",
                 ];
@@ -53,17 +54,18 @@ class CategoryRequest extends FormRequest
             case 'PUT':
                 return [
                     'parent_id' => "nullable",
-                    'image' => "image",
+                    'image' => "nullable|image",
                     'name' => "required|string",
                     'type' => "required",
                     'slug' => ['nullable', 'string', $slugRule],
                     'meta_keywords' => "nullable|string",
-                    'meta_description' => "required|string",
+                    'meta_description' => "nullable|string",
                     'meta_title' => "nullable|string",
                     'tagline' => "nullable|string",
                     'description' => "nullable|string",
                     'module' => "nullable|string",
                     'sorting' => "nullable|integer",
+                    'status' => "nullable|in:Active,Inactive",
                 ];
                 break;
         }

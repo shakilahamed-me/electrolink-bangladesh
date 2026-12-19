@@ -33,7 +33,6 @@ use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\VisitorLogController;
 use App\Http\Controllers\Admin\SystemErrorLogController;
 use App\Http\Controllers\Admin\SolutionsController;
-use App\Http\Controllers\Admin\OurBusinessController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\WhyItMatterController;
 
@@ -307,8 +306,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::get('/create', [FooterMenuController::class, 'create'])->name('create');
 
         Route::delete('/{id}', [FooterMenuController::class, 'destroy'])->name('delete');
-
-        Route::get('/load/child/menu', [FooterMenuController::class, 'loadChildMenu'])->name('loadChildMenu');
     });
 
     // for footer Blog
@@ -327,8 +324,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::get('/create', [BlogController::class, 'create'])->name('create');
 
         Route::delete('/{id}', [BlogController::class, 'destroy'])->name('delete');
-
-        Route::get('/load/child/menu', [BlogController::class, 'loadChildMenu'])->name('loadChildMenu');
     });
 
     // for footer Blog
@@ -347,8 +342,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::get('/create', [ContentController::class, 'create'])->name('create');
 
         Route::delete('/{id}', [ContentController::class, 'destroy'])->name('delete');
-
-        Route::get('/load/child/menu', [ContentController::class, 'loadChildMenu'])->name('loadChildMenu');
     });
 
     // for newsevent
@@ -495,12 +488,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::post('/', [AboutUsController::class, 'store'])->name('store');
     });
 
-    //for Our business
-    Route::group(['prefix' => 'our-business', 'as' => 'ourBusiness.'],function (){
-        Route::get('/', [OurBusinessController::class, 'index'])->name('index');
-        Route::post('/', [OurBusinessController::class, 'store'])->name('store');
-    });
-
     //for Contact us
     Route::group(['prefix' => 'contact-us', 'as' => 'contactUs.'], function () {
 
@@ -508,13 +495,7 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
 
         Route::get('/status/change', [ContactUsController::class, 'changeStatus'])->name('status.change');
 
-        Route::get('/{id}/edit', [ContactUsController::class, 'edit'])->name('edit');
-
-        Route::post('/update', [ContactUsController::class, 'update'])->name('update');
-
         Route::post('/', [ContactUsController::class, 'store'])->name('store');
-
-        Route::get('/create', [ContactUsController::class, 'create'])->name('create');
 
         Route::delete('/{id}', [ContactUsController::class, 'destroy'])->name('delete');
     });

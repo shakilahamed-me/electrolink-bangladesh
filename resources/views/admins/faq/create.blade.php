@@ -24,7 +24,6 @@
                                 <label>Type</label>
                                 <select name="type" id="type" class="form-control">
                                     <option value="">--Select Type--</option>
-                                    <option value="Product">Product</option>
                                     <option value="Industry">Industry</option>
                                     <option value="Solution">Solution</option>
                                     <option value="Resource">Resource</option>

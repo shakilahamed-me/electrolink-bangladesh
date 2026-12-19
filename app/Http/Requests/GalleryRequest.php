@@ -28,7 +28,7 @@ class GalleryRequest extends FormRequest
             case 'POST':
                 return [
                     'name' => 'nullable|string',
-                    'image' => 'nullable',
+                    'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
                     'sorting' => 'nullable|integer',
                 ];
                 break;
@@ -37,7 +37,7 @@ class GalleryRequest extends FormRequest
             case 'PUT':
                 return [
                     'name' => 'nullable|string',
-                    'image' => 'nullable',
+                    'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
                     'sorting' => 'nullable|integer',
                 ];
                 break;

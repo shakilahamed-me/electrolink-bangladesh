@@ -32,31 +32,29 @@
         <!--====== End Page Banner ======-->
         @if($whoWeAre && ($whoWeAre->title || $whoWeAre->description || $whoWeAre->image))
         <!--====== Start Who We Are Section ======-->
-        <section class="about-who-sec">
+        <section class="about-intro-sec">
             <div class="container">
-                <div class="about-who-card" data-aos="fade-up" data-aos-duration="900">
-                    <div class="row align-items-center g-4">
-                        <div class="{{ $whoWeAre->image ? 'col-lg-7' : 'col-lg-12' }}">
-                            @if($whoWeAre->sub_title)
-                                <span class="about-eyebrow">{{ $whoWeAre->sub_title }}</span>
-                            @endif
-                            @if($whoWeAre->title)
-                                <h2 class="about-who-title">{{ $whoWeAre->title }}</h2>
-                            @endif
-                            @if($whoWeAre->description)
-                                <div class="about-desc cms-content">
-                                    {!! $whoWeAre->description !!}
-                                </div>
-                            @endif
-                        </div>
-                        @if($whoWeAre->image)
-                        <div class="col-lg-5">
-                            <div class="about-who-media">
-                                <img src="{{ asset($whoWeAre->image) }}" alt="{{ $whoWeAre->title ?? 'Who We Are' }}">
+                <div class="row align-items-center g-5">
+                    <div class="{{ $whoWeAre->image ? 'col-lg-6' : 'col-lg-12' }}">
+                        @if($whoWeAre->sub_title)
+                            <span class="about-intro-eyebrow">{{ $whoWeAre->sub_title }}</span>
+                        @endif
+                        @if($whoWeAre->title)
+                            <h2 class="about-intro-title">{{ $whoWeAre->title }}</h2>
+                        @endif
+                        @if($whoWeAre->description)
+                            <div class="about-intro-desc cms-content">
+                                {!! $whoWeAre->description !!}
                             </div>
-                        </div>
                         @endif
                     </div>
+                    @if($whoWeAre->image)
+                    <div class="col-lg-6">
+                        <div class="about-intro-media">
+                            <img src="{{ asset($whoWeAre->image) }}" alt="{{ $whoWeAre->title ?? 'Who We Are' }}">
+                        </div>
+                    </div>
+                    @endif
                 </div>
             </div>
         </section>
@@ -71,33 +69,30 @@
 
         @if($mvvItems->count() > 0)
         <!--====== Start Mission, Vision & Values Section ======-->
-        <section class="about-pillars-sec">
+        <section class="about-cards-sec">
             <div class="container">
-                <div class="about-pillars-stack">
-                    @foreach($mvvItems as $index => $item)
-                        <div class="about-pillar-card" data-aos="fade-up" data-aos-duration="{{ 900 + $index * 100 }}">
-                            <div class="row align-items-center g-4">
-                                <div class="{{ $item->image ? 'col-lg-7' : 'col-lg-12' }} {{ $index % 2 === 1 ? 'order-lg-2' : '' }}">
-                                    <div class="about-pillar-meta">
-                                        <span class="about-pillar-num">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                <div class="row g-4 justify-content-center">
+                    @foreach($mvvItems as $item)
+                        <div class="col-lg-4 col-md-6 col-12 d-flex align-items-stretch">
+                            <div class="about-feature-card w-100">
+                                <div class="about-feature-head">
+                                    @if($item->image)
+                                        <div class="about-feature-thumb">
+                                            <img src="{{ asset($item->image) }}" alt="{{ $item->title ?? 'About' }}">
+                                        </div>
+                                    @endif
+                                    <div>
                                         @if($item->sub_title)
-                                            <span class="about-eyebrow mb-0">{{ $item->sub_title }}</span>
+                                            <span class="about-feature-eyebrow">{{ $item->sub_title }}</span>
+                                        @endif
+                                        @if($item->title)
+                                            <h3 class="about-feature-title">{{ $item->title }}</h3>
                                         @endif
                                     </div>
-                                    @if($item->title)
-                                        <h3 class="about-pillar-title">{{ $item->title }}</h3>
-                                    @endif
-                                    @if($item->description)
-                                        <div class="about-desc cms-content">
-                                            {!! $item->description !!}
-                                        </div>
-                                    @endif
                                 </div>
-                                @if($item->image)
-                                    <div class="col-lg-5 {{ $index % 2 === 1 ? 'order-lg-1' : '' }}">
-                                        <div class="about-pillar-media">
-                                            <img src="{{ asset($item->image) }}" alt="{{ $item->title ?? 'About Section' }}">
-                                        </div>
+                                @if($item->description)
+                                    <div class="about-feature-desc cms-content">
+                                        {!! $item->description !!}
                                     </div>
                                 @endif
                             </div>

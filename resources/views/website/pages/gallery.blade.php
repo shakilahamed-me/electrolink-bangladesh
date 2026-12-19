@@ -30,19 +30,25 @@
         @endif
         <!--====== End Page Banner ======-->
         <!--====== Start Gallery Grid Section ======-->
-        <section class="gallery-grid-sec pt-100 pb-100">
+        <section class="gallery-grid-sec">
             <div class="container">
-                <div class="row">
-                    @foreach ( $gallerylist as $gallery)
-                    <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
-                        <div class="gallery-image-wrap" data-aos="fade-up" data-aos-duration="{{ 1000 + $loop->index * 200 }}" style="overflow: hidden;">
-                            <a href="{{ asset($gallery->image) }}" class="img-popup" data-fancybox="gallery" title="{{ $gallery->name }}">
-                                <img src="{{ asset($gallery->image) }}" alt="{{ $gallery->name }}" style="width: 100%; height: 300px; object-fit: cover; transition: transform 0.3s; display: block;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                            </a>
-                        </div>
+                @if($gallerylist->count() > 0)
+                    <div class="gallery-grid">
+                        @foreach ($gallerylist as $gallery)
+                            <div class="gallery-image-wrap">
+                                <a href="{{ asset($gallery->image) }}" class="img-popup" data-fancybox="gallery">
+                                    <img src="{{ asset($gallery->image) }}" alt="{{ $gallery->name ?? 'Gallery Image' }}" loading="lazy">
+                                </a>
+                            </div>
+                        @endforeach
                     </div>
-                    @endforeach
-                </div>
+                @else
+                    <div class="gl-empty">
+                        <i class="far fa-images"></i>
+                        <h3>No Gallery Items Found</h3>
+                        <p>Gallery photos will appear here once added from the dashboard.</p>
+                    </div>
+                @endif
             </div>
         </section><!--====== End Gallery Grid Section ======-->
 
@@ -72,11 +78,16 @@
 @push('js')
 <script>
     $(document).ready(function() {
-        if($.fn.magnificPopup) {
+        if ($.fn.magnificPopup) {
             $('.img-popup').magnificPopup({
                 type: 'image',
                 gallery: {
                     enabled: true
+                },
+                image: {
+                    titleSrc: function() {
+                        return '';
+                    }
                 }
             });
         }

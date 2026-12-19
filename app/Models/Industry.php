@@ -31,10 +31,22 @@ class Industry extends Model
 
         static::creating(function ($model) {
             $model->created_at = now();
+            if (is_null($model->sorting) || $model->sorting === '') {
+                $model->sorting = 0;
+            }
+            if (empty($model->status)) {
+                $model->status = 'Active';
+            }
+            if (empty($model->slug) && !empty($model->title)) {
+                $model->slug = \Illuminate\Support\Str::slug($model->title);
+            }
         });
 
         static::updating(function ($model) {
             $model->updated_at = now();
+            if (is_null($model->sorting) || $model->sorting === '') {
+                $model->sorting = 0;
+            }
         });
     }
 
@@ -55,6 +67,6 @@ class Industry extends Model
 
     public function getImageAttribute($value)
     {
-        return $value ? asset('storage/' . $value) : null;
+        return storageFileUrl($value);
     }
 }

@@ -31,29 +31,16 @@ class ServicesRequest extends FormRequest
         }
         switch ($this->method()) {
             case 'POST':
-                return [
-                    'title' => 'nullable|string|max:255',
-                    'tag_line' => 'nullable|string|max:255',
-                    'slug' => ['nullable', 'string', $slugRule],
-                    'image' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
-                    'meta_title' => 'nullable|string|max:500',
-                    'meta_keywords' => 'nullable|string|max:500',
-                    'meta_description' => 'nullable|string|max:1000',
-
-                ];
-                break;
-
             case 'PATCH':
             case 'PUT':
                 return [
-                    'title' => 'nullable|string|max:255',
+                    'title' => 'required|string|max:255',
                     'tag_line' => 'nullable|string|max:255',
                     'slug' => ['nullable', 'string', $slugRule],
                     'image' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
                     'meta_title' => 'nullable|string|max:500',
                     'meta_keywords' => 'nullable|string|max:500',
                     'meta_description' => 'nullable|string|max:1000',
-                   
                 ];
                 break;
         }

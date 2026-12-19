@@ -23,7 +23,6 @@ class Blog extends Model
         'status',
         'type',
         'image',
-        'is_activity',
     ];
 
     protected $appends = ['date_time'];

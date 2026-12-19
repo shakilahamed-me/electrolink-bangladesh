@@ -36,7 +36,7 @@
                     <!--====  Site Branding  ===-->
                     <div class="site-branding">
                         <a href="{{ route('home') }}" class="brand-logo">
-                            <img src="{{ asset($siteInfo->logo) }}" alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions' }}" loading="lazy">
+                            <img src="{{ asset($siteInfo->logo) }}" alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions' }}">
                         </a>
                     </div>
                     <!--=== Theme Main Menu ===-->
@@ -50,14 +50,33 @@
                             </div>
                         </div>
                         <!--=== Main Menu ===-->
+                        @php
+                            $currentModule = $module ?? ($categoryInfo->module ?? null);
+                            $isHomeActive = request()->routeIs('home');
+                            $isAboutActive = request()->routeIs('aboutUs');
+                            $isProductsActive = request()->routeIs('products', 'products.catalog', 'brands', 'brand.details')
+                                || isset($productInfo)
+                                || $currentModule === 'Product';
+                            $isIndustriesActive = request()->routeIs('industries')
+                                || isset($industry)
+                                || $currentModule === 'Industry';
+                            $isSolutionsActive = request()->routeIs('solutions')
+                                || isset($solution)
+                                || $currentModule === 'Solution';
+                            $isBlogActive = request()->routeIs('resources', 'resource.details', 'activities', 'activitesDetails', 'news', 'news.details', 'events', 'events.details')
+                                || (isset($blogInfo) && (($blogInfo->type ?? '') === 'Blog'))
+                                || $currentModule === 'Resource';
+                            $isGalleryActive = request()->routeIs('gallery');
+                            $isContactActive = request()->routeIs('contactUs');
+                        @endphp
                         <nav class="main-menu">
                             <ul>
-                                <li class="menu-item">
+                                <li class="menu-item {{ $isHomeActive ? 'active' : '' }}">
                                     <a href="{{ url('/') }}">
                                         <span class="nav-link-text">Home<span class="iconic-hover-line"></span></span>
                                     </a>
                                 </li>
-                                <li class="menu-item">
+                                <li class="menu-item {{ $isAboutActive ? 'active' : '' }}">
                                     <a href="{{ route('aboutUs') }}">
                                         <span class="nav-link-text">About<span class="iconic-hover-line"></span></span>
                                     </a>
@@ -65,13 +84,35 @@
 
                                 {{-- Products Menu --}}
                                 @php
-                                    $productModule = App\Models\Category::where('module', 'Product')->where('type', 'Main')->whereNull('deleted_at')->where('status', 'Active')->with(['subCategories.childCategories'])->orderBy('sorting', 'asc')->get();
+                                    $activeProdRefs = App\Models\Product::where('status', 'Active')->get(['category_id', 'sub_category_id']);
+                                    $activeProdCatIds = $activeProdRefs->pluck('category_id')->filter()->unique();
+                                    $activeProdSubIds = $activeProdRefs->pluck('sub_category_id')->filter()->unique();
+
+                                    $productModule = App\Models\Category::where('module', 'Product')
+                                        ->where('type', 'Main')
+                                        ->whereNull('deleted_at')
+                                        ->where('status', 'Active')
+                                        ->with(['subCategories' => function($q) use ($activeProdSubIds) {
+                                            $q->whereNull('deleted_at')
+                                              ->where('status', 'Active')
+                                              ->whereIn('id', $activeProdSubIds->isNotEmpty() ? $activeProdSubIds : [-1])
+                                              ->orderBy('sorting', 'asc');
+                                        }, 'subCategories.childCategories'])
+                                        ->orderBy('sorting', 'asc')
+                                        ->get()
+                                        ->filter(function($main) use ($activeProdCatIds) {
+                                            return $activeProdCatIds->contains($main->id) || $main->subCategories->count() > 0;
+                                        })
+                                        ->values();
                                 @endphp
-                                <li class="menu-item has-mega-menu">
+                                <li class="menu-item has-mega-menu {{ $isProductsActive ? 'active' : '' }}">
                                     <a href="{{ route('products') }}">
                                         <span class="nav-link-text">Products<span class="iconic-hover-line"></span></span>
-                                        <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
+                                        @if($productModule->count() > 0)
+                                            <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
+                                        @endif
                                     </a>
+                                    @if($productModule->count() > 0)
                                     <div class="mega-menu">
                                         <div class="row w-100 m-0">
                                             @foreach ($productModule as $main)
@@ -110,17 +151,21 @@
                                             @endforeach
                                         </div>
                                     </div>
+                                    @endif
                                 </li>
 
                                 {{-- Industries Menu --}}
                                 @php
                                     $industryModule = App\Models\Category::where('module', 'Industry')->where('type', 'Main')->whereNull('deleted_at')->where('status', 'Active')->with(['industries' => function($q) { $q->whereNull('deleted_at')->where('status', 'Active'); }])->orderBy('sorting', 'asc')->get();
                                 @endphp
-                                <li class="menu-item has-mega-menu">
+                                <li class="menu-item has-mega-menu {{ $isIndustriesActive ? 'active' : '' }}">
                                     <a href="{{ route('industries') }}">
                                         <span class="nav-link-text">Industries<span class="iconic-hover-line"></span></span>
-                                        <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
+                                        @if($industryModule->count() > 0)
+                                            <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
+                                        @endif
                                     </a>
+                                    @if($industryModule->count() > 0)
                                     <div class="mega-menu">
                                         <div class="row w-100 m-0">
                                             @foreach ($industryModule as $main)
@@ -152,17 +197,21 @@
                                             @endforeach
                                         </div>
                                     </div>
+                                    @endif
                                 </li>
 
                                 {{-- Solutions Menu --}}
                                 @php
                                     $solutionModule = App\Models\Category::where('module', 'Solution')->where('type', 'Main')->whereNull('deleted_at')->where('status', 'Active')->with(['solutions' => function($q) { $q->whereNull('deleted_at')->where('status', 'Active'); }])->orderBy('sorting', 'asc')->get();
                                 @endphp
-                                <li class="menu-item has-mega-menu">
+                                <li class="menu-item has-mega-menu {{ $isSolutionsActive ? 'active' : '' }}">
                                     <a href="{{ route('solutions') }}">
                                         <span class="nav-link-text">Solutions<span class="iconic-hover-line"></span></span>
-                                        <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
+                                        @if($solutionModule->count() > 0)
+                                            <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
+                                        @endif
                                     </a>
+                                    @if($solutionModule->count() > 0)
                                     <div class="mega-menu">
                                         <div class="row w-100 m-0">
                                             @foreach ($solutionModule as $main)
@@ -194,60 +243,25 @@
                                             @endforeach
                                         </div>
                                     </div>
-                                </li>
-
-                                {{-- Resources Menu --}}
-                                @php
-                                    $resourceModule = App\Models\Category::where('module', 'Resource')->where('type', 'Main')->whereNull('deleted_at')->where('status', 'Active')->with(['blogs' => function($q) { $q->whereNull('deleted_at')->where('status', 'Active')->where('type', 'Blog'); }])->orderBy('sorting', 'asc')->get();
-                                @endphp
-                                <li class="menu-item has-mega-menu">
-                                    <a href="{{ route('resources') }}">
-                                        <span class="nav-link-text">Resources<span class="iconic-hover-line"></span></span>
-                                        <i class="far fa-angle-down ms-1" style="font-size:11px;"></i>
-                                    </a>
-                                    @if($resourceModule->count() > 0)
-                                    <div class="mega-menu">
-                                        <div class="row w-100 m-0">
-                                            @foreach ($resourceModule as $main)
-                                                <div class="col-lg-3 col-md-6 mega-menu-item">
-                                                    <div class="mega-menu-title-wrap">
-                                                        <span class="mega-menu-pill"></span>
-                                                        <a href="{{ url($main->slug) }}" class="mega-menu-title">{{ $main->name }}</a>
-                                                        @if($main->blogs->count() > 0)
-                                                            <div class="mega-menu-toggle"><i class="fas fa-chevron-down"></i></div>
-                                                        @endif
-                                                    </div>
-                                                    @if($main->blogs->count() > 0)
-                                                    <ul class="mega-menu-list">
-                                                        @foreach ($main->blogs->take(12) as $blog)
-                                                            <li>
-                                                                <a href="{{ url($blog->slug) }}" class="sub-cat-link">
-                                                                    <span>{{ $blog->title }}</span>
-                                                                </a>
-                                                            </li>
-                                                        @endforeach
-                                                        @if($main->blogs->count() > 12)
-                                                            <li>
-                                                                <a href="{{ url($main->slug) }}" class="mega-menu-more">View all ({{ $main->blogs->count() }}) &rarr;</a>
-                                                            </li>
-                                                        @endif
-                                                    </ul>
-                                                    @endif
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
                                     @endif
                                 </li>
 
-                                <li class="menu-item">
+                                {{-- Blog Menu --}}
+                                <li class="menu-item {{ $isBlogActive ? 'active' : '' }}">
+                                    <a href="{{ route('resources') }}">
+                                        <span class="nav-link-text">Blog<span class="iconic-hover-line"></span></span>
+                                    </a>
+                                </li>
+
+                                <li class="menu-item {{ $isGalleryActive ? 'active' : '' }}">
                                     <a href="{{ route('gallery') }}">
                                         <span class="nav-link-text">Gallery<span class="iconic-hover-line"></span></span>
                                     </a>
                                 </li>
-                                <li class="menu-item">
-                                    <a href="{{ route('ourBusiness') }}">
-                                        <span class="nav-link-text">Our Business<span class="iconic-hover-line"></span></span>
+
+                                <li class="menu-item {{ $isContactActive ? 'active' : '' }}">
+                                    <a href="{{ route('contactUs') }}">
+                                        <span class="nav-link-text">Contact<span class="iconic-hover-line"></span></span>
                                     </a>
                                 </li>
                             </ul>
@@ -268,7 +282,7 @@
                     <div class="nav-right-item">
                         <div class="nav-action">
                             @php
-                                $portUrl = !empty($siteInfo->portfolio_url) ? asset($siteInfo->portfolio_url) : route('aboutUs');
+                                $portUrl = !empty($siteInfo->portfolio_url) ? $siteInfo->portfolio_url : route('aboutUs');
                             @endphp
                             <a href="{{ $portUrl }}" target="_blank" class="iconic-portfolio-btn d-none d-md-inline-flex">
                                 <span>Portfolio</span>

@@ -6,7 +6,7 @@ use Illuminate\Routing\Controller as BaseController;
 use App\Repositories\VisitorLogRepository;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class VisitorLogController extends BaseController
 {

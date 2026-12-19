@@ -8,7 +8,7 @@
                     <h2 class="content-header-title float-left mb-0">Main Category Create</h2>
                 </div>
                 <div class="col-4 d-flex flex-row-reverse px-0">
-                    <a class="btn btn-primary btn-round btn-sm " href="{{ route(($routePrefix ?? 'admin') . '.category.main.index') }}"><i
+                    <a class="btn btn-primary btn-round btn-sm" href="{{ route(($routePrefix ?? 'admin') . '.category.main.index') }}"><i
                             data-feather="list"></i> List View</a>
                 </div>
             </div>
@@ -20,8 +20,9 @@
                             @csrf
                             <input type="hidden" name="type" value="Main">
                             <input type="hidden" name="module" value="{{ $module ?? 'Product' }}">
-                            <div class="col-md-4 col-sm-6 form-group">
-                                <label class="form-label">Title <span class="text-danger">*</span></label>
+
+                            <div class="col-md-6 col-sm-12 form-group">
+                                <label class="form-label">Category Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control custom-input" name="name" id="category_title"
                                     required placeholder="Enter Category Name" />
                                 @if ($errors->has('name'))
@@ -29,70 +30,35 @@
                                 @endif
                             </div>
 
-
-                            <div class="col-md-4 col-sm-6 form-group">
-                                <label class="form-label">Slug</label>
+                            <div class="col-md-6 col-sm-12 form-group">
+                                <label class="form-label">Slug (Auto-generated)</label>
                                 <input type="text" class="form-control custom-input" name="slug" id="slug"
-                                    placeholder="Enter Slug Here" />
+                                    placeholder="Auto-generated from name" />
                             </div>
-                            <div class="col-md-4 col-sm-6 form-group">
-                                <label class="form-label">Meta Title</label>
-                                <input type="text" class="form-control custom-input" name="meta_title" id="meta_title"
-                                    placeholder="Enter Meta Title" />
-                                @if ($errors->has('meta_title'))
-                                    <span class="error">{{ $errors->first('meta_title') }}</span>
-                                @endif
-                            </div>
-                            <div class="col-md-4 col-sm-6 form-group">
-                                <label class="form-label">Meta Keyword</label>
-                                <input type="text" class="form-control custom-input" name="meta_keywords"
-                                    id="meta_keywords" placeholder="Type Meta Keyword" />
-                            </div>
-                            <div class="col-md-4 col-sm-6 form-group">
-                                <label class="form-label">Tagline</label>
-                                <input type="text" class="form-control custom-input" name="tagline" id="tagline"
-                                    placeholder="Category Tag line " />
-                            </div>
-                            <div class="col-md-4 col-sm-6 form-group" id="sorting_field">
-                                <label class="form-label">Sorting</label>
-                                <input type="number" class="form-control custom-input" name="sorting" id="sorting"
-                                    placeholder="Category Sorting " />
-                            </div>
-                            <div class="col-md-4 col-sm-6 form-group">
-                                <label class="form-label">Image</label>
-                                <input type="file" name="image" class="form-control custom-input"
-                                    placeholder="Category Image">
+
+                            <div class="col-md-4 col-sm-12 form-group">
+                                <label class="form-label">Category Image (Thumbnail)</label>
+                                <input type="file" name="image" class="form-control custom-input" accept="image/*"
+                                    onchange="previewImage(event)">
+                                <img id="image-preview" src="#" alt="Image Preview"
+                                    style="display:none; margin-top:8px; height:52px; width:52px; object-fit:contain; border:1px solid #e7ebef; padding:3px; border-radius:4px;" />
                                 @if ($errors->has('image'))
                                     <span class="error">{{ $errors->first('image') }}</span>
                                 @endif
                             </div>
 
-                            <div class="col-md-12 col-sm-6 form-group">
-                                <label class="form-label">Meta Description <span class="text-danger">*</span></label>
-                                <textarea required class="form-control custom-input" name="meta_description" id="meta_description" rows="5"
-                                    placeholder="Enter Target Description"></textarea>
+                            <div class="col-md-4 col-sm-6 form-group" id="sorting_field">
+                                <label class="form-label">Display Sort Order (Sequence)</label>
+                                <input type="number" class="form-control custom-input" name="sorting" id="sorting"
+                                    value="0" placeholder="e.g. 1" />
                             </div>
 
-                            <div class="col-md-12 col-sm-6 form-group">
-                                <label class="form-label">Description</label>
-                                <textarea class="form-control custom-input" name="description" id="description" rows="5"
-                                    placeholder="Description"></textarea>
-                            </div>
-
-                            <div class="col-md-12 mt-2">
-                                <div class="card border">
-                                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                                        <h4 class="mb-0">Frequently Asked Questions (FAQs)</h4>
-                                        <button type="button" class="btn btn-sm btn-success add-faq">
-                                            <i data-feather="plus"></i> Add FAQ
-                                        </button>
-                                    </div>
-                                    <div class="card-body">
-                                        <div id="faq-container">
-                                            {{-- FAQ items will be added here --}}
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="col-md-4 col-sm-6 form-group">
+                                <label class="form-label">Status</label>
+                                <select name="status" class="form-control custom-input">
+                                    <option value="Active" selected>Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
                             </div>
 
                             <div class="col-12 d-flex flex-row-reverse mt-2">
@@ -106,99 +72,28 @@
                         </form>
                     </div>
                 </div>
-            </div> <!-- end col -->
+            </div>
         </div>
     </div>
 @endsection
 
 @push('js')
     <script type="text/javascript">
-        $('#category_title').keyup(function(e) {
-            $('#slug').val(convertToSlug($(this).val()));
+        $('#category_title').keyup(function() {
+            $('#slug').val($(this).val().toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, ''));
         });
 
-        function convertToSlug(Text) {
-            return Text.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+        function previewImage(event) {
+            const input = event.target;
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function() {
+                    const preview = document.getElementById('image-preview');
+                    preview.src = reader.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
         }
-
-        $(document).on('click', '.add-faq', function() {
-            let html = `
-                <div class="faq-item border p-2 mb-2">
-                    <div class="row">
-                        <div class="col-md-11">
-                            <div class="form-group">
-                                <label>Question</label>
-                                <input type="text" name="faq_question[]" class="form-control" placeholder="Enter Question">
-                            </div>
-                            <div class="form-group mb-0">
-                                <label>Answer</label>
-                                <textarea name="faq_answer[]" class="form-control" rows="3" placeholder="Enter Answer"></textarea>
-                            </div>
-                        </div>
-                        <div class="col-md-1 d-flex align-items-center justify-content-center">
-                            <button type="button" class="btn btn-sm btn-danger remove-faq">
-                                <i data-feather="trash"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>`;
-            $('#faq-container').append(html);
-            feather.replace();
-        });
-
-        $(document).on('click', '.remove-faq', function() {
-            $(this).closest('.faq-item').remove();
-        });
-    </script>
-
-    <script src="https://cdn.ckeditor.com/4.20.0/standard/ckeditor.js"></script>
-    <script>
-        CKEDITOR.replace('description', {
-            filebrowserUploadUrl: "{{ route('admin.imageUpload', ['_token' => csrf_token()]) }}",
-            filebrowserUploadMethod: 'form',
-            width: "100%",
-            height: "300px",
-            toolbar: [{
-                    name: 'document',
-                    items: ['Preview']
-                },
-                {
-                    name: 'clipboard',
-                    items: ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo']
-                },
-                {
-                    name: 'editing',
-                    items: ['Find', 'Replace', '-', 'SelectAll', '-', 'Scayt']
-                },
-                {
-                    name: 'insert',
-                    items: ['Image', 'Table', 'HorizontalRule', 'Smiley', 'SpecialChar', 'PageBreak']
-                },
-                '/',
-                {
-                    name: 'styles',
-                    items: ['Styles', 'Format']
-                },
-                {
-                    name: 'basicstyles',
-                    items: ['Bold', 'Italic', 'Strike', '-', 'RemoveFormat']
-                },
-                {
-                    name: 'paragraph',
-                    items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', 'list',
-                        'blocks', 'align', 'bidi', 'paragraph', 'justify', 'left', 'right'
-                    ]
-                },
-                {
-                    name: 'links',
-                    items: ['Link', 'Unlink', 'Anchor']
-                },
-                {
-                    name: 'tools',
-                    items: ['Maximize', '-', 'About']
-                },
-
-            ],
-        });
     </script>
 @endpush

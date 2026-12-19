@@ -123,7 +123,7 @@ class ProductService
         if ($categoryInfo->type == 'Child')
             $query->where('normal_category_id', $categoryInfo->id);
 
-        $dataList = $query->paginate(9);
+        $dataList = $query->paginate(12);
 
         return $dataList;
     }
@@ -139,7 +139,7 @@ class ProductService
                 ->orWhere('meta_description', 'like', '%' . $searchText . '%');
         });
 
-        $dataList = $query->paginate(9);
+        $dataList = $query->paginate(12);
 
         return $dataList;
     }
@@ -149,7 +149,7 @@ class ProductService
             ->where('status', 'Active')
             ->orderBy('total_view', 'desc');
 
-        $dataList = $query->paginate(9);
+        $dataList = $query->paginate(12);
 
         return $dataList;
     }
@@ -160,7 +160,7 @@ class ProductService
             ->where('status', 'Active')
             ->inRandomorder();
 
-        $dataList = $query->paginate(9);
+        $dataList = $query->paginate(12);
 
         return $dataList;
     }
@@ -183,7 +183,7 @@ class ProductService
             ->where('has_discount', 1)
             ->inRandomOrder();
 
-        $dataList = $query->paginate(9);
+        $dataList = $query->paginate(12);
 
         return $dataList;
     }

@@ -19,7 +19,7 @@
                         <form class="row" id="ajax_form" action="{{ route('admin.product.store') }}" method="POST"
                             enctype="multipart/form-data">
                             @csrf
-                            <div class="form-group col-md-12 col-sm-6">
+                            <div class="form-group col-md-6 col-sm-12">
                                 <strong>Product Title</strong>
                                 <input type="text" class="form-control custom-input" name="name" id="product_title"
                                     required placeholder="Product Name" value="{{ old('name') }}" />
@@ -27,45 +27,17 @@
                                     <span class="error">{{ $errors->first('name') }}</span>
                                 @endif
                             </div>
-                            <div class="col-sm-4 col-md-12 form-group">
+                            <div class="col-md-6 col-sm-12 form-group">
                                 <strong>Slug</strong>
                                 <input type="text" class="form-control custom-input" name="slug" id="slug"
                                     placeholder="Slug Here" value="{{ old('slug') }}" />
                             </div>
-                            <div class="col-sm-4 col-md-12 form-group">
-                                <strong>Tag line</strong>
-                                <input type="text" class="form-control custom-input" name="tagline" id="tagline"
-                                    placeholder="Tag Line Here" value="{{ old('tagline') }}" />
-                            </div>
-                            <div class="col-sm-4 col-md-12 form-group">
-                                <strong>Availability</strong>
-                                <input type="text" class="form-control custom-input" name="availability" id="availability"
-                                    placeholder="e.g. Ready Stock, Pre-Order, Out of Stock" value="{{ old('availability') }}" />
-                            </div>
-                            <div class="col-sm-6 col-md-12 form-group">
-                                <strong>Meta Title</strong>
-                                <input type="text" class="form-control custom-input" name="meta_title" id="meta_title"
-                                    placeholder=" Meta Title" value="{{ old('meta_title') }}" />
-                                @if ($errors->has('meta_title'))
-                                    <span class="error">{{ $errors->first('meta_title') }}</span>
-                                @endif
-                            </div>
-                            <div class=" col-sm-6 col-md-12 form-group">
-                                <strong>Meta Keywords</strong>
-                                <input type="text" class="form-control custom-input" name="meta_key" id="meta_key"
-                                    placeholder=" Meta Keywords" value="{{ old('meta_key') }}" />
-                            </div>
-                            <div class="col-sm-6 col-md-12 form-group">
-                                <strong>Meta Description</strong>
-                                <textarea required class="form-control custom-input" name="meta_description" id="meta_description" rows="5"
-                                    placeholder="Meta Description"></textarea>
-                            </div>
-                            <div class="col-sm-6 col-md-12 form-group">
+                            <div class="col-sm-12 col-md-12 form-group">
                                 <strong>Short Description</strong>
-                                <textarea class="form-control custom-input" name="short_description" id="short_description" rows="5"
+                                <textarea class="form-control custom-input" name="short_description" id="short_description" rows="4"
                                     placeholder="Short Description"></textarea>
                             </div>
-                            <div class="col-sm-6 col-md-6 form-group">
+                            <div class="col-md-12 col-sm-12 form-group">
                                 <strong>Thumbnail</strong>
                                 <input type="file" name="thumbnail" class="form-control custom-input" id="thumbnail"
                                     accept="image/*" onchange="previewThumbnail(event)">
@@ -76,45 +48,7 @@
                                 @endif
                             </div>
 
-                            {{-- <div class="col-sm-6 col-md-6 form-group">
-                                <strong>Product Images</strong>
-                                <input type="file" name="images[]" class="form-control custom-input" id="images"
-                                    accept="image/*" multiple onchange="previewImages(event)">
-                                <small class="text-muted">Required size: 1040x694 px</small>
-                                <div id="imagesPreview" style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px;">
-                                </div>
-                                @if ($errors->has('images'))
-                                    <span class="error">{{ $errors->first('images') }}</span>
-                                @endif
-                            </div> --}}
-
-                            <div class="col-md-6 form-group">
-                                <strong>Product Images</strong>
-                                <input type="file" name="images[]" class="form-control" id="images" accept="image/*"
-                                    multiple>
-                                <small class="text-muted">Required size: 100x100 px</small>
-
-                                <div class="multi-preview" id="imagesPreview"></div>
-                            </div>
-
-                            <div class="col-sm-6 col-md-6 form-group">
-                                <strong>Catalog PDF</strong>
-                                <input type="file" name="catalog" class="form-control custom-input"
-                                    placeholder="Catalog Pdf">
-                                @if ($errors->has('catalog'))
-                                    <span class="error">{{ $errors->first('catalog') }}</span>
-                                @endif
-                            </div>
-                            <div class="col-sm-6 col-md-6 form-group">
-                                <strong>Manual PDF</strong>
-                                <input type="file" name="manual" class="form-control custom-input"
-                                    placeholder="Catalog Pdf">
-                                @if ($errors->has('manual'))
-                                    <span class="error">{{ $errors->first('manual') }}</span>
-                                @endif
-                            </div>
-
-                            <div class="form-group col-md-3 col-sm-6">
+                            <div class="form-group col-md-4 col-sm-6">
                                 <strong>Main Category </strong>
                                 <select class="form-control custom-input" name="category_id" required id="category_id"
                                     onchange="loadChildCategory(this.value,'sub_category_id','Select A Sub Category')">
@@ -124,19 +58,16 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="form-group col-md-3 col-sm-6">
+                            <div class="form-group col-md-4 col-sm-6">
                                 <strong>Sub Category</strong>
-                                <select class="form-control custom-input" required name="sub_category_id"
+                                <select class="form-control custom-input" name="sub_category_id"
                                     id="sub_category_id">
                                     <option value="">--Select A Sub Category--</option>
-                                    @foreach ($subCategories as $subCategory)
-                                        <option value="{{ $subCategory->id }}">{{ $subCategory->name }}</option>
-                                    @endforeach
                                 </select>
                             </div>
 
 
-                            <div class="form-group col-md-3 col-sm-6">
+                            <div class="form-group col-md-4 col-sm-6">
                                 <strong>Brand Name</strong>
                                 <select class="form-control custom-input" name="brand_id" id="brand_id">
                                     <option value="">--Select Brand--</option>
@@ -184,7 +115,7 @@
                             <div class="form-group col-md-3 col-sm-6 d-none">
                                 <strong>Discount </strong>
                                 <input type="number" class="form-control custom-input" name="discount"
-                                    placeholder="Discount">
+                                    value="0" placeholder="Discount">
                             </div>
                             <div class="form-group col-md-3 col-sm-6 d-none">
                                 <strong>Discount Start At</strong>
@@ -195,33 +126,6 @@
                                 <strong>Discount End At</strong>
                                 <input type="datetime-local" class="form-control custom-input" name="discount_end_at" />
                             </div>
-                            <div class="form-group col-md-3 col-sm-6">
-                                <strong>Product Is New</strong>
-                                <select class="form-control custom-input" name="is_special" id="is_special">
-                                    <option value="0" selected>No</option>
-                                    <option value="1">Yes</option>
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6 col-sm-6">
-                                <label><strong>Product Attributes</strong></label>
-                                <div id="attribute-wrapper">
-                                    <div class="row attribute-row mb-2">
-                                        <div class="col-md-5">
-                                            <input type="text" name="attribute_name[]" class="form-control"
-                                                placeholder="Attribute Name">
-                                        </div>
-                                        <div class="col-md-5">
-                                            <input type="text" name="attribute_value[]" class="form-control"
-                                                placeholder="Attribute Value">
-                                        </div>
-                                        <div class="col-md-2">
-                                            <button type="button" class="btn btn-success add-attribute">+</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-
                             <div class="overview-and-specification col-md-12">
                                 <div class="menus">
                                     <ul class="nav nav-pills" id="pills-tab" role="tablist">
@@ -231,25 +135,15 @@
                                                 aria-controls="pills-home" aria-selected="true">Description</button>
                                         </li>
                                         <li class="nav-item" role="presentation">
-                                            <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
-                                                data-bs-target="#pills-profile" type="button" role="tab"
-                                                aria-controls="pills-profile" aria-selected="false">Features</button>
-                                        </li>
-                                        <li class="nav-item" role="presentation">
                                             <button class="nav-link" id="pills-specifications-tab" data-bs-toggle="pill"
                                                 data-bs-target="#pills-specifications" type="button" role="tab"
                                                 aria-controls="pills-specifications"
                                                 aria-selected="false">Specifications</button>
                                         </li>
                                         <li class="nav-item" role="presentation">
-                                            <button class="nav-link" id="pills-includes-tab" data-bs-toggle="pill"
-                                                data-bs-target="#pills-includes" type="button" role="tab"
-                                                aria-controls="pills-includes" aria-selected="false">Includes</button>
-                                        </li>
-                                        <li class="nav-item" role="presentation">
-                                            <button class="nav-link" id="pills-downloads-tab" data-bs-toggle="pill"
-                                                data-bs-target="#pills-downloads" type="button" role="tab"
-                                                aria-controls="pills-downloads" aria-selected="false">Resources</button>
+                                            <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-profile" type="button" role="tab"
+                                                aria-controls="pills-profile" aria-selected="false">Features</button>
                                         </li>
                                     </ul>
                                 </div>
@@ -277,22 +171,6 @@
                                                 <strong>Specifications</strong>
                                                 <textarea class="form-control custom-input" name="specifications" id="specifications" rows="5"
                                                     placeholder="Enter product specifications..."></textarea>
-                                            </div>
-                                        </div>
-                                        <div class="tab-pane fade row" id="pills-includes" role="tabpanel"
-                                            aria-labelledby="pills-includes-tab" tabindex="0">
-                                            <div class="col-sm-12 col-md-12 form-group">
-                                                <strong>Includes</strong>
-                                                <textarea class="form-control custom-input" name="includes" id="includes" rows="5"
-                                                    placeholder="Enter what's included in the box..."></textarea>
-                                            </div>
-                                        </div>
-                                        <div class="tab-pane fade row" id="pills-downloads" role="tabpanel"
-                                            aria-labelledby="pills-downloads-tab" tabindex="0">
-                                            <div class="col-sm-12 col-md-12 form-group">
-                                                <strong>Resources</strong>
-                                                <textarea class="form-control custom-input" name="downloads" id="downloads" rows="5"
-                                                    placeholder="Enter resource links or details..."></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -572,7 +450,7 @@
             ],
         });
 
-        CKEDITOR.replace('includes', {
+        if (document.getElementById('includes')) CKEDITOR.replace('includes', {
             filebrowserUploadUrl: "{{ route('admin.imageUpload', ['_token' => csrf_token()]) }}",
             filebrowserUploadMethod: 'form',
             width: "100%",
@@ -794,25 +672,32 @@
 
 
         function loadChildCategory(categoryId, childCategoryId, placeHolder) {
+            var $target = $("#" + childCategoryId);
             var options = '<option value="">' + placeHolder + '</option>';
+            $target.html(options).prop('required', false);
+            if (!categoryId) {
+                return;
+            }
             $.ajax({
-                url: '{{ route('admin.category.loadSubCategory') }}', // Adjust this route to match your Laravel route
+                url: '{{ route('admin.category.loadSubCategory') }}',
                 method: 'GET',
                 data: {
                     dataId: categoryId
                 },
                 success: function(data) {
-
-                    data.forEach((dataInfo, dataIndex) => {
-                        options += '<option value="' + dataInfo.id + '">' + dataInfo.name + '</option>';
-                    });
-                    $("#" + childCategoryId).html(options);
+                    if (Array.isArray(data) && data.length > 0) {
+                        data.forEach((dataInfo) => {
+                            options += '<option value="' + dataInfo.id + '">' + dataInfo.name + '</option>';
+                        });
+                        $target.html(options).prop('required', true);
+                    } else {
+                        $target.html('<option value="">--No Sub Category--</option>').prop('required', false);
+                    }
                 },
                 error: function(error) {
                     console.log(error);
                 }
             });
-            $("#" + childCategoryId).html(options);
         }
     </script>
 
@@ -859,7 +744,7 @@
             }
         });
 
-        CKEDITOR.replace('downloads', {
+        if (document.getElementById('downloads')) CKEDITOR.replace('downloads', {
             filebrowserUploadUrl: "{{ route('admin.imageUpload', ['_token' => csrf_token()]) }}",
             filebrowserUploadMethod: 'form',
             width: "100%",
@@ -925,15 +810,6 @@
         $('#pills-specifications-tab').on('click', function() {
             activeTab('pills-specifications');
         });
-        $('#pills-includes-tab').on('click', function() {
-            activeTab('pills-includes');
-        });
-        $('#pills-accessories-tab').on('click', function() {
-            activeTab('pills-accessories');
-        });
-        $('#pills-downloads-tab').on('click', function() {
-            activeTab('pills-downloads');
-        });
 
         function activeTab(params) {
             $('button').removeClass('active');
@@ -941,9 +817,6 @@
             $('#pills-home').removeClass('show active');
             $('#pills-profile').removeClass('show active');
             $('#pills-specifications').removeClass('show active');
-            $('#pills-includes').removeClass('show active');
-            $('#pills-accessories').removeClass('show active');
-            $('#pills-downloads').removeClass('show active');
             $('#' + params).addClass('show active');
         }
     </script>

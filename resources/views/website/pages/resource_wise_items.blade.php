@@ -52,12 +52,12 @@
         <!--====== Start Resources Grid Section ======-->
         <section class="agricko-service-sec pt-80 pb-100">
             <div class="container">
-                <div class="row justify-content-center">
+                <div class="row g-4">
                     @foreach ($items as $index => $item)
-                        <div class="col-xl-4 col-md-6 col-sm-12">
-                            <!--=== Agricko Post Item (styled like Service) ===-->
-                            <div class="agricko-service-item mb-40" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="{{ $index * 100 }}">
-                                <div class="modern-card">
+                        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 d-flex align-items-stretch">
+                            <!--=== Agricko Post Item ===-->
+                            <div class="agricko-service-item w-100">
+                                <div class="modern-card h-100">
                                     <div class="thumbnail-wrap">
                                         <a href="{{ url($item->slug) }}">
                                              <img src="{{ $item->image ? asset($item->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $item->title }}">
@@ -69,7 +69,6 @@
                                                 {{ $item->title }}
                                             </a>
                                         </h3>
-                                        <a href="{{ url($item->slug) }}" class="view-more-btn" aria-label="Read more about {{ $item->title }}">Read More <i class="far fa-arrow-right"></i></a>
                                     </div>
                                 </div>
                             </div>
@@ -78,8 +77,8 @@
 
                     @if($items->count() == 0)
                         <div class="col-12 text-center mt-5">
-                            <h3>No Resources Found</h3>
-                            <p>We couldn't find any resources in this category at the moment.</p>
+                            <h3>No Blogs Found</h3>
+                            <p>We couldn't find any blog posts in this category at the moment.</p>
                             <a href="{{ route('home') }}" class="theme-btn style-one mt-3">Back to Home</a>
                         </div>
                     @endif

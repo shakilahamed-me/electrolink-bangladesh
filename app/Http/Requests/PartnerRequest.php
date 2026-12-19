@@ -15,7 +15,7 @@ class PartnerRequest extends FormRequest
     {
         return [
             'name' => 'nullable|string',
-            'logo' => 'nullable',
+            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             'link' => 'nullable|url',
             'sorting' => 'nullable|integer',
             'status' => 'nullable|in:Active,Inactive',

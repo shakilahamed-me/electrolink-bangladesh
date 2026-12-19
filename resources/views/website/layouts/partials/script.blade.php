@@ -13,8 +13,6 @@
     <script src="{{ asset('frontend/js/plugins/jquery.magnific-popup.min.js') }}"></script>
     <!--====== Nice Select js ======-->
     <script src="{{ asset('frontend/js/plugins/jquery.nice-select.min.js') }}"></script>
-    <!--====== AOS js ======-->
-    <script src="{{ asset('frontend/js/plugins/aos.js') }}"></script>
     <!--====== Main js ======-->
     <script src="{{ asset('frontend/js/common.js') }}"></script>
     <!--====== Page specific js ======-->

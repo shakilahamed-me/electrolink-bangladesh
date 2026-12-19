@@ -50,40 +50,43 @@
         <!--====== End Page Banner ======-->
 
         <!--====== Start Solutions Grid Section ======-->
-        <section class="agricko-service-sec pt-80 pb-100">
+        <section class="pc-section">
             <div class="container">
-                <div class="row justify-content-center">
-                    @foreach ($items as $index => $item)
-                        <div class="col-xl-4 col-md-6 col-sm-12">
-                            <!--=== Agricko Service Item ===-->
-                            <div class="agricko-service-item mb-40" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="{{ $index * 100 }}">
-                                <div class="modern-card">
-                                    <div class="thumbnail-wrap">
-                                        <a href="{{ url($item->slug) }}">
-                                             <img src="{{ solutionImage($item->image) }}" alt="{{ $item->title }}">
-                                        </a>
+                @if($items->count() > 0)
+                    <div class="row g-4">
+                        @foreach ($items as $index => $item)
+                            @php
+                                $rawDesc = $item->description ?? ($item->meta_description ?? '');
+                                $excerpt = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($rawDesc)))), 90);
+                            @endphp
+                            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                                <a href="{{ url($item->slug) }}" class="pc-card bl-card">
+                                    <div class="pc-thumb">
+                                        <img src="{{ solutionImage($item->image) }}" alt="{{ $item->title }}" loading="lazy">
                                     </div>
-                                    <div class="card-content">
-                                        <h3 class="card-title">
-                                            <a href="{{ url($item->slug) }}">
-                                                {{ $item->title }}
-                                            </a>
-                                        </h3>
-                                        <a href="{{ url($item->slug) }}" class="view-more-btn">View Details <i class="far fa-arrow-right"></i></a>
+                                    <div class="pc-body">
+                                        <div>
+                                            <h3 class="pc-title bl-title">{{ $item->title }}</h3>
+                                            @if(!empty($excerpt))
+                                                <p class="bl-excerpt">{{ $excerpt }}</p>
+                                            @endif
+                                        </div>
+                                        <div class="pc-footer">
+                                            <span class="pc-link-label">View Details</span>
+                                            <span class="pc-arrow"><i class="fas fa-arrow-right"></i></span>
+                                        </div>
                                     </div>
-                                </div>
+                                </a>
                             </div>
-                        </div>
-                    @endforeach
-
-                    @if($items->count() == 0)
-                        <div class="col-12 text-center mt-5">
-                            <h3>No Solutions Found</h3>
-                            <p>We couldn't find any solutions in this category at the moment.</p>
-                            <a href="{{ route('home') }}" class="theme-btn style-one mt-3">Back to Home</a>
-                        </div>
-                    @endif
-                </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="gl-empty">
+                        <i class="far fa-lightbulb"></i>
+                        <h3>No Solutions Found</h3>
+                        <p>We couldn't find any solutions in this category at the moment.</p>
+                    </div>
+                @endif
 
                 @if($items->hasPages())
                     <div class="row mt-5">

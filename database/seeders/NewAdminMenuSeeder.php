@@ -55,9 +55,8 @@ class NewAdminMenuSeeder extends Seeder
             Module::updateOrCreate(['route' => $item['route']], array_merge($item, ['parent_id' => null, 'status' => 'Active']));
         }
 
-        // About & Business Pages
+        // About Page
         Module::updateOrCreate(['route' => 'admin.aboutUs.index'], ['name' => 'About Us Page', 'icon' => 'info', 'parent_id' => null, 'sorting' => 5, 'status' => 'Active']);
-        Module::updateOrCreate(['route' => 'admin.ourBusiness.index'], ['name' => 'Our Business Page', 'icon' => 'briefcase', 'parent_id' => null, 'sorting' => 6, 'status' => 'Active']);
 
         // Products Page
         $productParent = Module::updateOrCreate(
@@ -85,8 +84,8 @@ class NewAdminMenuSeeder extends Seeder
         Module::updateOrCreate(['route' => 'admin.solutions.index'], ['name' => 'Solution List', 'status' => 'Active', 'parent_id' => $solutionParent->id, 'icon' => 'circle', 'sorting' => 1]);
         Module::updateOrCreate(['route' => 'admin.solution.category.main.index'], ['name' => 'Main Category', 'status' => 'Active', 'parent_id' => $solutionParent->id, 'icon' => 'circle', 'sorting' => 2]);
 
-        // Resources & Services Pages (direct 1-click links)
-        Module::updateOrCreate(['route' => 'admin.blog.index'], ['name' => 'Resources / Activities', 'icon' => 'book-open', 'parent_id' => null, 'sorting' => 11, 'status' => 'Active']);
+        // Blog & Services Pages (direct 1-click links)
+        Module::updateOrCreate(['route' => 'admin.blog.index'], ['name' => 'Blog', 'icon' => 'book-open', 'parent_id' => null, 'sorting' => 11, 'status' => 'Active']);
         Module::updateOrCreate(['route' => 'admin.service.index'], ['name' => 'Services', 'icon' => 'server', 'parent_id' => null, 'sorting' => 12, 'status' => 'Active']);
         Module::updateOrCreate(['route' => 'admin.faq.index'], ['name' => 'Page FAQs', 'icon' => 'help-circle', 'parent_id' => null, 'sorting' => 13, 'status' => 'Active']);
 

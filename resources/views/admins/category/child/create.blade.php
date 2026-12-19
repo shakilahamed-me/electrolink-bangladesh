@@ -98,22 +98,6 @@
                                     placeholder="Description"></textarea>
                             </div>
 
-                            <div class="col-md-12 mt-2">
-                                <div class="card border">
-                                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                                        <h4 class="mb-0">Frequently Asked Questions (FAQs)</h4>
-                                        <button type="button" class="btn btn-sm btn-success add-faq">
-                                            <i data-feather="plus"></i> Add FAQ
-                                        </button>
-                                    </div>
-                                    <div class="card-body">
-                                        <div id="faq-container">
-                                            {{-- FAQ items will be added here --}}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
                             <div class="col-12 d-flex flex-row-reverse mt-2">
                                 <button class="btn btn-primary btn-icon" id="save-btn" type="submit">
                                     <i data-feather='save'></i> Save

@@ -31,7 +31,7 @@ class AboutUsRequest extends FormRequest
                     'title' => "required|string",
                     'sub_title' => "nullable|string",
                     'description' => "required|string",
-                    'image' => "nullable",
+                    'image' => "nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120",
                     'meta_title' => "nullable|string",
                     'meta_keywords' => "nullable|string",
                     'meta_description' => "nullable|string",

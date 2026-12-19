@@ -1,17 +1,19 @@
-# Unique Prime Engineering Solutions
+# Electrolink Bangladesh
 
-Welcome to the Unique Prime Engineering Solutions LLM directory. 
+Welcome to the Electrolink Bangladesh directory.
 This file helps AI agents understand the structure and offerings of this website.
 
 ## Site Purpose
-Provides smart engineering solutions, energy audits, earth ground testing, and related activities.
+Provides electrical testing equipment, industrial engineering solutions, calibration tools, and technical support.
 
 ## Pages
 - Home: /
 - About Us: /about-us
-- Contact: /contact
-- Services: /services
 - Products: /products
-- Resources: /resources
+- Industries: /industries
+- Solutions: /solutions
+- Blog: /blog
+- Gallery: /gallery
+- Contact: /contact
 
-For more details, see the ai-catalog.json.
+For more details, see ai-catalog.json.

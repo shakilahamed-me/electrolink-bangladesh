@@ -1,9 +1,22 @@
+<FilesMatch "^(\.env(\..*)?|\.htaccess|\.git.*|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|artisan|server\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
-        Options -MultiViews
+        Options -MultiViews -Indexes
     </IfModule>
 
     RewriteEngine On
+
+    # Block hidden files/directories such as .env and .git
+    RewriteRule "(^|/)\." - [F]
 
     RewriteCond %{HTTP:Authorization} ^(.+)$ 
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

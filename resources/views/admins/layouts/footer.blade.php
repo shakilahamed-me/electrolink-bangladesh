@@ -37,14 +37,24 @@
      });
 
 
+     function initAdminSelect2() {
+         $('select:not(.no-select2)').each(function() {
+             var $el = $(this);
+             if ($el.hasClass('select2-hidden-accessible')) return;
+             var $parent = $el.closest('.form-group, .modal-body, .card-body');
+             $el.select2({
+                 width: '100%',
+                 dropdownParent: $parent.length ? $parent : $(document.body)
+             });
+         });
+     }
+
      $(document).ready(function() {
          toastr.options.closeButton = true;
          toastr.options.timeOut = 1500;
          toastr.options.progressBar = true;
          toastr.options.positionClass = "toast-bottom-right";
-         $('select:not(.no-select2)').select2({
-             width: 'resolve'
-         });
+         initAdminSelect2();
 
          @if (session()->has('message'))
              successMessage("{{ session()->get('message') }}");
@@ -68,7 +78,10 @@
 
 
      $(document).on('select2:open', () => {
-         document.querySelector('.select2-search__field').focus();
+         var searchField = document.querySelector('.select2-container--open .select2-search__field');
+         if (searchField) {
+             searchField.focus({ preventScroll: true });
+         }
      });
 
      $(document).on('submit', 'form#ajax_form', function(e) {
@@ -99,7 +112,7 @@
                      if ($form.closest('#common_modal').length) {
                          $('#common_modal').modal('hide');
                      } else {
-                         var redirectUrl = responseData.redirect || $('.page-header a').first().attr('href');
+                         var redirectUrl = responseData.redirect || responseData.redirectUrl || $('.page-header a').first().attr('href');
                          if (redirectUrl && redirectUrl !== '#') {
                              setTimeout(function() {
                                  window.location.href = redirectUrl;
@@ -523,7 +536,7 @@
 
                  await executePageScripts(doc);
 
-                 $('select:not(.no-select2)').select2({ width: 'resolve' });
+                 initAdminSelect2();
                  if (typeof feather !== 'undefined') {
                      feather.replace({ width: 14, height: 14 });
                  }

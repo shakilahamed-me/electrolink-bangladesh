@@ -31,35 +31,22 @@ class BlogRequest extends FormRequest
 
         switch ($this->method()) {
             case 'POST':
-                return [
-                    'category_id' => 'nullable|integer',
-                    'sub_category_id' => 'nullable|integer',
-                    'title' => 'nullable|string|max:255',
-                    'slug' => ['nullable', 'string', $slugRule],
-                    'segment' => 'nullable|string|max:255',
-                    'meta_title' => 'nullable|string|max:500',
-                    'meta_keywords' => 'nullable|string|max:500',
-                    'meta_description' => 'nullable|string|max:1000',
-                    'content' => 'required|string',
-                    'type' => 'required|string',
-                    'is_activity' => 'nullable|boolean',
-                ];
-                break;
-
             case 'PATCH':
             case 'PUT':
                 return [
                     'category_id' => 'nullable|integer',
                     'sub_category_id' => 'nullable|integer',
-                    'title' => 'nullable|string|max:255',
+                    'title' => 'required|string|max:255',
                     'slug' => ['nullable', 'string', $slugRule],
                     'segment' => 'nullable|string|max:255',
+                    'image' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
                     'meta_title' => 'nullable|string|max:500',
                     'meta_keywords' => 'nullable|string|max:500',
                     'meta_description' => 'nullable|string|max:1000',
-                    'content' => 'required|string',
-                    'type' => 'required|string',
-                    'is_activity' => 'nullable|boolean',
+                    'content' => 'nullable|string',
+                    'type' => 'nullable|string',
+                    'sorting' => 'nullable|integer',
+                    'status' => 'nullable|in:Active,Inactive',
                 ];
                 break;
         }
