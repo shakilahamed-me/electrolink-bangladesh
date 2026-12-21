@@ -10,4 +10,4 @@ deployment:
     - /bin/cp -rf public/. $DEPLOYPATH/public/
     - /bin/cp -rf resources $DEPLOYPATH
     - /bin/cp -rf routes $DEPLOYPATH
-    - /bin/cp -f artisan composer.json composer.lock server.php .htaccess $DEPLOYPATH
+    - /bin/cp -f artisan composer.json composer.lock server.php $DEPLOYPATH
