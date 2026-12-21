@@ -15,9 +15,13 @@
 
     RewriteEngine On
 
+    # Allow AutoSSL / ACME challenges
+    RewriteRule ^\.well-known/ - [L]
+
     # Block hidden files/directories such as .env and .git
     RewriteRule "(^|/)\." - [F]
 
+    # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} ^(.+)$
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
@@ -25,7 +29,10 @@
     RewriteCond %{HTTPS} off
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # Route all requests to Laravel public/ directory
+    # Route root directly to Laravel front controller
+    RewriteRule ^$ public/index.php [L]
+
+    # Route all other requests to Laravel public/ directory
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
