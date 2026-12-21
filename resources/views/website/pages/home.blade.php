@@ -321,7 +321,7 @@
 {
   "@@context": "https://schema.org",
   "@type": "Organization",
-  "name": "{{ $siteInfo->name }}",
+  "name": "{{ $siteInfo->name ?? config('app.name') }}",
   "url": "{{ url()->current() }}",
   "logo": "{{ $siteInfo->logo ?? '' }}",
   "description": "Unique Prime Engineering Solutions delivers reliable electrical services, innovative power solutions, and sustainable technologies to enhance industrial performance.",

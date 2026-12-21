@@ -36,10 +36,14 @@
     <meta name="robots" content="index, follow">
     <meta name="format-detection" content="telephone=no">
     <!--====== Favicon Icon ======-->
+    @if(!empty($siteInfo?->favicon))
     <link rel="shortcut icon" href="{{ asset($siteInfo->favicon) }}" type="image/png">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset($siteInfo->favicon) }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset($siteInfo->favicon) }}">
+    @endif
+    @if(!empty($siteInfo?->logo))
     <link rel="apple-touch-icon" href="{{ asset($siteInfo->logo) }}">
+    @endif
     
    <!-- Google tag (gtag.js) -->
 <script defer src="https://www.googletagmanager.com/gtag/js?id=G-JQ8EB4HJPJ"></script>
@@ -60,7 +64,7 @@
       "@@context": "https://schema.org",
       "@type": "EngineeringBusiness",
       "name": "{{ env('APP_NAME') }}",
-      "image": "{{ asset($siteInfo->logo) }}",
+      "image": "{{ !empty($siteInfo?->logo) ? asset($siteInfo->logo) : '' }}",
       "@id": "{{ env('APP_URL') }}",
       "url": "{{ env('APP_URL') }}",
       "telephone": "{{ $siteInfo->phone ?? '' }}",
