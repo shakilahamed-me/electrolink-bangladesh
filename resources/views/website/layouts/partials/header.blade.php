@@ -36,7 +36,11 @@
                     <!--====  Site Branding  ===-->
                     <div class="site-branding">
                         <a href="{{ route('home') }}" class="brand-logo">
-                            <img src="{{ asset($siteInfo->logo) }}" alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions' }}">
+                            @if(!empty($siteInfo?->logo))
+                                <img src="{{ asset($siteInfo->logo) }}" alt="{{ $siteInfo->name ?? config('app.name') }}">
+                            @else
+                                <span style="font-weight: 700; font-size: 18px; color: #111827;">{{ config('app.name') }}</span>
+                            @endif
                         </a>
                     </div>
                     <!--=== Theme Main Menu ===-->
@@ -45,7 +49,11 @@
                         <div class="theme-menu-top d-flex justify-content-between d-block d-xl-none mb-4">
                             <div class="site-branding text-center">
                                 <a href="{{ route('home') }}" class="brand-logo">
-                                    <img src="{{ asset($siteInfo->logo) }}" alt="{{ $siteInfo->name ?? 'Unique Prime Engineering Solutions' }}" loading="lazy">
+                                    @if(!empty($siteInfo?->logo))
+                                        <img src="{{ asset($siteInfo->logo) }}" alt="{{ $siteInfo->name ?? config('app.name') }}" loading="lazy">
+                                    @else
+                                        <span style="font-weight: 700; font-size: 18px; color: #111827;">{{ config('app.name') }}</span>
+                                    @endif
                                 </a>
                             </div>
                         </div>
@@ -271,10 +279,10 @@
                         <div class="theme-menu-bottom mt-5 d-block d-xl-none">
                             <h5>Follow Us</h5>
                             <ul class="social-link">
-                                <li><a href="{{ $siteInfo->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
-                                <li><a href="{{ $siteInfo->twitter_url }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
-                                <li><a href="{{ $siteInfo->linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="{{ $siteInfo->youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                                @if(!empty($siteInfo?->facebook_url))<li><a href="{{ $siteInfo->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>@endif
+                                @if(!empty($siteInfo?->twitter_url))<li><a href="{{ $siteInfo->twitter_url }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>@endif
+                                @if(!empty($siteInfo?->linkedin_url))<li><a href="{{ $siteInfo->linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>@endif
+                                @if(!empty($siteInfo?->youtube_url))<li><a href="{{ $siteInfo->youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>@endif
                             </ul>
                         </div>
                     </div>
