@@ -34,12 +34,13 @@ jobs:
       run: |
         sudo apt-get update && sudo apt-get install -y lftp gettext-base
         cat > /tmp/script.lftp.template << 'EOF'
+        debug 3
         set ftp:ssl-allow yes
         set ssl:verify-certificate no
         set ftp:passive-mode on
-        set net:max-retries 3
-        set net:timeout 25
-        set net:reconnect-interval-base 5
+        set net:max-retries 2
+        set net:timeout 15
+        set net:reconnect-interval-base 3
         open $FTP_SERVER
         user $FTP_USERNAME "$FTP_PASSWORD"
         mirror -R --ignore-time --parallel=3 -v ./ ./
