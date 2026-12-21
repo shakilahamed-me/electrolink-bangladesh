@@ -283,7 +283,11 @@
 <body>
     <div class="login-container">
         <div class="logo">
-            <img src="{{ asset($siteInfo->logo) }}" alt="Login Logo">
+            @if(!empty($siteInfo?->logo))
+                <img src="{{ asset($siteInfo->logo) }}" alt="Login Logo">
+            @else
+                <h3 style="margin:0;color:#111827;">{{ config('app.name') }}</h3>
+            @endif
         </div>
         <h2>Welcome to {{ env('APP_NAME', 'Admin') }}!</h2>
         <p>Please sign-in to your account and start the adventure</p>

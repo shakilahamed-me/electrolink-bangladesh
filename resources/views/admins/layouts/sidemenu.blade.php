@@ -117,7 +117,11 @@
         <ul class="nav navbar-nav flex-row">
             <li class="nav-item m-auto"><a class="navbar-brand" href="{{ route('admin.dashboard') }}">
                     <span class="brand-logo">
-                        <img src="{{ $siteInfo->logo }}" alt="{{ $siteInfo->name ?? null }}">
+                        @if(!empty($siteInfo?->logo))
+                            <img src="{{ asset($siteInfo->logo) }}" alt="{{ $siteInfo->name ?? config('app.name') }}">
+                        @else
+                            <span style="color:#fff;font-weight:700;font-size:15px;">{{ config('app.name') }}</span>
+                        @endif
                     </span>
                 </a></li>
         </ul>
