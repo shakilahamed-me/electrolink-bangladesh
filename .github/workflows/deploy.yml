@@ -1,4 +1,4 @@
-name: Deploy to Namecheap
+name: Deploy to cPanel
 
 on:
   push:
@@ -34,13 +34,15 @@ jobs:
       run: |
         sudo apt-get update && sudo apt-get install -y lftp gettext-base
         cat > /tmp/script.lftp.template << 'EOF'
-        set ftp:ssl-allow no
+        set ftp:ssl-allow yes
+        set ssl:verify-certificate no
+        set ftp:passive-mode on
         set net:max-retries 3
-        set net:timeout 20
+        set net:timeout 25
         set net:reconnect-interval-base 5
         open $FTP_SERVER
         user $FTP_USERNAME "$FTP_PASSWORD"
-        mirror -R --ignore-time --parallel=10 -v ./ ./
+        mirror -R --ignore-time --parallel=3 -v ./ ./
         rm -f public/check_login_tmp.php
         rm -f bootstrap/cache/routes-v7.php
         rm -f bootstrap/cache/routes.php
