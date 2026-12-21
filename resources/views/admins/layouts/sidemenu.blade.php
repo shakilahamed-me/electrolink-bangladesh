@@ -171,6 +171,9 @@
                         @endif
                         @php
                             $hasChild = $menu->childrens->count() > 0;
+                            if (!$hasChild && !is_null($menu->route) && !\Illuminate\Support\Facades\Route::has($menu->route)) {
+                                continue;
+                            }
                             $isAboutUsLink = $menu->route === 'admin.aboutUs.index';
                             $isParentActive = $hasChild
                                 ? isChildMenuActive($menu->childrens)
@@ -190,6 +193,7 @@
                             @if ($hasChild)
                                 <ul class="menu-content">
                                     @foreach ($menu->childrens as $childMenu)
+                                        @continue(!is_null($childMenu->route) && !\Illuminate\Support\Facades\Route::has($childMenu->route))
                                         <li class="{{ getActiveMenuClass($childMenu->route) }}">
                                             <a class="d-flex align-items-center"
                                                 href="{{ !is_null($childMenu->route) ? route($childMenu->route) : '#' }}">
@@ -233,6 +237,9 @@
                 @foreach ($extraMenus as $menu)
                     @php
                         $hasChild = $menu->childrens->count() > 0;
+                        if (!$hasChild && !is_null($menu->route) && !\Illuminate\Support\Facades\Route::has($menu->route)) {
+                            continue;
+                        }
                         $isParentActive = $hasChild
                             ? isChildMenuActive($menu->childrens)
                             : (getActiveMenuClass($menu->route) === 'active');
