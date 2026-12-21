@@ -23,7 +23,7 @@
 <!-- END: Page CSS-->
 
 <!-- BEGIN: Custom CSS-->
-<link rel="stylesheet" type="text/css" href="{{ asset('backends/assets/css/custom.css') }}?v={{ filemtime(public_path('backends/assets/css/custom.css')) }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('backends/assets/css/custom.css') }}?v={{ file_exists(public_path('backends/assets/css/custom.css')) ? filemtime(public_path('backends/assets/css/custom.css')) : '1' }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('backends/app-assets/vendors/css/forms/select/select2.min.css') }}">
 <!-- END: Custom CSS-->
 @include('partials.global_font')

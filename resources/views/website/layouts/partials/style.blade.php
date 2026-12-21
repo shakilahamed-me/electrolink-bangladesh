@@ -24,7 +24,7 @@
 @if (!request()->routeIs('home'))
     <link rel="stylesheet" href="{{ asset('frontend/css/pages/innerpage.css?v=3') }}">
 @endif
-<link rel="stylesheet" href="{{ asset('frontend/css/custom.css') }}?v={{ filemtime(public_path('frontend/css/custom.css')) }}">
+<link rel="stylesheet" href="{{ asset('frontend/css/custom.css') }}?v={{ file_exists(public_path('frontend/css/custom.css')) ? filemtime(public_path('frontend/css/custom.css')) : '1' }}">
 @include('partials.global_font')
 
 <link href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
