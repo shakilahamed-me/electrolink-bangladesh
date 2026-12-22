@@ -22,19 +22,10 @@
                             <input type="hidden" value="{{ $dataInfo->id }}" name="id">
 
                             <div class="col-md-6 col-sm-6 form-group">
-                                <strong>Name</strong>
-                                <input type="text" class="form-control custom-input" name="name"
-                                    value="{{ $dataInfo->name }}" required placeholder="Title"/>
-                                @if ($errors->has('name'))
-                                    <span class="error">{{ $errors->first('name') }}</span>
-                                @endif
-                            </div>
-
-                            <div class="col-md-6 col-sm-6 form-group">
                                 <strong>Image</strong>
                                 <div class="d-flex">
                                     <input type="file" name="image" class="form-control custom-input"
-                                        onchange="previewImage(event)" placeholder="Image" style="width:88%">
+                                        accept="image/*" onchange="previewImage(event)" style="width:88%">
                                     @if ($errors->has('image'))
                                         <span class="error">{{ $errors->first('image') }}</span>
                                     @endif
@@ -42,8 +33,17 @@
                                     <img id="image-preview"
                                         src="{{ $dataInfo->image ? asset($dataInfo->image) : asset('no-image.png') }}"
                                         alt="Image Preview"
-                                        style="display:block; margin-left:10px; height:50px; width:50px; border:1px solid #ccc; padding:3px; border-radius:5px;" />
+                                        style="display:block; margin-left:10px; height:50px; width:50px; border:1px solid #ccc; padding:3px; border-radius:5px; object-fit:cover;" />
                                 </div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 form-group">
+                                <strong>Display Sort Order (Sequence)</strong>
+                                <input type="number" class="form-control custom-input" name="sorting" min="0"
+                                    value="{{ $dataInfo->sorting ?? 0 }}" placeholder="e.g. 1, 2, 3"/>
+                                @if ($errors->has('sorting'))
+                                    <span class="error">{{ $errors->first('sorting') }}</span>
+                                @endif
                             </div>
                             <div class="col-12 d-flex flex-row-reverse">
                                 <button class="btn btn-primary btn-icon" id="save-btn" type="submit">
@@ -69,7 +69,7 @@
         reader.onload = function() {
             const output = document.getElementById('image-preview');
             output.src = reader.result;
-            output.style.display('block');
+            output.style.display = 'block';
 
         }
         if (event.target.files[0]) {

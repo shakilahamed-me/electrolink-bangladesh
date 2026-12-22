@@ -21,24 +21,24 @@
                             @csrf
 
                             <div class="col-md-6 col-sm-6 form-group">
-                                <strong>Name</strong>
-                                <input type="text" class="form-control custom-input"name="name" required
-                                    placeholder="Title" />
-                                @if ($errors->has('name'))
-                                    <span class="error">{{ $errors->first('name') }}</span>
-                                @endif
-                            </div>
-                            <div class="col-md-6 col-sm-6 form-group">
-                                <strong>Image</strong>
+                                <strong>Image *</strong>
                                 <div class="d-flex">
-                                    <input type="file" name="image" class="form-control custom-input"
-                                        placeholder="Image" onchange="previewImage(event)" style="max-width: 88%">
+                                    <input type="file" name="image" class="form-control custom-input" required
+                                        accept="image/*" onchange="previewImage(event)" style="max-width: 88%">
                                     <img id="image-preview" src="#" alt="Image Preview"
-                                        style="display: none; margin-left: 10px; height: 50px; width:50px; border:1px solid #ccc; padding:3px; border-radius:5px;" />
+                                        style="display: none; margin-left: 10px; height: 50px; width:50px; border:1px solid #ccc; padding:3px; border-radius:5px; object-fit:cover;" />
                                     @if ($errors->has('image'))
                                         <span class="error">{{ $errors->first('image') }}</span>
                                     @endif
                                 </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 form-group">
+                                <strong>Display Sort Order (Sequence)</strong>
+                                <input type="number" class="form-control custom-input" name="sorting" min="0"
+                                    value="0" placeholder="e.g. 1, 2, 3" />
+                                @if ($errors->has('sorting'))
+                                    <span class="error">{{ $errors->first('sorting') }}</span>
+                                @endif
                             </div>
                             <div class="col-12 d-flex flex-row-reverse">
                                 <button class="btn btn-primary btn-icon" id="save-btn" type="submit">

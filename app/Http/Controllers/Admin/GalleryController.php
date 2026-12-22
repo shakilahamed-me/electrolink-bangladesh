@@ -22,16 +22,16 @@ class GalleryController extends Controller
     }
     function index() : View {
 
-        $tableHeaders=['Sl/No','Image','Title','Status','Action'];
+        $tableHeaders=['Sl/No','Image','Sort Order','Status','Action'];
 
         $dataFields=[
-            ['fieldName'=>'image','class'=>'text-center','isImage'=>true,'height'=>30,'width'=>30],
-            ['fieldName'=>'name','class'=>'text-center'],
+            ['fieldName'=>'image','class'=>'text-center','isImage'=>true,'height'=>40,'width'=>40],
+            ['fieldName'=>'sorting','class'=>'text-center'],
             ['fieldName'=>'status','class'=>'text-center'],
         ];
 
 
-        $query=$this->repository->list();
+        $query=$this->repository->list()->orderBy('sorting','asc');
 
         if(request()->filled('name'))
             $query->where('name','like',request()->name.'%');
