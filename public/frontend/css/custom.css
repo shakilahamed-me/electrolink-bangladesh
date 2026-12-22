@@ -3724,8 +3724,8 @@
 
 .home-portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
 
 .home-portfolio-card {
@@ -3734,18 +3734,19 @@
     border-top: 2px solid var(--brand-primary, #F28E2C);
     border-radius: 6px;
     overflow: hidden;
-    transition: box-shadow 0.25s ease;
 }
 
 .home-portfolio-card:hover {
-    box-shadow: 0 12px 28px rgba(20, 23, 26, 0.08);
+    box-shadow: none;
 }
 
 .home-portfolio-card img {
     width: 100%;
     height: 260px;
     object-fit: cover;
+    object-position: center;
     display: block;
+    padding: 0;
 }
 
 .home-portfolio-btn {

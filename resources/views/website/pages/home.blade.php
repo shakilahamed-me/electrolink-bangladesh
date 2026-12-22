@@ -227,6 +227,9 @@
                         <div class="home-portfolio-header text-center" data-aos="fade-up" data-aos-duration="900">
                             <span class="home-portfolio-eyebrow">Our Portfolio</span>
                             <h2 class="home-portfolio-title">Recent Successful Projects</h2>
+                            <p style="max-width: 720px; margin: 12px auto 0; color: #64748b; font-size: 15.5px; line-height: 1.7;">
+                                Explore highlights from our electrical testing, installation, and industrial power projects completed for clients across Bangladesh.
+                            </p>
                         </div>
                     </div>
                 </div>

@@ -21,53 +21,68 @@ class GalleryController extends Controller
         $this->repository = $repository;
     }
     function index() : View {
+        $items = $this->repository->list()
+            ->orderBy('sorting', 'asc')
+            ->orderBy('id', 'desc')
+            ->get();
 
-        $tableHeaders=['Sl/No','Image','Sort Order','Status','Action'];
+        return view('admins.gallery.index', compact('items'));
+    }
 
-        $dataFields=[
-            ['fieldName'=>'image','class'=>'text-center','isImage'=>true,'height'=>40,'width'=>40],
-            ['fieldName'=>'sorting','class'=>'text-center'],
-            ['fieldName'=>'status','class'=>'text-center'],
-        ];
+    public function bulkUpload(Request $request): JsonResponse
+    {
+        $request->validate([
+            'images'   => 'required|array|min:1',
+            'images.*' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+        ]);
 
+        DB::beginTransaction();
+        try {
+            $maxSort = (int) (\App\Models\Gallery::whereNull('deleted_at')->max('sorting') ?? 0);
+            $uploaded = 0;
 
-        $query=$this->repository->list()->orderBy('sorting','asc');
+            foreach ($request->file('images') as $file) {
+                $path = $this->imageUpload($file, 'gallery');
+                $maxSort++;
+                $this->repository->create([
+                    'name'    => 'Photo #' . $maxSort,
+                    'image'   => $path,
+                    'sorting' => $maxSort,
+                    'status'  => 'Active',
+                ]);
+                $uploaded++;
+            }
 
-        if(request()->filled('name'))
-            $query->where('name','like',request()->name.'%');
+            $this->storeAdminWorkLog(0, 'gallery', "Uploaded {$uploaded} gallery photo(s)");
+            DB::commit();
 
-        $datas=$query->paginate(20);
+            return response()->json($this->successResponse("{$uploaded} photo(s) uploaded successfully.", route('admin.gallery.index'), null), 200);
+        } catch (Exception $err) {
+            DB::rollBack();
+            $this->storeSystemError('Admin', 'GalleryController', 'bulkUpload', substr($err->getMessage(), 0, 1000));
+            return response()->json($this->errorResponse('Failed to upload photos. Please try again.', null, null), 200);
+        }
+    }
 
-        $formatedDatas = $datas->map(function ($data) {
-            $data->hasRoute = true;
-            $data->routes=[
-                [
-                    'route'=>route('admin.gallery.status.change', ['id' => $data->id, 'status' => ($data->status == 'Active') ? 'Inactive' : 'Active']),
-                    'class'=>getStatusChangeBtn($data->status).' btn- status_change',
-                    'icon'=>getStatusChangeIcon($data->status),
-                    'text'=>null,
-                    'title'=>'Status Change',
-                ],
-                [
-                    'route'=>route('admin.gallery.edit', ['id' => $data->id]),
-                    'class'=>'text-center text-light btn-dark',
-                    'icon'=>'edit-2',
-                    'text'=>null,
-                    'title'=>'Edit',
-                ],
-                [
-                    'route'=>route('admin.gallery.delete', ['id' => $data->id]),
-                    'class'=>'btn-danger text-center text-light delete',
-                    'icon'=>'trash',
-                    'title'=>null,
-                ],
-            ];
-            return $data;
-        });
+    public function reorder(Request $request): JsonResponse
+    {
+        $request->validate([
+            'order'   => 'required|array',
+            'order.*' => 'integer',
+        ]);
 
-        $datas=regeneratePagination($formatedDatas,$datas->total(),$datas->perPage(),$datas->currentPage());
-
-        return view('admins.gallery.index',compact('datas','dataFields','tableHeaders'));
+        DB::beginTransaction();
+        try {
+            foreach ($request->order as $position => $id) {
+                \App\Models\Gallery::where('id', $id)->update(['sorting' => $position + 1]);
+            }
+            DB::commit();
+            return response()->json(['status' => true, 'message' => 'Gallery order updated.'], 200);
+        } catch (Exception $err) {
+            DB::rollBack();
+            $this->storeSystemError('Admin', 'GalleryController', 'reorder', substr($err->getMessage(), 0, 1000));
+            return response()->json(['status' => false, 'message' => 'Failed to update order.'], 500);
+        }
     }
 
     public function create()

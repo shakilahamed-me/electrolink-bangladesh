@@ -191,6 +191,8 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
     Route::group(['prefix' => 'gallery', 'as' => 'gallery.'], function () {
 
         Route::get('/', [GalleryController::class, 'index'])->name('index');
+        Route::post('/bulk-upload', [GalleryController::class, 'bulkUpload'])->name('bulkUpload');
+        Route::post('/reorder', [GalleryController::class, 'reorder'])->name('reorder');
         Route::get('/status/change', [GalleryController::class, 'changeStatus'])->name('status.change');
         Route::get('/{id}/edit', [GalleryController::class, 'edit'])->name('edit');
         Route::post('/update', [GalleryController::class, 'update'])->name('update');
