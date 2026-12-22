@@ -6731,3 +6731,51 @@ button:hover,
         height: 200px !important;
     }
 }
+
+/* Clean full-width top image cards for About Us Mission / Vision / Values */
+.about-feature-card {
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+}
+
+.about-feature-card:hover {
+    box-shadow: none !important;
+}
+
+.about-feature-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    padding: 0 0 14px 0 !important;
+    margin: 0 0 14px 0 !important;
+    border-bottom: 1px solid #eef1f4 !important;
+}
+
+.about-feature-thumb {
+    width: 100% !important;
+    height: 220px !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    background: #f8fafc !important;
+}
+
+.about-feature-thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 0 !important;
+}
+
+.about-feature-head > div:last-child {
+    padding: 0 22px !important;
+}
+
+.about-feature-desc {
+    padding: 0 22px 24px !important;
+}
+
+.about-feature-eyebrow::after {
+    display: none !important;
+}

@@ -133,9 +133,8 @@
     
 @if(!empty($siteInfo->whatsapp_number))
     <!-- WhatsApp Floating Button -->
-<a href="https://wa.me/{{ $siteInfo->whatsapp_number }}" target="_blank" class="whatsapp-float">
-    <img src="https://cdn.simpleicons.org/whatsapp/ffffff" 
-         alt="WhatsApp Chat" class="whatsapp-icon">
+<a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteInfo->whatsapp_number) }}" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="WhatsApp Chat">
+    <i class="fab fa-whatsapp whatsapp-icon"></i>
 </a>
 @endif
 
@@ -156,8 +155,9 @@
 }
 
 .whatsapp-icon {
-    width: 24px;
-    height: 24px;
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 1;
 }
 </style>
 
