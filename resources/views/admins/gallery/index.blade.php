@@ -175,9 +175,8 @@
                         <div class="gm-meta">
                             <span class="gm-label">Photo #{{ $item->id }}</span>
                             <button type="button"
-                                    class="gm-del delete"
+                                    class="gm-del"
                                     data-url="{{ route('admin.gallery.delete', ['id' => $item->id]) }}"
-                                    href="{{ route('admin.gallery.delete', ['id' => $item->id]) }}"
                                     title="Delete">
                                 <i data-feather="trash-2" style="width:13px;height:13px;"></i>
                             </button>
@@ -279,6 +278,56 @@
                 if (typeof toastr !== 'undefined') toastr.error('Failed to save order.');
             }
         }
+
+        grid.addEventListener('click', async e => {
+            const btn = e.target.closest('.gm-del');
+            if (!btn) return;
+            e.preventDefault();
+            e.stopPropagation();
+
+            const url = btn.getAttribute('data-url');
+            if (!url) return;
+
+            let confirmed = false;
+            if (typeof Swal !== 'undefined') {
+                const res = await Swal.fire({
+                    title: 'Delete this photo?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc2626',
+                    confirmButtonText: 'Yes, delete'
+                });
+                confirmed = res.isConfirmed;
+            } else {
+                confirmed = confirm('Delete this photo?');
+            }
+            if (!confirmed) return;
+
+            btn.disabled = true;
+            try {
+                const res = await fetch(url, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    }
+                });
+                const data = await res.json();
+                if (data.status) {
+                    const card = btn.closest('.gm-item');
+                    if (card) card.remove();
+                    refreshBadges();
+                    if (typeof toastr !== 'undefined') toastr.success(data.message || 'Deleted!');
+                } else {
+                    btn.disabled = false;
+                    if (typeof toastr !== 'undefined') toastr.error(data.warningMessage || data.errorMessage || 'Delete failed.');
+                }
+            } catch (err) {
+                btn.disabled = false;
+                if (typeof toastr !== 'undefined') toastr.error('Delete failed. Please try again.');
+            }
+        });
 
         grid.addEventListener('dragstart', e => {
             const item = e.target.closest('.gm-item');
