@@ -83,14 +83,19 @@
                                 </div>
                             </div>
                             @endif
-                            @if(!empty($siteInfo->email))
+                            @if(!empty($siteInfo->email) || !empty($siteInfo->email_optional))
                             <div class="agricko-info-box mb-25">
                                 <div class="icon">
                                     <i class="far fa-envelope"></i>
                                 </div>
                                 <div class="content">
                                     <span class="title">Email</span>
-                                    <p><a href="mailto:{{ $siteInfo->email }}">{{ $siteInfo->email }}</a></p>
+                                    @if(!empty($siteInfo->email))
+                                        <p><a href="mailto:{{ $siteInfo->email }}">{{ $siteInfo->email }}</a></p>
+                                    @endif
+                                    @if(!empty($siteInfo->email_optional))
+                                        <p><a href="mailto:{{ $siteInfo->email_optional }}">{{ $siteInfo->email_optional }}</a></p>
+                                    @endif
                                 </div>
                             </div>
                             @endif

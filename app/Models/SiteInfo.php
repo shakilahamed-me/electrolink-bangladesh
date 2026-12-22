@@ -18,6 +18,7 @@ class SiteInfo extends Model
         'phone',
         'whatsapp_number',
         'email',
+        'email_optional',
         'logo',
         'favicon',
         'facebook_url',

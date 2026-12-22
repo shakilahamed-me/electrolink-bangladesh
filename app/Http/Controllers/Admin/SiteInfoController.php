@@ -31,6 +31,11 @@ class SiteInfoController extends BaseController
                 $table->string('youtube_url')->nullable();
             });
         }
+        if (!Schema::hasColumn('site_infos', 'email_optional')) {
+            Schema::table('site_infos', function ($table) {
+                $table->string('email_optional')->nullable()->after('email');
+            });
+        }
     }
     function index(): View
     {

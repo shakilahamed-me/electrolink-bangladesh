@@ -38,7 +38,14 @@
                         <div class="col-md-6 mb-2">
                             <label><strong>Email</strong></label>
                             <input type="email" class="form-control" name="email" value="{{ $dataInfo->email ?? '' }}"
-                                placeholder="Enter email">
+                                placeholder="Enter primary email">
+                        </div>
+
+                        {{-- Email 2 (Optional) --}}
+                        <div class="col-md-6 mb-2">
+                            <label><strong>Email 2 (Optional)</strong></label>
+                            <input type="email" class="form-control" name="email_optional" value="{{ $dataInfo->email_optional ?? '' }}"
+                                placeholder="Enter secondary email">
                         </div>
 
                         {{-- WhatsApp Number --}}
