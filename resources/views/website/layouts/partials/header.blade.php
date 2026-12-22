@@ -25,6 +25,52 @@
 @endphp
 
 
+@if(!empty($siteInfo?->phone) || !empty($siteInfo?->email) || !empty($siteInfo?->address))
+<div class="el-top-bar" id="elTopBar">
+    <div class="container-fluid iconic-container">
+        <div class="el-top-bar-inner">
+            <div class="el-top-bar-left">
+                @if(!empty($siteInfo?->phone))
+                    <a href="tel:{{ $siteInfo->phone }}" class="el-top-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>{{ $siteInfo->phone }}</span>
+                    </a>
+                @endif
+                @if(!empty($siteInfo?->email))
+                    <a href="mailto:{{ $siteInfo->email }}" class="el-top-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>{{ $siteInfo->email }}</span>
+                    </a>
+                @endif
+            </div>
+            @if(!empty($siteInfo?->address))
+                <div class="el-top-bar-right d-none d-md-flex">
+                    <span class="el-top-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>{{ $siteInfo->address }}</span>
+                    </span>
+                </div>
+            @endif
+        </div>
+    </div>
+</div>
+<script>
+    (function () {
+        var topBar = document.getElementById('elTopBar');
+        if (!topBar) return;
+        var toggleTopBar = function () {
+            if (window.scrollY > 30) {
+                topBar.classList.add('el-top-bar--hidden');
+            } else {
+                topBar.classList.remove('el-top-bar--hidden');
+            }
+        };
+        window.addEventListener('scroll', toggleTopBar, { passive: true });
+        toggleTopBar();
+    })();
+</script>
+@endif
+
 <header class="header-area header-one iconic-header-nav">
     <div class="container-fluid iconic-container">
         <!--====  Header Navigation  ===-->
