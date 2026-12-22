@@ -142,10 +142,10 @@
 <style>
 .whatsapp-float {
     position: fixed;
-    width: 52px;
-    height: 52px;
-    bottom: 88px;
-    right: 22px;
+    width: 45px;
+    height: 45px;
+    bottom: 97px;
+    right: 40px;
     background-color: #25D366;
     border-radius: 50%;
     display: flex;
