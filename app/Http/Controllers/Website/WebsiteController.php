@@ -102,7 +102,7 @@ class WebsiteController extends BaseController
         $categoryList = $this->categoryRepository->mainCategories();
         $bannerList = $this->bannerRepository->activeList();
         $focuslist = $this->serviceRepository->activeList();
-        $gallerylist = $this->galleryRepository->activeList()->take(6);
+        $gallerylist = $this->galleryRepository->activeList()->take(8);
 
         $feedbackList = $this->feedbackRepository->activeList();
         $projectsList = $this->blogRepository->blogList()->where('type', 'Projects')->take(6);
