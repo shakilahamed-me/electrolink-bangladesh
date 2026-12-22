@@ -6641,3 +6641,43 @@ button:hover,
     transform: none !important;
     -webkit-transform: none !important;
 }
+
+/* Unified two-sided dash lines on all section eyebrow subheadings */
+.home-about-clean-eyebrow,
+.home-industries-eyebrow,
+.home-choose-eyebrow,
+.home-portfolio-eyebrow,
+.home-partners-eyebrow,
+.about-intro-eyebrow,
+.about-feature-eyebrow,
+.pd-related-eyebrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+
+.home-about-clean-eyebrow::before,
+.home-about-clean-eyebrow::after,
+.home-industries-eyebrow::before,
+.home-industries-eyebrow::after,
+.home-choose-eyebrow::before,
+.home-choose-eyebrow::after,
+.home-portfolio-eyebrow::before,
+.home-portfolio-eyebrow::after,
+.home-partners-eyebrow::before,
+.home-partners-eyebrow::after,
+.about-intro-eyebrow::before,
+.about-intro-eyebrow::after,
+.about-feature-eyebrow::before,
+.about-feature-eyebrow::after,
+.pd-related-eyebrow::before,
+.pd-related-eyebrow::after {
+    content: "" !important;
+    display: inline-block !important;
+    width: 24px !important;
+    height: 2px !important;
+    background: var(--brand-primary, #F28E2C) !important;
+    border-radius: 2px !important;
+    flex-shrink: 0 !important;
+}

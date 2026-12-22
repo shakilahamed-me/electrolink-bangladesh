@@ -161,6 +161,9 @@
                         <div class="home-choose-header text-center" data-aos="fade-up" data-aos-duration="900">
                             <span class="home-choose-eyebrow">Why Choose {{ $siteInfo->name ?? 'Us' }}</span>
                             <h2 class="home-choose-title">Reliable Electrical Testing &amp; Engineering Solutions</h2>
+                            <p style="max-width: 720px; margin: 12px auto 0; color: #64748b; font-size: 15.5px; line-height: 1.7;">
+                                We deliver certified equipment, practical engineering expertise, and responsive support to keep your electrical systems safe, compliant, and operating at peak efficiency.
+                            </p>
                         </div>
                     </div>
                 </div>

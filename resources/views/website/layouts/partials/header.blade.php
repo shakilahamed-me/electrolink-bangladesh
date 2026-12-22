@@ -65,11 +65,9 @@
                             $isProductsActive = request()->routeIs('products', 'products.catalog', 'brands', 'brand.details')
                                 || isset($productInfo)
                                 || $currentModule === 'Product';
-                            $isIndustriesActive = request()->routeIs('industries')
-                                || isset($industry)
+                            $isIndustriesActive = request()->routeIs('industries', 'industry.details')
                                 || $currentModule === 'Industry';
-                            $isSolutionsActive = request()->routeIs('solutions')
-                                || isset($solution)
+                            $isSolutionsActive = request()->routeIs('solutions', 'solution.details')
                                 || $currentModule === 'Solution';
                             $isBlogActive = request()->routeIs('resources', 'resource.details', 'activities', 'activitesDetails', 'news', 'news.details', 'events', 'events.details')
                                 || (isset($blogInfo) && (($blogInfo->type ?? '') === 'Blog'))
