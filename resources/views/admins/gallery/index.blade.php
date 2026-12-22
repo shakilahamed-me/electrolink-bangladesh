@@ -206,34 +206,52 @@
     if (uploadBtn && bulkInput) {
         uploadBtn.addEventListener('click', () => bulkInput.click());
         bulkInput.addEventListener('change', async function () {
-            if (!this.files || !this.files.length) return;
-            const formData = new FormData();
-            formData.append('_token', csrfToken);
-            Array.from(this.files).forEach(file => formData.append('images[]', file));
+            const files = Array.from(this.files || []);
+            if (!files.length) return;
 
             const originalHtml = uploadBtn.innerHTML;
             uploadBtn.disabled = true;
-            uploadBtn.innerHTML = '<span>Uploading ' + this.files.length + '...</span>';
 
-            try {
-                const res = await fetch('{{ route("admin.gallery.bulkUpload") }}', {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-                });
-                const data = await res.json();
-                if (data.status) {
-                    if (typeof toastr !== 'undefined') toastr.success(data.message || 'Uploaded!');
-                    window.location.reload();
-                } else {
-                    if (typeof toastr !== 'undefined') toastr.error(data.errorMessage || data.message || 'Upload failed.');
+            let uploaded = 0;
+            let failedMsg = '';
+
+            for (let i = 0; i < files.length; i++) {
+                uploadBtn.innerHTML = '<span>Uploading ' + (i + 1) + '/' + files.length + '...</span>';
+                const formData = new FormData();
+                formData.append('_token', csrfToken);
+                formData.append('images[]', files[i]);
+
+                try {
+                    const res = await fetch('{{ route("admin.gallery.bulkUpload") }}', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        }
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.status) {
+                        uploaded++;
+                    } else {
+                        const firstErr = data.errors ? Object.values(data.errors)[0]?.[0] : null;
+                        failedMsg = firstErr || data.errorMessage || data.message || 'Upload failed.';
+                    }
+                } catch (e) {
+                    failedMsg = 'Network error while uploading ' + files[i].name;
                 }
-            } catch (e) {
-                if (typeof toastr !== 'undefined') toastr.error('Upload failed. Please try again.');
-            } finally {
-                uploadBtn.disabled = false;
-                uploadBtn.innerHTML = originalHtml;
-                bulkInput.value = '';
+            }
+
+            uploadBtn.disabled = false;
+            uploadBtn.innerHTML = originalHtml;
+            bulkInput.value = '';
+
+            if (uploaded > 0) {
+                if (typeof toastr !== 'undefined') toastr.success(uploaded + ' photo(s) uploaded!');
+                if (failedMsg && typeof toastr !== 'undefined') toastr.error(failedMsg);
+                window.location.reload();
+            } else if (failedMsg && typeof toastr !== 'undefined') {
+                toastr.error(failedMsg);
             }
         });
     }

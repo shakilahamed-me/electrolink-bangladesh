@@ -33,7 +33,7 @@ class GalleryController extends Controller
     {
         $request->validate([
             'images'   => 'required|array|min:1',
-            'images.*' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            'images.*' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:15360',
         ]);
 
         DB::beginTransaction();
