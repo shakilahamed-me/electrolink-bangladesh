@@ -569,6 +569,8 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
     // Partner Routes
     Route::group(['prefix' => 'partner', 'as' => 'partner.'], function () {
         Route::get('/', [PartnerController::class, 'index'])->name('index');
+        Route::post('/bulk-upload', [PartnerController::class, 'bulkUpload'])->name('bulkUpload');
+        Route::post('/reorder', [PartnerController::class, 'reorder'])->name('reorder');
         Route::get('/status/change', [PartnerController::class, 'changeStatus'])->name('status.change');
         Route::get('/{id}/edit', [PartnerController::class, 'edit'])->name('edit');
         Route::put('/{id}/update', [PartnerController::class, 'update'])->name('update');

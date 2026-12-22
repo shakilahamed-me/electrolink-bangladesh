@@ -7,6 +7,7 @@ use Illuminate\Routing\Controller as BaseController;
 use App\Repositories\PartnerRepository;
 use App\Http\Requests\PartnerRequest;
 use Illuminate\View\View;
+use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 
@@ -21,53 +22,68 @@ class PartnerController extends BaseController
     }
 
     function index() : View {
-        $tableHeaders=['Sl/No','Logo','Name','Link','Status','Action'];
+        $items = $this->repository->list()
+            ->orderBy('sorting', 'asc')
+            ->orderBy('id', 'desc')
+            ->get();
 
-        $dataFields=[
-            ['fieldName'=>'logo','class'=>'text-center','isImage'=>true,'height'=>30,'width'=>100],
-            ['fieldName'=>'name','class'=>'text-center'],
-            ['fieldName'=>'link','class'=>'text-center'],
-            ['fieldName'=>'status','class'=>'text-center'],
-        ];
+        return view('admins.partner.index', compact('items'));
+    }
 
-        $query = $this->repository->list();
+    public function bulkUpload(Request $request): JsonResponse
+    {
+        $request->validate([
+            'logos'   => 'required|array|min:1',
+            'logos.*' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:15360',
+        ]);
 
-        if(request()->filled('name'))
-            $query->where('name','like',request()->name.'%');
+        DB::beginTransaction();
+        try {
+            $maxSort = (int) (\App\Models\Partner::max('sorting') ?? 0);
+            $uploaded = 0;
 
-        /** @var \Illuminate\Pagination\LengthAwarePaginator $datas */
-        $datas = $query->paginate(20);
+            foreach ($request->file('logos') as $file) {
+                $path = $this->imageUpload($file, 'partners');
+                $maxSort++;
+                $this->repository->create([
+                    'name'    => 'Partner #' . $maxSort,
+                    'logo'    => $path,
+                    'sorting' => $maxSort,
+                    'status'  => 'Active',
+                ]);
+                $uploaded++;
+            }
 
-        $formatedDatas = $datas->getCollection()->map(function ($data) {
-            $data->hasRoute = true;
-            $data->routes=[
-                [
-                    'route'=>route('admin.partner.status.change', ['id' => $data->id, 'status' => ($data->status == 'Active') ? 'Inactive' : 'Active']),
-                    'class'=>getStatusChangeBtn($data->status).' btn- status_change',
-                    'icon'=>getStatusChangeIcon($data->status),
-                    'text'=>null,
-                    'title'=>'Status Change',
-                ],
-                [
-                    'route'=>route('admin.partner.edit', ['id' => $data->id]),
-                    'class'=>'text-center text-light btn-dark',
-                    'icon'=>'edit-2',
-                    'text'=>null,
-                    'title'=>'Edit',
-                ],
-                [
-                    'route'=>route('admin.partner.delete', ['id' => $data->id]),
-                    'class'=>'btn-danger text-center text-light delete',
-                    'icon'=>'trash',
-                    'title'=>null,
-                ],
-            ];
-            return $data;
-        });
+            $this->storeAdminWorkLog(0, 'partners', "Uploaded {$uploaded} partner logo(s)");
+            DB::commit();
 
-        $datas=regeneratePagination($formatedDatas,$datas->total(),$datas->perPage(),$datas->currentPage());
+            return response()->json($this->successResponse("{$uploaded} logo(s) uploaded successfully.", route('admin.partner.index'), null), 200);
+        } catch (\Exception $err) {
+            DB::rollBack();
+            $this->storeSystemError('Admin', 'PartnerController', 'bulkUpload', substr($err->getMessage(), 0, 1000));
+            return response()->json($this->errorResponse('Failed to upload logos. Please try again.', null, null), 200);
+        }
+    }
 
-        return view('admins.partner.index',compact('datas','dataFields','tableHeaders'));
+    public function reorder(Request $request): JsonResponse
+    {
+        $request->validate([
+            'order'   => 'required|array',
+            'order.*' => 'integer',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            foreach ($request->order as $position => $id) {
+                \App\Models\Partner::where('id', $id)->update(['sorting' => $position + 1]);
+            }
+            DB::commit();
+            return response()->json(['status' => true, 'message' => 'Partner order updated.'], 200);
+        } catch (\Exception $err) {
+            DB::rollBack();
+            $this->storeSystemError('Admin', 'PartnerController', 'reorder', substr($err->getMessage(), 0, 1000));
+            return response()->json(['status' => false, 'message' => 'Failed to update order.'], 500);
+        }
     }
 
     public function create()

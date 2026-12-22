@@ -260,6 +260,9 @@
                         <div class="home-partners-header text-center" data-aos="fade-up" data-aos-duration="900">
                             <span class="home-partners-eyebrow">Trusted Collaborations</span>
                             <h2 class="home-partners-title">Our Partners</h2>
+                            <p style="max-width: 720px; margin: 12px auto 0; color: #64748b; font-size: 15.5px; line-height: 1.7;">
+                                We are proud to collaborate with leading power plants, industrial groups, and engineering organizations across Bangladesh.
+                            </p>
                         </div>
                     </div>
                 </div>
