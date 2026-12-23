@@ -227,50 +227,6 @@
                 @endif
             @endforeach
 
-            @php
-                $extraMenus = $menus->whereNotIn('id', $assignedIds);
-            @endphp
-            @if ($extraMenus->count() > 0)
-                <li class="navigation-header">
-                    <span>Other Modules</span>
-                    <i data-feather="more-horizontal"></i>
-                </li>
-                @foreach ($extraMenus as $menu)
-                    @php
-                        $hasChild = $menu->childrens->count() > 0;
-                        if (!$hasChild && !is_null($menu->route) && !\Illuminate\Support\Facades\Route::has($menu->route)) {
-                            continue;
-                        }
-                        $isParentActive = $hasChild
-                            ? isChildMenuActive($menu->childrens)
-                            : (getActiveMenuClass($menu->route) === 'active');
-                    @endphp
-                    <li class="nav-item @if ($hasChild && $isParentActive) sidebar-group-active open @elseif(!$hasChild && $isParentActive) active @endif">
-                        <a class="d-flex align-items-center"
-                            href="{{ (!$hasChild && !is_null($menu->route)) ? route($menu->route) : '#' }}">
-                            @if (!is_null($menu->icon))
-                                <i data-feather="{{ $menu->icon }}"></i>
-                            @endif
-                            <span class="menu-title text-truncate">{{ $menu->name }}</span>
-                        </a>
-                        @if ($hasChild)
-                            <ul class="menu-content">
-                                @foreach ($menu->childrens as $childMenu)
-                                    <li class="{{ getActiveMenuClass($childMenu->route) }}">
-                                        <a class="d-flex align-items-center"
-                                            href="{{ !is_null($childMenu->route) ? route($childMenu->route) : '#' }}">
-                                            @if (!is_null($childMenu->icon))
-                                                <i data-feather="{{ $childMenu->icon }}"></i>
-                                            @endif
-                                            <span class="menu-item text-truncate">{{ $childMenu->name }}</span>
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
-                    </li>
-                @endforeach
-            @endif
         </ul>
     </div>
 </div>
