@@ -6146,6 +6146,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 18px;
+    margin-bottom: 18px;
 }
 
 .ct-info-item {
@@ -6348,11 +6349,16 @@ a.ct-info-value:hover {
     background: #ffffff;
 }
 
-.ct-map-card {
-    border: 1px solid #e7ebef;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #f8fafc;
+.ct-map-card iframe {
+    width: 100% !important;
+    height: 420px !important;
+    display: block;
+}
+
+@media (max-width: 767.98px) {
+    .ct-map-card iframe {
+        height: 300px !important;
+    }
 }
 
 @media (max-width: 767.98px) {
@@ -7012,7 +7018,7 @@ a.el-top-item:hover {
 .about-intro-desc img,
 .about-feature-desc img,
 .blog-details-content img,
-main iframe,
+main iframe:not([height]),
 main video {
     max-width: 100% !important;
     height: auto !important;
