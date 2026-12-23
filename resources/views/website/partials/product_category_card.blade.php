@@ -1,7 +1,13 @@
 <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 load-more-item" @if(($index ?? 0) >= 12) style="display: none;" @endif>
     <a href="{{ url($category->slug) }}" class="pc-card {{ $cardClass ?? '' }}">
         <div class="pc-thumb">
-            <img src="{{ $category->image ? asset($category->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $category->name }}" loading="lazy">
+            @if(!empty($category->image))
+                <img src="{{ asset($category->image) }}" alt="{{ $category->name }}" loading="lazy">
+            @else
+                <div class="d-flex align-items-center justify-content-center w-100 h-100 bg-light text-muted" style="min-height: 180px;">
+                    <i class="fas fa-image fa-2x opacity-50"></i>
+                </div>
+            @endif
         </div>
         <div class="pc-body">
             <div>
