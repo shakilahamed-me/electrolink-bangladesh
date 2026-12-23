@@ -12,7 +12,6 @@ use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\AboutUsController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\ServicesController;
 use App\Http\Controllers\Admin\HomeFaqController;
 use App\Http\Controllers\Admin\HomeIndustryController;
 use App\Http\Controllers\Admin\HomeStatController;
@@ -20,7 +19,6 @@ use App\Http\Controllers\Admin\SiteInfoController;
 use App\Http\Controllers\Admin\ContactUsController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\FeatureController;
 use App\Http\Controllers\Admin\FeedbackController;
 use App\Http\Controllers\Admin\NewsEventController;
@@ -202,25 +200,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
     });
 
 
-    // for faq
-    Route::group(['prefix' => 'faq', 'as' => 'faq.'], function () {
-
-        Route::get('/', [FaqController::class, 'index'])->name('index');
-
-        Route::get('/status/change', [FaqController::class, 'changeStatus'])->name('status.change');
-
-        Route::get('/{id}/edit', [FaqController::class, 'edit'])->name('edit');
-
-        Route::post('/update', [FaqController::class, 'update'])->name('update');
-
-        Route::post('/', [FaqController::class, 'store'])->name('store');
-
-        Route::get('/create', [FaqController::class, 'create'])->name('create');
-
-        Route::delete('/{id}', [FaqController::class, 'destroy'])->name('delete');
-    });
-
-
     // Main Category Routes
     Route::prefix('category/main')->name('category.main.')->group(function () {
         Route::get('/', [CategoryController::class, 'indexMain'])->name('index');
@@ -350,24 +329,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
 
 
 
-
-    // route for services
-    Route::group(['prefix' => 'service', 'as' => 'service.'], function () {
-
-        Route::get('/', [ServicesController::class, 'index'])->name('index');
-
-        Route::get('/status/change', [ServicesController::class, 'changeStatus'])->name('status.change');
-
-        Route::get('/{id}/edit', [ServicesController::class, 'edit'])->name('edit');
-
-        Route::post('/update', [ServicesController::class, 'update'])->name('update');
-
-        Route::post('/', [ServicesController::class, 'store'])->name('store');
-
-        Route::get('/create', [ServicesController::class, 'create'])->name('create');
-
-        Route::delete('/{id}', [ServicesController::class, 'destroy'])->name('delete');
-    });
 
     // route for home industries
     Route::resource('home-industries', HomeIndustryController::class);

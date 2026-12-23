@@ -10,7 +10,6 @@
         ['label' => 'Products',   'count' => $stats['products'],   'icon' => 'box',          'accent' => '#2563eb', 'bg' => '#eff6ff', 'url' => route('admin.product.index')],
         ['label' => 'Industries', 'count' => $stats['industries'], 'icon' => 'layers',       'accent' => '#0891b2', 'bg' => '#ecfeff', 'url' => route('admin.industries.index')],
         ['label' => 'Solutions',  'count' => $stats['solutions'],  'icon' => 'check-square', 'accent' => '#7c3aed', 'bg' => '#f5f3ff', 'url' => route('admin.solutions.index')],
-        ['label' => 'Services',   'count' => $stats['services'],   'icon' => 'server',       'accent' => '#059669', 'bg' => '#ecfdf5', 'url' => route('admin.service.index')],
         ['label' => 'Brands',     'count' => $stats['brands'],     'icon' => 'award',        'accent' => '#d97706', 'bg' => '#fffbeb', 'url' => route('admin.brand.index')],
         ['label' => 'Inquiries',  'count' => $stats['inquiries'],  'icon' => 'mail',         'accent' => '#dc2626', 'bg' => '#fef2f2', 'url' => route('admin.contactUs.index')],
     ];
@@ -50,7 +49,7 @@
     {{-- KPI Summary Grid --}}
     <div class="row db-row">
         @foreach ($kpiCards as $card)
-            <div class="col-6 col-md-4 col-xl-2 db-col">
+            <div class="col-6 col-md-4 col-xl db-col">
                 <a href="{{ $card['url'] }}" class="db-kpi">
                     <div class="db-kpi-top">
                         <span class="db-kpi-icon" style="background: {{ $card['bg'] }}; color: {{ $card['accent'] }};">

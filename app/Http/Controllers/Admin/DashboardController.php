@@ -7,7 +7,6 @@ use App\Models\Brand;
 use App\Models\ContactUs;
 use App\Models\Industry;
 use App\Models\Product;
-use App\Models\Service;
 use App\Models\Solution;
 use App\Traits\SystemTrait;
 use Illuminate\Http\Request;
@@ -23,7 +22,6 @@ class DashboardController extends Controller
             'products'   => Product::whereNull('deleted_at')->count(),
             'industries' => Industry::count(),
             'solutions'  => Solution::count(),
-            'services'   => Service::count(),
             'brands'     => Brand::count(),
             'inquiries'  => ContactUs::count(),
         ];

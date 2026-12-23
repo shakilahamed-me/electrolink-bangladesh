@@ -7,7 +7,7 @@
         ->whereNull('deleted_at')
         ->where('status', 'Active')
         ->whereNull('parent_id')
-        ->whereNotIn('name', ['Roles', 'Admins'])
+        ->whereNotIn('name', ['Roles', 'Admins', 'Services', 'Page FAQs'])
         ->orderBy('sorting', 'asc')
         ->select('id', 'name', 'icon', 'route', 'permission_name')
         ->get();
@@ -30,8 +30,8 @@
             'routes' => [],
             'names' => ['Industries', 'Solutions'],
         ],
-        'Blog & Services' => [
-            'routes' => ['admin.blog.index', 'admin.service.index', 'admin.faq.index'],
+        'Blog' => [
+            'routes' => ['admin.blog.index'],
             'names' => [],
         ],
         'Other Pages & Inquiries' => [
