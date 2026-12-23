@@ -708,9 +708,17 @@ class WebsiteController extends BaseController
                     }
                 } elseif ($level == 'Main') {
                     if ($module == 'Industry') {
+                        $categoriesToDisplay = $categoryInfo->subcategories->where('status', 'Active')->sortBy('sorting');
+                        if ($categoriesToDisplay->count() > 0) {
+                            return view('website.pages.main_category_view', compact('categoryInfo', 'categoriesToDisplay', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
+                        }
                         $items = \App\Models\Industry::where('category_id', $categoryInfo->id)->where('status', 'Active')->paginate(9);
                         return view('website.pages.industry_wise_items', compact('categoryInfo', 'items', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
                     } elseif ($module == 'Solution') {
+                        $categoriesToDisplay = $categoryInfo->subcategories->where('status', 'Active')->sortBy('sorting');
+                        if ($categoriesToDisplay->count() > 0) {
+                            return view('website.pages.main_category_view', compact('categoryInfo', 'categoriesToDisplay', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
+                        }
                         $items = \App\Models\Solution::where('category_id', $categoryInfo->id)->where('status', 'Active')->paginate(9);
                         return view('website.pages.solution_wise_items', compact('categoryInfo', 'items', 'module', 'mainCategories', 'subCategories', 'latestProducts'));
                     } elseif ($module == 'Resource') {

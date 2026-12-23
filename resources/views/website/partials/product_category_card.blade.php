@@ -11,10 +11,7 @@
         </div>
         <div class="pc-body">
             <div>
-                <h3 class="pc-title {{ !empty($category->short_text) ? 'bl-title' : '' }}">{{ $category->name }}</h3>
-                @if(!empty($category->short_text))
-                    <p class="bl-excerpt">{{ $category->short_text }}</p>
-                @endif
+                <h3 class="pc-title">{{ $category->name }}</h3>
             </div>
             <div class="pc-footer">
                 <span class="pc-link-label">{{ $actionLabel ?? 'View Products' }}</span>

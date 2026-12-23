@@ -29,8 +29,7 @@
 @section('content')
     <main>
         <!--====== Start Page Banner ======-->
-        <section class="page-banner bg_cover"
-            @if($categoryInfo->image) style="background-image: url({{ asset($categoryInfo->image) }});" @endif>
+        <section class="page-banner bg_cover">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">

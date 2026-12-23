@@ -35,7 +35,7 @@
                 @if($categoryList->count() > 0)
                     <div class="row g-4" id="load-more-container">
                         @foreach ($categoryList as $index => $category)
-                            @include('website.partials.product_category_card', ['category' => $category, 'index' => $index, 'actionLabel' => 'Explore Industry', 'cardClass' => 'bl-card'])
+                            @include('website.partials.product_category_card', ['category' => $category, 'index' => $index, 'actionLabel' => 'Explore Industry'])
                         @endforeach
                     </div>
 

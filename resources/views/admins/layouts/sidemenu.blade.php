@@ -176,7 +176,9 @@
                             }
                             $isAboutUsLink = $menu->route === 'admin.aboutUs.index';
                             $isParentActive = $hasChild
-                                ? isChildMenuActive($menu->childrens)
+                                ? (isChildMenuActive($menu->childrens)
+                                    || ($menu->name === 'Industries' && Route::is('admin.industry.category.sub.*'))
+                                    || ($menu->name === 'Solutions' && Route::is('admin.solution.category.sub.*')))
                                 : ($isAboutUsLink
                                     ? (Route::is('admin.aboutUs.*') && request('type') !== 'Home About')
                                     : (getActiveMenuClass($menu->route) === 'active'));
@@ -205,6 +207,21 @@
                                             </a>
                                         </li>
                                     @endforeach
+                                    @if ($menu->name === 'Industries')
+                                        <li class="{{ Route::is('admin.industry.category.sub.*') ? 'active' : '' }}">
+                                            <a class="d-flex align-items-center" href="{{ route('admin.industry.category.sub.index') }}">
+                                                <i data-feather="circle"></i>
+                                                <span class="menu-item text-truncate">Sub Category</span>
+                                            </a>
+                                        </li>
+                                    @elseif ($menu->name === 'Solutions')
+                                        <li class="{{ Route::is('admin.solution.category.sub.*') ? 'active' : '' }}">
+                                            <a class="d-flex align-items-center" href="{{ route('admin.solution.category.sub.index') }}">
+                                                <i data-feather="circle"></i>
+                                                <span class="menu-item text-truncate">Sub Category</span>
+                                            </a>
+                                        </li>
+                                    @endif
                                 </ul>
                             @endif
                         </li>

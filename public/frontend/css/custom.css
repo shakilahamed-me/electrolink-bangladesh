@@ -6575,7 +6575,7 @@ a.ct-info-value:hover {
 
 /* === Blog, Industries & Solutions Card Refinements (.bl-*) === */
 .bl-card .pc-thumb {
-    padding: 10px;
+    padding: 5px;
     height: 205px;
     background: #f8fafc;
 }
