@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use Exception;
+use App\Traits\SystemTrait;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +13,7 @@ use Illuminate\Routing\Controller as BaseController;
 
 class ContactUsController extends BaseController
 {
+    use SystemTrait;
     protected $repository;
 
     public function __construct(ContactUsRepository $repository)
@@ -60,16 +62,6 @@ class ContactUsController extends BaseController
         $formatedDatas = $datas->map(function ($data) {
             $data->hasRoute = true;
             $data->routes = [
-                [
-                    'route' => route('admin.contactUs.status.change', [
-                        'id' => $data->id,
-                        'status' => ($data->status == 'Active') ? 'Inactive' : 'Active'
-                    ]),
-                    'class' => getStatusChangeBtn($data->status) . ' btn- status_change',
-                    'icon' => getStatusChangeIcon($data->status),
-                    'text' => null,
-                    'title' => 'Status Change',
-                ],
                 [
                     'route' => route('admin.contactUs.delete', ['id' => $data->id]),
                     'class' => 'btn-danger text-center text-light delete',
