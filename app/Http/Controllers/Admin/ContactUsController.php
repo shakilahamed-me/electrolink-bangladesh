@@ -23,15 +23,11 @@ class ContactUsController extends BaseController
     {
         $tableHeaders = [
             'Sl/No',
-            'Contact Name',
-            'Inquiry Category',
-            'Telephone',
-            'Business Email',
-            'Country',
-            'Company',
-            'Department',
-            'Address',
-            'Inquiry Message',
+            'Name',
+            'Phone',
+            'Email',
+            'Subject',
+            'Message',
             'Status',
             'Action'
         ];

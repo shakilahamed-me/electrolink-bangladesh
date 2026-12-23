@@ -74,26 +74,30 @@ class ContactUsController extends BaseController
             $data = $request->validated();
             $dataInfo = $this->repository->create($data);
             if ($dataInfo) {
-                $siteInfo = SiteInfo::first();
-                $adminEmail = $siteInfo?->email ?: config('mail.from.address');
-                $siteName = $siteInfo?->name ?: config('app.name');
+                DB::commit();
 
-                if (!empty($adminEmail)) {
-                    Mail::send('website.layouts.email.contact_admin', ['data' => $data], function ($message) use ($adminEmail) {
-                        $message->to($adminEmail)
-                            ->subject('New Contact Inquiry Received');
+                try {
+                    $siteInfo = SiteInfo::first();
+                    $adminEmail = $siteInfo?->email ?: config('mail.from.address');
+                    $siteName = $siteInfo?->name ?: config('app.name');
+
+                    if (!empty($adminEmail)) {
+                        Mail::send('website.layouts.email.contact_admin', ['data' => $data, 'siteInfo' => $siteInfo], function ($message) use ($adminEmail) {
+                            $message->to($adminEmail)
+                                ->subject('New Contact Inquiry Received');
+                        });
+                    }
+
+                    Mail::send('website.layouts.email.contact_customer_reply', ['data' => $data, 'siteInfo' => $siteInfo], function ($message) use ($data, $siteName) {
+                        $message->to($data['contact_email'])
+                            ->subject('Thank you for contacting ' . $siteName);
                     });
+                } catch (\Throwable $mailErr) {
+                    \Illuminate\Support\Facades\Log::warning('Contact inquiry mail failed: ' . $mailErr->getMessage());
                 }
-
-                Mail::send('website.layouts.email.contact_customer_reply', ['data' => $data], function ($message) use ($data, $siteName) {
-                    $message->to($data['contact_email'])
-                        ->subject('Thank you for contacting ' . $siteName);
-                });
-
 
                 $message = 'You sent your message successfully';
                 $url = route('contactUs');
-                DB::commit();
                 return response()->json($this->successResponse($message, $url, null), 200);
             } else {
                 DB::Rollback();
