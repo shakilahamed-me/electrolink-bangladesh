@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\BlogController;
-use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UnitController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\BrandController;
@@ -74,24 +73,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::get('/', [SiteInfoController::class, 'index'])->name('index');
 
         Route::post('/', [SiteInfoController::class, 'store'])->name('store');
-    });
-
-    // for role
-    Route::group(['prefix' => 'role', 'as' => 'role.'], function () {
-
-        Route::get('/', [RoleController::class, 'index'])->name('index');
-
-        Route::get('/status/change', [RoleController::class, 'changeStatus'])->name('status.change');
-
-        Route::get('/{id}/edit', [RoleController::class, 'edit'])->name('edit');
-
-        Route::post('/update', [RoleController::class, 'update'])->name('update');
-
-        Route::post('/', [RoleController::class, 'store'])->name('store');
-
-        Route::get('/create', [RoleController::class, 'create'])->name('create');
-
-        Route::delete('/{id}', [RoleController::class, 'destroy'])->name('delete');
     });
 
     // for Module

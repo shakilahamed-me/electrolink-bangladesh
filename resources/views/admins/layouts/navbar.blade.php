@@ -50,9 +50,6 @@
                     <a class="dropdown-item" href="{{ route('admin.profile.details') }}">
                         <i class="mr-50" data-feather="user"></i> Profile
                     </a>
-                    <a class="dropdown-item btn_modal" href="{{ route('admin.profile.password.form') }}">
-                        <i class="mr-50" data-feather="lock"></i> Change Password
-                    </a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item text-danger" href="{{ route('admin.logout') }}">
                         <i class="mr-50" data-feather="power"></i> Logout

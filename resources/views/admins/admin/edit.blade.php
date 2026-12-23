@@ -42,20 +42,9 @@
                                         class="form-control" required>
                                 </div>
                                 <div class="col-6 form-group">
-                                    <strong>Role:</strong>
-                                    <select class="form-control" name="role_id">
-                                        <option value="">Choose A Role</option>
-                                        @foreach ($roles as $roleInfo)
-                                            <option value="{{ $roleInfo->id }}"
-                                                {{ $dataInfo->role_id == $roleInfo->id ? 'selected' : '' }}>
-                                                {{ $roleInfo->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="col-6 form-group" style="display: none;">
-                                    <strong>Password:</strong>
-                                    <input type="password" name="password" class="form-control">
-                                    <small class="text-muted">Leave blank if you don't want to change the password.</small>
+                                    <strong>New Password (Optional):</strong>
+                                    <input type="password" name="password" class="form-control" placeholder="Leave blank to keep current password">
+                                    <small class="text-muted">Minimum 8 characters. Leave blank if you don't want to change.</small>
                                 </div>
                                 <div class="col-4 form-group">
                                     <strong>Photo:</strong>

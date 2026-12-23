@@ -51,15 +51,6 @@
                                 <span style="color:red"></span>
                             </div>
                             <div class="col-6 form-group">
-                                <strong>Role:</strong>
-                                <select class="form-control custom-input" name="role_id">
-                                    <option value="">Choose A Role</option>
-                                    @foreach ($roles as $key => $roleInfo)
-                                        <option value="{{ $roleInfo->id }}">{{ $roleInfo->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-6 form-group">
                                 <strong>Password:</strong>
                                 <input type="password" name="password" placeholder="Password"
                                     class="form-control custom-input">

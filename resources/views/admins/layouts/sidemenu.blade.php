@@ -7,6 +7,7 @@
         ->whereNull('deleted_at')
         ->where('status', 'Active')
         ->whereNull('parent_id')
+        ->whereNotIn('name', ['Roles', 'Admins'])
         ->orderBy('sorting', 'asc')
         ->select('id', 'name', 'icon', 'route', 'permission_name')
         ->get();
@@ -38,7 +39,7 @@
             'names' => [],
         ],
         'Site & Access Settings' => [
-            'routes' => ['admin.siteInfo.index', 'admin.admin.index', 'admin.role.index'],
+            'routes' => ['admin.siteInfo.index'],
             'names' => [],
         ],
     ];

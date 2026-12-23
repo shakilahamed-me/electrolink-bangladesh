@@ -7,11 +7,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
-use Spatie\Permission\Traits\HasRoles;
 
 class Admin extends Authenticatable
 {
-    use Notifiable, HasFactory, HasRoles;
+    use Notifiable, HasFactory;
     protected $connection = 'mysql';
     protected $fillable = [
         'first_name',
@@ -39,11 +38,6 @@ class Admin extends Authenticatable
         static::updating(function ($model) {
             $model->updated_at = now();
         });
-    }
-
-    function role()
-    {
-        return $this->belongsTo(Role::class, 'role_id');
     }
 
     function getFullNameAttribute()

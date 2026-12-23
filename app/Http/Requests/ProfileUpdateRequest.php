@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-use App\Models\User;
+use App\Models\Admin;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -16,11 +16,13 @@ class ProfileUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'first_name' => ['string', 'max:255'],
-            'last_name' => ['string', 'max:255'],
-            'phone' => ['numeric'],
-            'address' => ['nullable'],
-            'email' => ['email', 'max:255', Rule::unique(User::class)->ignore(auth('admin')->user()->id)],
+            'first_name' => ['required', 'string', 'max:255'],
+            'last_name' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'numeric'],
+            'address' => ['nullable', 'string'],
+            'email' => ['required', 'email', 'max:255', Rule::unique(Admin::class)->ignore(auth('admin')->user()->id)],
+            'current_password' => ['nullable', 'required_with:password', 'string'],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ];
     }
 }

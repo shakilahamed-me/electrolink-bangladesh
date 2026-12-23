@@ -18,34 +18,17 @@ class AdminRequest extends FormRequest
 
     public function rules()
     {
-        switch ($this->method()) {
-            case 'POST':
-                return [
-                   'first_name' => "required|string",
-                   'last_name' => "required|string",
-                   'email' => "required|email",
-                   'phone' => "required|numeric",
-                   'photo' => "nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048",
-                   'role_id' => "nullable",
-                   'password' => "required|string|min:8",
-                   'address' => "string|nullable",
-                ];
-                break;
+        $isUpdate = $this->isMethod('PUT') || $this->isMethod('PATCH') || $this->filled('id');
 
-            case 'PATCH':
-            case 'PUT':
-                return [
-                    'first_name' => "required|string",
-                    'last_name' => "required|string",
-                    'email' => "required|email",
-                    'phone' => "required|numeric",
-                    'photo' => "nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048",
-                    'role_id' => "nullable",
-                    'password' => "nullable|string|min:8",
-                    'address' => "string|nullable",
-                ];
-                break;
-        }
+        return [
+            'first_name' => "required|string",
+            'last_name' => "required|string",
+            'email' => "required|email",
+            'phone' => "required|numeric",
+            'photo' => "nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048",
+            'password' => $isUpdate ? "nullable|string|min:8" : "required|string|min:8",
+            'address' => "string|nullable",
+        ];
     }
     public function messages()
     {

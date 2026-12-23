@@ -6,7 +6,6 @@ use Illuminate\Routing\Controller as BaseController;
 use App\Repositories\AdminRepository;
 use App\Http\Requests\AdminRequest;
 use App\Http\Requests\ProfileUpdateRequest;
-use App\Repositories\RoleRepository;
 use App\Models\Admin;
 use App\Traits\SystemTrait;
 use Exception;
@@ -19,29 +18,25 @@ use Illuminate\Support\Facades\Hash;
 class AdminController extends BaseController
 {
     use SystemTrait;
-    protected $repository, $roleRepository;
-    public function __construct(AdminRepository $repository, RoleRepository $roleRepository)
+    protected $repository;
+    public function __construct(AdminRepository $repository)
     {
         $this->repository = $repository;
-        $this->roleRepository = $roleRepository;
     }
     function index(): View
     {
 
-        $tableHeaders = ['Sl/No', 'photo', 'Name', 'Email', 'Phone', 'Role', 'Status', 'Action'];
+        $tableHeaders = ['Sl/No', 'photo', 'Name', 'Email', 'Phone', 'Status', 'Action'];
 
         $dataFields = [
             ['fieldName' => 'photo', 'class' => 'text-center', 'isImage' => true, 'height' => 30, 'width' => 30],
             ['fieldName' => 'full_name', 'class' => 'text-center'],
             ['fieldName' => 'email', 'class' => 'text-center'],
             ['fieldName' => 'phone', 'class' => 'text-center'],
-            ['fieldName' => 'role', 'class' => 'text-center', 'hasSubField' => true, 'subFieldName' => 'name'],
             ['fieldName' => 'status', 'class' => 'text-center'],
         ];
 
-        $roles = $this->roleRepository->all();
-
-        $query = $this->repository->list()->with('role');
+        $query = $this->repository->list();
 
         if (request()->filled('name'))
             $query->where('name', 'like', request()->name . '%');
@@ -51,9 +46,6 @@ class AdminController extends BaseController
 
         if (request()->filled('phone'))
             $query->whereLike('phone', request()->phone . '%');
-
-        if (request()->filled('role_id'))
-            $query->where('role_id', request()->role_id);
 
         $datas = $query->paginate(20);
 
@@ -86,16 +78,12 @@ class AdminController extends BaseController
 
         $datas = regeneratePagination($formatedDatas, $datas->total(), $datas->perPage(), $datas->currentPage());
 
-        return view('admins.admin.index', compact('datas', 'dataFields', 'tableHeaders', 'roles'));
+        return view('admins.admin.index', compact('datas', 'dataFields', 'tableHeaders'));
     }
 
     function create(): View
     {
-
-        $roles = $this->roleRepository->list()
-            ->get();
-
-        return view('admins.admin.create', compact('roles'));
+        return view('admins.admin.create');
     }
 
     function edit($id): View
@@ -106,10 +94,7 @@ class AdminController extends BaseController
         if (empty($dataInfo))
             abort(404);
 
-        $roles = $this->roleRepository->list()
-            ->get();
-
-        return view('admins.admin.edit', compact('dataInfo', 'roles'));
+        return view('admins.admin.edit', compact('dataInfo'));
     }
 
     public function store(AdminRequest $request): JsonResponse
@@ -295,8 +280,21 @@ class AdminController extends BaseController
     public function updateProfile(ProfileUpdateRequest $request)
     {
         $data = $request->validated();
+        unset($data['current_password']);
+
+        if ($request->filled('password')) {
+            if (!Hash::check($request->current_password, auth('admin')->user()->password)) {
+                return response()->json([
+                    'status' => false,
+                    'warningMessage' => 'Current password is incorrect.',
+                ], 200);
+            }
+        } else {
+            unset($data['password']);
+        }
+
         $dataInfo = $this->repository->update($data, auth('admin')->user()->id);
-        $message = auth('admin')->user()->first_name . ' Successfully update your profile info';
+        $message = $dataInfo->first_name . ' Successfully updated your profile info';
         $this->storeAdminWorkLog($dataInfo->id, 'admins', $message);
         $url = url()->previous();
         return response()->json($this->successResponse($message, $url, null), 200);
