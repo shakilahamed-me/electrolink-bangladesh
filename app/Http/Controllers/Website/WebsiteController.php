@@ -834,7 +834,7 @@ class WebsiteController extends BaseController
 
     public function resources(Request $request)
     {
-        $banner = $this->bannerRepository->findByTarget('resources');
+        $banner = $this->bannerRepository->findByTarget('blog') ?? $this->bannerRepository->findByTarget('resources');
 
         $categoryList = Category::where('module', 'Resource')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->get();
         $blogs = \App\Models\Blog::where('type', 'Blog')
