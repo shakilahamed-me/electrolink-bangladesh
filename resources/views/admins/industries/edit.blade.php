@@ -41,7 +41,7 @@
                             </div>
 
                             <div class="col-md-6 col-sm-6 form-group">
-                                <strong>Main Category</strong>
+                                <strong>Category</strong>
                                 <select name="category_id" id="main_category" class="form-control custom-input"
                                     onchange="loadSubCategories(this.value)">
                                     <option value="">--Select Main Category--</option>
@@ -50,23 +50,6 @@
                                             {{ $category->name }}
                                         </option>
                                     @endforeach
-                                </select>
-                            </div>
-
-                            <div class="col-md-6 col-sm-6 form-group">
-                                <strong>Sub Category</strong>
-                                <select name="sub_category_id" id="sub_category_id" class="form-control custom-input"
-                                    {{ count($subCategories) > 0 ? 'required' : '' }}>
-                                    @if (count($subCategories) > 0)
-                                        <option value="">--Select A Sub Category--</option>
-                                        @foreach ($subCategories as $subCat)
-                                            <option value="{{ $subCat->id }}" {{ $dataInfo->sub_category_id == $subCat->id ? 'selected' : '' }}>
-                                                {{ $subCat->name }}
-                                            </option>
-                                        @endforeach
-                                    @else
-                                        <option value="">--No Sub Category--</option>
-                                    @endif
                                 </select>
                             </div>
 

@@ -40,20 +40,13 @@
                             </div>
 
                             <div class="col-md-6 col-sm-6 form-group">
-                                <strong>Main Category</strong>
+                                <strong>Category</strong>
                                 <select name="category_id" id="main_category" class="form-control custom-input"
                                     onchange="loadSubCategories(this.value)">
                                     <option value="">--Select Main Category--</option>
                                     @foreach ($mainCategories as $category)
                                         <option value="{{ $category->id }}">{{ $category->name }}</option>
                                     @endforeach
-                                </select>
-                            </div>
-
-                            <div class="col-md-6 col-sm-6 form-group">
-                                <strong>Sub Category</strong>
-                                <select name="sub_category_id" id="sub_category_id" class="form-control custom-input">
-                                    <option value="">--Select A Sub Category--</option>
                                 </select>
                             </div>
 

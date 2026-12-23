@@ -499,11 +499,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::get('/{id}/edit',[CategoryController::class,'editIndustryMain'])->name('edit');
         Route::get('/create', [CategoryController::class, 'createIndustryMain'])->name('create');
     });
-    Route::prefix('industry/category/sub')->name('industry.category.sub.')->group(function () {
-        Route::get('/', [CategoryController::class, 'indexIndustrySub'])->name('index');
-        Route::get('/{id}/edit',[CategoryController::class,'editIndustrySub'])->name('edit');
-        Route::get('/create', [CategoryController::class, 'createIndustrySub'])->name('create');
-    });
     Route::prefix('industry/category/child')->name('industry.category.child.')->group(function () {
         Route::get('/', [CategoryController::class, 'indexIndustryChild'])->name('index');
         Route::get('/create', [CategoryController::class, 'createIndustryChild'])->name('create');
@@ -515,11 +510,6 @@ Route::group(['middleware' => 'AdminAuth', 'as' => 'admin.'], function () {
         Route::get('/', [CategoryController::class, 'indexSolutionMain'])->name('index');
         Route::get('/{id}/edit',[CategoryController::class,'editSolutionMain'])->name('edit');
         Route::get('/create', [CategoryController::class, 'createSolutionMain'])->name('create');
-    });
-    Route::prefix('solution/category/sub')->name('solution.category.sub.')->group(function () {
-        Route::get('/', [CategoryController::class, 'indexSolutionSub'])->name('index');
-        Route::get('/{id}/edit',[CategoryController::class,'editSolutionSub'])->name('edit');
-        Route::get('/create', [CategoryController::class, 'createSolutionSub'])->name('create');
     });
     Route::prefix('solution/category/child')->name('solution.category.child.')->group(function () {
         Route::get('/', [CategoryController::class, 'indexSolutionChild'])->name('index');

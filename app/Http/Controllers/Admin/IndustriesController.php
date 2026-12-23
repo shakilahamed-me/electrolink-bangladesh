@@ -26,17 +26,16 @@ class IndustriesController extends Controller
 
     public function index()
     {
-        $tableHeaders = ['Sl/No', 'Image', 'Title', 'Main Category', 'Sub Category', 'Status', 'Action'];
+        $tableHeaders = ['Sl/No', 'Image', 'Title', 'Category', 'Status', 'Action'];
         $dataFields = [
             ['fieldName' => 'image', 'class' => 'text-center', 'isImage' => true, 'height' => 30, 'width' => 30],
             ['fieldName' => 'title', 'class' => 'text-center'],
             ['fieldName' => 'category', 'class' => 'text-center', 'hasSubField' => true, 'subFieldName' => 'name'],
-            ['fieldName' => 'subCategory', 'class' => 'text-center', 'hasSubField' => true, 'subFieldName' => 'name'],
             ['fieldName' => 'status', 'class' => 'text-center'],
         ];
 
         $categories = $this->categoryRepository->mainCategories('Industry');
-        $query = $this->repository->list()->with(['category', 'subCategory']);
+        $query = $this->repository->list()->with(['category']);
 
         if (request()->filled('title')) {
             $query->where('title', 'like', '%' . request()->title . '%');

@@ -176,9 +176,7 @@
                             }
                             $isAboutUsLink = $menu->route === 'admin.aboutUs.index';
                             $isParentActive = $hasChild
-                                ? (isChildMenuActive($menu->childrens)
-                                    || ($menu->name === 'Industries' && Route::is('admin.industry.category.sub.*'))
-                                    || ($menu->name === 'Solutions' && Route::is('admin.solution.category.sub.*')))
+                                ? isChildMenuActive($menu->childrens)
                                 : ($isAboutUsLink
                                     ? (Route::is('admin.aboutUs.*') && request('type') !== 'Home About')
                                     : (getActiveMenuClass($menu->route) === 'active'));
@@ -203,25 +201,10 @@
                                                     <i data-feather="{{ $childMenu->icon }}"></i>
                                                 @endif
                                                 <span class="menu-item text-truncate"
-                                                    data-i18n="{{ $childMenu->name }}">{{ $childMenu->name }}</span>
+                                                    data-i18n="{{ $childMenu->name }}">{{ in_array($childMenu->route, ['admin.industry.category.main.index', 'admin.solution.category.main.index']) ? 'Category' : $childMenu->name }}</span>
                                             </a>
                                         </li>
                                     @endforeach
-                                    @if ($menu->name === 'Industries')
-                                        <li class="{{ Route::is('admin.industry.category.sub.*') ? 'active' : '' }}">
-                                            <a class="d-flex align-items-center" href="{{ route('admin.industry.category.sub.index') }}">
-                                                <i data-feather="circle"></i>
-                                                <span class="menu-item text-truncate">Sub Category</span>
-                                            </a>
-                                        </li>
-                                    @elseif ($menu->name === 'Solutions')
-                                        <li class="{{ Route::is('admin.solution.category.sub.*') ? 'active' : '' }}">
-                                            <a class="d-flex align-items-center" href="{{ route('admin.solution.category.sub.index') }}">
-                                                <i data-feather="circle"></i>
-                                                <span class="menu-item text-truncate">Sub Category</span>
-                                            </a>
-                                        </li>
-                                    @endif
                                 </ul>
                             @endif
                         </li>
