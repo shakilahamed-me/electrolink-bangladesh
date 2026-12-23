@@ -7055,6 +7055,51 @@ main video {
     top: -6px !important;
 }
 
+/* Keep rich-text headings inside detail pages proportional */
+.id-description h1 {
+    font-size: 22px !important;
+    line-height: 1.35 !important;
+    margin: 18px 0 10px !important;
+}
+
+.id-description h2 {
+    font-size: 20px !important;
+    line-height: 1.35 !important;
+    margin: 16px 0 8px !important;
+}
+
+.id-description h3 {
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+    margin: 14px 0 8px !important;
+}
+
+.id-description h4 {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    margin: 12px 0 6px !important;
+}
+
+/* Detail page WhatsApp CTA buttons - primary brand color */
+.id-cta-wa,
+.pd-btn-whatsapp {
+    background: var(--brand-primary, #F7941D) !important;
+    border-color: var(--brand-primary, #F7941D) !important;
+    color: #ffffff !important;
+}
+
+.id-cta-wa i,
+.pd-btn-whatsapp i {
+    color: #ffffff !important;
+}
+
+.id-cta-wa:hover,
+.pd-btn-whatsapp:hover {
+    background: var(--brand-secondary, #0089D0) !important;
+    border-color: var(--brand-secondary, #0089D0) !important;
+    color: #ffffff !important;
+}
+
 /* Product card Get Special Price button - primary brand color */
 .pl-card-wa-btn {
     background: var(--brand-primary, #F7941D) !important;
