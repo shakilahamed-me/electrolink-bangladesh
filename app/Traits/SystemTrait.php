@@ -87,8 +87,9 @@ trait SystemTrait
 
     public function pdfUpload($pdf, $folder)
     {
-        $fileName = Str::slug(pathinfo($pdf->getClientOriginalName(), PATHINFO_FILENAME))
-            . '-' . uniqid() . '.' . $pdf->getClientOriginalExtension();
+        $extension = strtolower($pdf->extension() ?: $pdf->getClientOriginalExtension());
+        $baseName = Str::slug(pathinfo($pdf->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'file';
+        $fileName = $baseName . '-' . uniqid() . '.' . $extension;
 
         if (!Storage::disk('public')->exists($folder)) {
             Storage::disk('public')->makeDirectory($folder);

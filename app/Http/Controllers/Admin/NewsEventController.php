@@ -87,7 +87,6 @@ class NewsEventController extends Controller
         try {
             $data = $request->validated();
             $dataInfo = $this->repository->create($data);
-            // dd($dataInfo);
 
             if ($dataInfo && $this->storeDescription($dataInfo->id, 'newsevents', $request->description ?? '', 'newsevent')) {
                 $message = 'Newsevent Created Successfully';
@@ -125,13 +124,11 @@ class NewsEventController extends Controller
         try {
             $data = $request->validated();
 
-            // dd($data);
             if ($request->hasFile('image'))
                 $data['image'] = $this->imageUpload($request->file('image'), 'images/articles');
 
 
             $dataInfo = $this->repository->update($data, request()->id);
-            // dd($dataInfo);
             $deletePreContent = $this->deleteDescription($dataInfo->id, 'newsevents', 'newsevent');
 
             if ($dataInfo && $this->storeDescription($dataInfo->id, 'newsevents', $request->content ?? '', 'newsevent')) {

@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Explore Brands | Unique Prime Engineering Solutions')
+@section('title', 'Explore Brands | ' . (!empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh'))
 @section('description', 'Explore our top quality engineering brands at Unique Prime Engineering Solutions.')
 @section('keyword', 'brands, engineering, partners, testing equipment')
 @section('url', url()->current())

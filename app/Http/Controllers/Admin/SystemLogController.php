@@ -21,7 +21,6 @@ class SystemLogController extends BaseController
     function index() : View {
 
         $dbTables=$this->getDbTables();
-        // dd($dbTables);
         $query=$this->repository->list()->orderBy('id','desc');
 
         if(request()->filled('reference_table'))

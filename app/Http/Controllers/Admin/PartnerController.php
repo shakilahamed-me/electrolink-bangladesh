@@ -34,7 +34,7 @@ class PartnerController extends BaseController
     {
         $request->validate([
             'logos'   => 'required|array|min:1',
-            'logos.*' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:15360',
+            'logos.*' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:15360',
         ]);
 
         DB::beginTransaction();

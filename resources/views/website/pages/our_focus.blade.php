@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Our Focus Areas | Unique Prime Engineering Solutions')
+@section('title', 'Our Focus Areas | ' . (!empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh'))
 @section('description', 'Explore the key focus areas of Unique Prime Engineering Solutions, including electrical solutions, testing, calibration, and maintenance.')
 @section('keyword', 'electrical solutions, testing, calibration, engineering maintenance')
 @section('image', imageNotFound())

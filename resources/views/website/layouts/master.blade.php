@@ -10,9 +10,12 @@
     <meta name="title" content="@yield('title')">
     <meta name="description" content="@yield('description')">
     <meta name="keywords" content="@yield('keyword')">
-    <meta name="author" content="{{ env('APP_NAME') }}">
-    <meta name="copyright" content="Copyright © {{ date('Y') . ' ' . env('APP_NAME') }}">
-    <meta name="application-name" content="{{ env('APP_NAME') }}">
+    @php
+        $siteTitleName = !empty($siteInfo?->name) ? $siteInfo->name : config('app.name');
+    @endphp
+    <meta name="author" content="{{ $siteTitleName }}">
+    <meta name="copyright" content="Copyright © {{ date('Y') . ' ' . $siteTitleName }}">
+    <meta name="application-name" content="{{ $siteTitleName }}">
 
     <!-- Open Graph - Facebook -->
     <meta property="og:title" content="@yield('title')">
@@ -31,7 +34,7 @@
     <link rel="canonical" href="@yield('canonical')">
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title')</title>
+    <title>@hasSection('title')@yield('title')@else{{ $siteTitleName }}@endif</title>
 
     <meta name="robots" content="index, follow">
     <meta name="format-detection" content="telephone=no">
@@ -63,7 +66,7 @@
     {
       "@@context": "https://schema.org",
       "@type": "EngineeringBusiness",
-      "name": "{{ env('APP_NAME') }}",
+      "name": "{{ $siteTitleName }}",
       "image": "{{ !empty($siteInfo?->logo) ? asset($siteInfo->logo) : '' }}",
       "@id": "{{ env('APP_URL') }}",
       "url": "{{ env('APP_URL') }}",
@@ -158,6 +161,24 @@
     color: #ffffff;
     font-size: 24px;
     line-height: 1;
+}
+
+@media (max-width: 767.98px) {
+    .whatsapp-float {
+        right: 16px;
+        bottom: 72px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .whatsapp-icon {
+        font-size: 21px;
+    }
+
+    .back-to-top {
+        right: 16px !important;
+        bottom: 18px !important;
+    }
 }
 </style>
 

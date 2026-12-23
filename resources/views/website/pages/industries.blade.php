@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Industries | Unique Prime Engineering Solutions')
+@section('title', 'Industries | ' . (!empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh'))
 @section('description', 'Explore our industries activities including power plant, health & pharma, educations, cements, electrical testing, and calibration services.')
 @section('keyword', 'industry solutions, electrical service, testing services, calibration, engineering solutions')
 @section('image', imageNotFound())

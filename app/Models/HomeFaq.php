@@ -10,5 +10,10 @@ class HomeFaq extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $guarded = [];
+    protected $fillable = [
+        'question',
+        'answer',
+        'sorting',
+        'status',
+    ];
 }

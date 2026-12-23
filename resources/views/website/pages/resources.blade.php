@@ -41,7 +41,13 @@
                             <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
                                 <a href="{{ url($blog->slug) }}" class="pc-card bl-card">
                                     <div class="pc-thumb">
-                                        <img src="{{ $blog->image ? asset($blog->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $blog->title }}" loading="lazy">
+                                        @if(!empty($blog->image))
+                                            <img src="{{ asset($blog->image) }}" alt="{{ $blog->title }}" loading="lazy">
+                                        @else
+                                            <div class="d-flex align-items-center justify-content-center w-100 h-100 bg-light text-muted">
+                                                <i class="fas fa-image fa-2x opacity-50"></i>
+                                            </div>
+                                        @endif
                                     </div>
                                     <div class="pc-body">
                                         <div>

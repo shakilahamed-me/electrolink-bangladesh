@@ -85,7 +85,6 @@ class FeatureController extends Controller
             if ($request->hasFile('image'))
                 $data['image']     = $this->imageUpload($request->file('image'), 'features');
             $dataInfo = $this->repository->create($data);
-            // dd($dataInfo);
 
             if ($dataInfo && $this->storeDescription($dataInfo->id, 'features', $request->description ?? '', 'feature')) {
                 $message = 'Feature Created Successfully';
@@ -126,7 +125,6 @@ class FeatureController extends Controller
                 $data['image']     = $this->imageUpload($request->file('image'), 'features');
 
             $dataInfo = $this->repository->update($data, request()->id);
-            // dd($dataInfo);
             $deletePreContent = $this->deleteDescription($dataInfo->id, 'features', 'feature');
 
             if ($dataInfo && $this->storeDescription($dataInfo->id, 'features', $request->content ?? '', 'feature')) {

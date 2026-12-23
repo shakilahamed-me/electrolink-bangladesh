@@ -249,7 +249,7 @@ class CategoryController extends BaseController
             \Illuminate\Support\Facades\Log::error("CategoryController store error: " . $err->getMessage(), ['trace' => $err->getTraceAsString()]);
             $this->storeSystemError('Admin', 'CategoryController', 'store', substr($err->getMessage() . ' | ' . $err->getFile() . ':' . $err->getLine(), 0, 1000));
             DB::commit();
-            $message = "Server Errors Occur: " . $err->getMessage();
+            $message = "Server Errors Occur. Please Try Again.";
 
             $url = url()->previous();
             return response()->json($this->errorResponse($message, $url, null), 200);
@@ -352,7 +352,7 @@ class CategoryController extends BaseController
             \Illuminate\Support\Facades\Log::error("CategoryController update error: " . $err->getMessage(), ['trace' => $err->getTraceAsString()]);
             $this->storeSystemError('Admin', 'CategoryController', 'update', substr($err->getMessage() . ' | ' . $err->getFile() . ':' . $err->getLine(), 0, 1000));
             DB::commit();
-            $message = "Server Errors Occur: " . $err->getMessage();
+            $message = "Server Errors Occur. Please Try Again.";
             $url = url()->previous();
             return response()->json($this->errorResponse($message, $url, null), 200);
         }

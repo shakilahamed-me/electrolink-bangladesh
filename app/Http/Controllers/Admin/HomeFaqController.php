@@ -96,7 +96,7 @@ class HomeFaqController extends Controller
             DB::rollBack();
             $this->storeSystemError('Admin', 'HomeFaqController', 'store', substr($err, 0, 1000));
              DB::commit(); 
-            return response()->json($this->errorResponse("Server Error: " . $err->getMessage(), url()->previous(), null), 200);
+            return response()->json($this->errorResponse("Server Errors Occur. Please Try Again.", url()->previous(), null), 200);
         }
     }
 

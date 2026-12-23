@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Electrical Testing and Test Equipment Supplier in Bangladesh')
+@section('title', !empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh')
 @section('description', 'Unique Prime Engineering Solutions provides professional electrical testing services and test equipment Supplier in Bangladesh, including power solutions, power plant solutions, industrial automation and energy efficiency solutions.')
 @section('keyword',
 'Electrical Testing, Electrical Testing Services, Test Equipment Supplier Bangladesh, Electrical Test Equipment, Electrical Testing Equipment, Electrical Testing Bangladesh, Electrical Engineering Solutions, Power Solutions, Power Plant Solutions, Industrial Automation, Energy Efficiency, Electrical Maintenance, Smart Power Solutions, Engineering Services Bangladesh, Electrical Measurement Equipment, Electrical Inspection Services')
@@ -86,7 +86,7 @@
                                 <div class="modern-card">
                                     <div class="thumbnail-wrap">
                                         <a href="{{ url($activity->slug) }}">
-                                             <img src="{{ $activity->image ? asset($activity->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $activity->title }}" width="400" height="260" loading="lazy">
+                                             <img src="{{ $activity->image ? asset($activity->image) : imageNotFound() }}" alt="{{ $activity->title }}" width="400" height="260" loading="lazy">
                                         </a>
                                     </div>
                                     <div class="card-content">

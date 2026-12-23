@@ -108,7 +108,7 @@ class BrandController extends BaseController
 
             DB::commit();
 
-            $message = "Server Errors Occur.Please Try Again. " . $err->getMessage();
+            $message = "Server Errors Occur. Please Try Again.";
 
             $url = url()->previous();
 

@@ -341,11 +341,11 @@
                                 <i class="far fa-file-pdf ms-1"></i>
                             </a>
                         </div>
-                        <div class="navbar-toggler">
+                        <button type="button" class="navbar-toggler" aria-label="Toggle navigation">
                             <span></span>
                             <span></span>
                             <span></span>
-                        </div>
+                        </button>
                     </div>
                 </div>
             </div>

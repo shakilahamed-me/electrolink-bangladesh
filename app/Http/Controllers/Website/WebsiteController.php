@@ -112,12 +112,9 @@ class WebsiteController extends BaseController
         $matterList = $this->featureRepository->activeList()->where('type', 'Matters')->take(4);
         $homeIndustryList = \App\Models\HomeIndustry::where('status', 'Active')->latest()->get();
         $homeStatList = \App\Models\HomeStat::where('status', 'Active')->latest()->get();
-        // dd($featureList, $matterList);
 
         $brandList = $this->brandRepository->activeList();
         $partnerList = $this->partnerRepository->activeList();
-        // $latestProducts = $this->productService->latestProduct()->take(6);
-        // $latestSolutions = \App\Models\Category::where('module', 'Solution')->where('type', 'Main')->where('status', 'Active')->orderBy('sorting')->take(6)->get();
         $servicesList = $this->serviceRepository->activeList()->take(6);
 
         return view('website.pages.home', compact('sliderList', 'projectsList', 'featureList', 'matterList', 'homeIndustryList', 'homeStatList', 'gallerylist', 'activitesList', 'servicesList', 'feedbackList', 'bannerList', 'categoryList', 'brandList', 'faqList', 'partnerList'));
@@ -308,7 +305,10 @@ class WebsiteController extends BaseController
     // for product details api
     public function show($id)
     {
-        $product = Product::find($id);
+        $product = Product::where('id', (int) $id)
+            ->where('status', 'Active')
+            ->whereNull('deleted_at')
+            ->first();
 
         if (!$product) {
             return response()->json(['message' => 'Product not found'], 404);
@@ -543,9 +543,11 @@ class WebsiteController extends BaseController
 
     public function productFilterByCategory(Request $request)
     {
-        $childCategoryIds = $request->input('normal_category_id', []);
+        $childCategoryIds = array_values(array_filter(array_map('intval', (array) $request->input('normal_category_id', []))));
 
         $products = Product::with('productImage')
+            ->where('status', 'Active')
+            ->whereNull('deleted_at')
             ->when(!empty($childCategoryIds), function ($q) use ($childCategoryIds) {
                 $q->whereIn('products.normal_category_id', $childCategoryIds);
             })
@@ -633,7 +635,6 @@ class WebsiteController extends BaseController
 
     public function handleDynamicSlug($slug): View|RedirectResponse
     {
-        // dd($slug);
         try {
             // Priority 1: Check Categories (Main, Sub, Child)
             // Need to check for all modules: Product, Industry, Solution
@@ -1063,7 +1064,7 @@ class WebsiteController extends BaseController
 
     public function getCompareProducts(Request $request)
     {
-        $productIds = $request->ids ?? [];
+        $productIds = array_values(array_filter(array_map('intval', (array) ($request->ids ?? []))));
 
         if (empty($productIds)) {
             return response()->json(['html' => '<p>No products selected for comparison.</p>']);
@@ -1071,6 +1072,8 @@ class WebsiteController extends BaseController
 
         // load product + attributes
         $products = Product::with('productAttributes')
+            ->where('status', 'Active')
+            ->whereNull('deleted_at')
             ->whereIn('id', $productIds)
             ->get();
 

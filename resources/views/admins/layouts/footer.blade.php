@@ -1,8 +1,6 @@
  <div class="sidenav-overlay"></div>
  <div class="drag-target"></div>
 
- <button class="btn btn-primary btn-icon scroll-top" type="button"><i data-feather="arrow-up"></i></button>
-
  <!-- BEGIN: Vendor JS-->
  <script src="{{ asset('backends/app-assets/vendors/js/vendors.min.js') }}"></script>
  <!-- BEGIN Vendor JS-->

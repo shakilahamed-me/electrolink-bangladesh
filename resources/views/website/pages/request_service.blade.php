@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Request For Services | Unique Prime Engineering Solutions')
+@section('title', 'Request For Services | ' . (!empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh'))
 @section('description', 'Request a quote for our advanced electrical testing, calibration, and engineering services at Unique Prime Engineering Solutions.')
 @section('keyword', 'request service, engineering quote, electrical testing, calibration services')
 @section('url', url()->current())

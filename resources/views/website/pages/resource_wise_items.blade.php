@@ -60,7 +60,7 @@
                                 <div class="modern-card h-100">
                                     <div class="thumbnail-wrap">
                                         <a href="{{ url($item->slug) }}">
-                                             <img src="{{ $item->image ? asset($item->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $item->title }}">
+                                             <img src="{{ $item->image ? asset($item->image) : imageNotFound() }}" alt="{{ $item->title }}">
                                         </a>
                                     </div>
                                     <div class="card-content">

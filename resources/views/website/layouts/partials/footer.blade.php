@@ -122,7 +122,7 @@
             <div class="row">
                 <div class="col-lg-6">
                     <div class="copyright-text text-center text-lg-start">
-                        <p>&copy; 2026 {{ $siteInfo->name ?? 'Electrolink Bangladesh' }} | Developed By _ <a href="https://www.saitsols.com/" target="_blank" rel="noopener noreferrer" style="color: var(--brand-primary, #F28E2C);">SA IT Solutions</a></p>
+                        <p>&copy; 2026 {{ $siteInfo->name ?? 'Electrolink Bangladesh' }} | Developed By _ <a href="https://www.saitsols.com/" target="_blank" rel="noopener noreferrer" style="color: var(--brand-primary, #F7941D);">SA IT Solutions</a></p>
                     </div>
                 </div>
                 <div class="col-lg-6">

@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Support | Unique Prime Engineering Solutions')
+@section('title', 'Support | ' . (!empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh'))
 @section('description', 'Get answers to your questions and support information on our Support page.')
 @section('keyword', 'support, help, FAQ, customer support, contact')
 @section('image', asset('frontend/images/page_header/ph_support_bg.png'))

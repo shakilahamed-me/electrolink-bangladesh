@@ -43,7 +43,7 @@ Route::middleware('AdminAuth')->group(function () {
     });
 });
 
-Route::get('/search', [WebsiteController::class, 'globalSearch'])->name('global.search');
+Route::get('/search', [WebsiteController::class, 'globalSearch'])->name('global.search')->middleware('throttle:60,1');
 
 
 // for websites end
@@ -52,8 +52,8 @@ Route::get('/', [WebsiteController::class, 'index'])->name('home');
 
 Route::get('/contact', [ContactUsController::class, 'contactUs'])->name('contactUs');
 
-Route::post('/contact-us/store', [ContactUsController::class, 'store'])->name('contactUs.store');
-Route::post('/subscriptions/store', [ContactUsController::class, 'subscriptionStore'])->name('subscriptions.store');
+Route::post('/contact-us/store', [ContactUsController::class, 'store'])->name('contactUs.store')->middleware('throttle:5,1');
+Route::post('/subscriptions/store', [ContactUsController::class, 'subscriptionStore'])->name('subscriptions.store')->middleware('throttle:10,1');
 
 Route::get('sitemap.xml', [WebsiteController::class, 'sitemap'])->name('sitemap');
 
@@ -112,7 +112,7 @@ Route::get('/resources/{slug}', function ($slug) {
 
 // for support and service request
 Route::get('/request-service', [ServiceRequestController::class, 'requestForServices'])->name('requestForServices');
-Route::post('/request-service', [ServiceRequestController::class, 'store'])->name('requestForServices.store');
+Route::post('/request-service', [ServiceRequestController::class, 'store'])->name('requestForServices.store')->middleware('throttle:5,1');
 
 Route::get('{slug}', [WebsiteController::class, 'handleDynamicSlug'])->name('dynamicUrl');
 
@@ -132,7 +132,7 @@ Route::group(['prefix' => 'ajax', 'as' => 'ajax.'], function () {
 
     Route::get('/load/child/category', [WebsiteController::class, 'loadChildCategory'])->name('loadSubCategory');
 
-    Route::get('/store/visitor/log', [WebsiteController::class, 'storeVisitLog'])->name('storeVisitLog');
+    Route::get('/store/visitor/log', [WebsiteController::class, 'storeVisitLog'])->name('storeVisitLog')->middleware('throttle:60,1');
 
 });
 

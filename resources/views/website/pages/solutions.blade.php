@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Solutions | Unique Prime Engineering solutions')
+@section('title', 'Solutions | ' . (!empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh'))
 @section('description', 'Explore Unique Prime Engineering solutions offer in  Bangladesh the advanced electrical testing calibration and maintenance services ensuring safety accuracy and reliable performance across industries.')
 @section('keyword', 'testing calibration, advanced electrical solutions, ensuring safety, Engineering Projects')
 @section('image', $siteInfo->logo ?? '')

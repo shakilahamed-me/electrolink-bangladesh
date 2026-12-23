@@ -130,7 +130,6 @@ class SliderController extends BaseController
     public function edit():View
     {
         $dataInfo=$this->repository->find(request()->id);
-        // dd($dataInfo);
         return view('admins.slider.edit',compact('dataInfo'));
     }
 

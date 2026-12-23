@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Services | Unique Prime Engineering Solutions')
+@section('title', 'Services | ' . (!empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh'))
 @section('description', 'Explore the key services of Unique Prime Engineering Solutions, including electrical testing, calibration, and maintenance.')
 @section('keyword', 'engineering services, electrical testing, calibration services, maintenance')
 @section('image', imageNotFound())
@@ -40,7 +40,7 @@
                                 <div class="modern-card">
                                     <div class="thumbnail-wrap">
                                         <a href="{{ route('services.details', $service->slug) }}">
-                                             <img src="{{ $service->image ? asset($service->image) : asset('frontend/images/no-image.jpg') }}" alt="{{ $service->title }}">
+                                             <img src="{{ $service->image ? asset($service->image) : imageNotFound() }}" alt="{{ $service->title }}">
                                         </a>
                                     </div>
                                     <div class="card-content">

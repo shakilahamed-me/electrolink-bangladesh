@@ -128,13 +128,11 @@ class ContentController extends Controller
         try {
             $data = $request->validated();
 
-            // dd($data);
             if ($request->hasFile('image'))
                 $data['image'] = $this->imageUpload($request->file('image'), 'images/articles');
 
 
             $dataInfo = $this->repository->update($data, request()->id);
-            // dd($dataInfo);
             $deletePreContent = $this->deleteDescription($dataInfo->id, 'blogs', 'blog');
 
             if ($dataInfo && $this->storeDescription($dataInfo->id, 'blogs', $request->content ?? '', 'blog')) {

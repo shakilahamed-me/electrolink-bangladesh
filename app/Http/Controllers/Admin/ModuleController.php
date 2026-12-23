@@ -144,8 +144,7 @@ class ModuleController extends BaseController
 
             DB::commit();
 
-            // $message="Server Errors Occur.Please Try Again.";
-            $message=$err->getMessage();
+            $message = "Server Errors Occur. Please Try Again.";
 
             $url=null;//url()->previous();
 

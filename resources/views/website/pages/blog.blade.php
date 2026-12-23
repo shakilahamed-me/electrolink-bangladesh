@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Our Activities | Unique Prime Engineering Solutions')
+@section('title', 'Our Activities | ' . (!empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh'))
 @section('description', 'Explore our ongoing engineering activities including testing, calibration, equipment maintenance, and technical solutions.')
 @section('keyword', 'engineering activities, testing services, calibration, technical solutions, maintenance')
 @section('image', imageNotFound())

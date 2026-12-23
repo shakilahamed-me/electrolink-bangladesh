@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Download | Unique Prime Engineering Solutions')
+@section('title', 'Download | ' . (!empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh'))
 @section('description', 'Download catalogs and manuals of all Unique Prime Engineering Solutions products. Find all product guides and manuals here.')
 @section('keywords', 'engineering products, product download, catalog, manual, support')
 @section('image', asset('frontend/images/page_header/ph_download.png'))

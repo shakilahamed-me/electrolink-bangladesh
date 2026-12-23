@@ -45,4 +45,8 @@ ExpiresByType image/svg+xml "access plus 1 year"
 <FilesMatch "\.(ico|jpe?g|png|gif|swf|css|gz|js|woff2?|ttf|eot|svg)$">
 Header set Cache-Control "max-age=2592000, public"
 </FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>

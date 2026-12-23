@@ -84,7 +84,6 @@ class FeedbackController extends Controller
                 $data['image']     = $this->imageUpload($request->file('image'), 'feedback');
 
             $dataInfo = $this->repository->create($data);
-            // dd($dataInfo);
 
             if ($dataInfo) {
                 $message = 'Feedback Added Successfully';

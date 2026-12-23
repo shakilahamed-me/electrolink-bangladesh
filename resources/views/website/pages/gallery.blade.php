@@ -1,5 +1,5 @@
 @extends('website.layouts.master')
-@section('title', 'Gallery | Unique Prime Engineering Solutions')
+@section('title', 'Gallery | ' . (!empty($siteInfo?->name) ? $siteInfo->name : 'Electrolink Bangladesh'))
 @section('description', 'Explore the photo gallery of Unique Prime Engineering Solutions showcasing engineering, testing equipment, calibration tools, and solutions.')
 @section('keyword', 'Engineering Gallery, Testing Equipment Photos, Calibration Gallery, Unique Prime Gallery')
 @section('image', $siteInfo->logo ?? '')

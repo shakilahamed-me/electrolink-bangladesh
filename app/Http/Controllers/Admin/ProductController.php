@@ -400,7 +400,7 @@ class ProductController extends BaseController
 
         if ($request->hasFile('upload')) {
             $file = $request->file('upload');
-            $extension = strtolower($file->getClientOriginalExtension());
+            $extension = strtolower($file->extension() ?: $file->getClientOriginalExtension());
             $baseName = \Illuminate\Support\Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'file';
             $filename = $baseName . '-' . uniqid() . '.' . $extension;
             $storedPath = $file->storeAs('files', $filename, 'public');
@@ -449,8 +449,9 @@ class ProductController extends BaseController
             }
         } catch (Exception $err) {
             DB::rollBack();
-            // Error Handling...
-            return response()->json($this->errorResponse($err->getMessage(), null, null), 200);
+            $this->storeSystemError('Admin', 'ProductController', 'destroy', substr($err->getMessage(), 0, 1000));
+            DB::commit();
+            return response()->json($this->errorResponse('Server Errors Occur. Please Try Again.', null, null), 200);
         }
     }
 
